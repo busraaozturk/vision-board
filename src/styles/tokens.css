@@ -1,0 +1,42 @@
+/* Tasarım sistemi değişkenleri — bkz. docs/DESIGN.md. Bileşenler renkleri koda gömmez, bu değişkenleri kullanır. */
+:root {
+  --color-primary: #681d32;
+  --color-accent: #7a1f3c;
+  --color-workspace: #f3eff0;
+  --color-white: #ffffff;
+  --color-text: #291f24;
+  --color-text-secondary: #7d7076;
+  --color-line: #e7e0e3;
+  --color-hover: #f7f3f4;
+  --color-selected: #f8eef1;
+  --color-danger: #b42318;
+  --color-stamp-ink: #a3213f;
+  --color-board-paper: #faf8f5;
+
+  --radius-button: 10px;
+  --radius-panel: 12px;
+  --radius-board: 3px;
+  --radius-modal: 16px;
+
+  --motion-duration: 0.3s;
+  --motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-workspace);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

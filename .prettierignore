@@ -1,0 +1,9 @@
+node_modules
+dist
+dev-dist
+coverage
+public/decor
+public/icons
+*.md
+docs
+prototype
