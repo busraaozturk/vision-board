@@ -1,7 +1,20 @@
 .page {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  color: var(--color-text-secondary);
+  display: contents;
+}
+
+.main {
+  width: 100%;
+  display: grid;
+  padding: 14px max(20px, env(safe-area-inset-right)) 14px max(20px, env(safe-area-inset-left));
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+@media (max-width: 700px) {
+  .main {
+    padding: 8px 10px calc(78px + env(safe-area-inset-bottom));
+    gap: var(--space-2);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
 }

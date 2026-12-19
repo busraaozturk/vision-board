@@ -1,0 +1,24 @@
+.shortcuts {
+  position: relative;
+  align-self: center;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  padding: 0 8px;
+}
+
+.button:hover {
+  background: var(--color-white);
+}
+
+@media (max-width: 700px) {
+  .shortcuts {
+    display: none;
+  }
+}

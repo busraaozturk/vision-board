@@ -1,0 +1,28 @@
+.boardBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+  justify-self: center;
+  width: 100%;
+}
+
+.swatch {
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--color-line);
+  flex: none;
+}
+
+.ratioIcon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border: 1.8px solid currentColor;
+  border-radius: 2px;
+  flex: none;
+  color: var(--color-text-secondary);
+}

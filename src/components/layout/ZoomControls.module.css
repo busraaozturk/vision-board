@@ -1,0 +1,52 @@
+.zoomControls {
+  justify-self: end;
+  align-self: center;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  box-shadow: 0 1px 2px rgb(41 31 36 / 0.04);
+}
+
+.button {
+  border: 0;
+  background: transparent;
+  width: 40px;
+  min-width: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.percent {
+  min-width: 52px;
+  text-align: center;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fitButton {
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 2px rgb(41 31 36 / 0.04);
+}
+
+@media (max-width: 700px) {
+  .zoomControls {
+    display: none;
+  }
+}

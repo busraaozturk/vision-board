@@ -1,5 +1,30 @@
+import { useEffect } from 'react'
 import styles from './App.module.css'
+import Board from './components/board/Board.jsx'
+import BoardBar from './components/board/BoardBar.jsx'
+import Stage from './components/board/Stage.jsx'
+import Footer from './components/layout/Footer.jsx'
+import TopBar from './components/layout/TopBar.jsx'
+import { createPaperTexture } from './engine/paperTexture.js'
 
 export default function App() {
-  return <div className={styles.page}></div>
+  useEffect(() => {
+    const texture = createPaperTexture()
+    if (texture) {
+      document.documentElement.style.setProperty('--paper-texture', `url(${texture})`)
+    }
+  }, [])
+
+  return (
+    <div className={styles.page}>
+      <TopBar />
+      <main className={styles.main}>
+        <BoardBar />
+        <Stage>
+          <Board />
+        </Stage>
+        <Footer />
+      </main>
+    </div>
+  )
 }

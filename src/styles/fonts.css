@@ -1,0 +1,23 @@
+/* Fontsource ile yerel yazı tipleri (latin-ext dahil, Türkçe karakter desteği için). bkz. docs/DESIGN.md. */
+@import '@fontsource/dm-serif-display/latin-ext-400.css';
+@import '@fontsource/dm-serif-display/latin-ext-400-italic.css';
+
+@import '@fontsource/geist-sans/latin-400.css';
+@import '@fontsource/geist-sans/latin-500.css';
+@import '@fontsource/geist-sans/latin-600.css';
+
+@import '@fontsource/dm-sans/latin-ext-400.css';
+@import '@fontsource/dm-sans/latin-ext-500.css';
+@import '@fontsource/dm-sans/latin-ext-700.css';
+
+@import '@fontsource/playfair-display/latin-ext-400.css';
+@import '@fontsource/playfair-display/latin-ext-700.css';
+
+@import '@fontsource/caveat/latin-ext-400.css';
+@import '@fontsource/caveat/latin-ext-500.css';
+@import '@fontsource/caveat/latin-ext-700.css';
+
+@import '@fontsource/patrick-hand/latin-ext-400.css';
+
+@import '@fontsource/courier-prime/latin-ext-400.css';
+@import '@fontsource/courier-prime/latin-ext-700.css';

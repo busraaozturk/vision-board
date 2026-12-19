@@ -11,6 +11,13 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/dm-serif-display": "^5.3.1",
+    "@fontsource/geist-sans": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
