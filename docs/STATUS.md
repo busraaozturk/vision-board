@@ -3,13 +3,13 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 0 — Proje klasörü ve GitHub (devam ediyor):** Yerel git deposu oluşturuldu ve ilk commit yapıldı. Kalan: `gh` CLI kurulumu/girişi kullanıcı tarafından yapılacak, ardından GitHub'da private "vision-board" deposu oluşturulup `main` dalı gönderilecek (bkz. "Kararlar"). Bu adımdan sonra Adım 1'e (İskelet: Vite + React) geçilecek (bkz. docs/PLAN.md).
+**Adım 1 — İskelet (Vite + React)** (bkz. docs/PLAN.md). Adım 0 tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
 |---|---|---|
 | — | Prototip (tek HTML dosyası) | ✅ Tamamlandı (19 Aralık 2026) |
-| 0 | Proje klasörü ve GitHub | ⏳ Sırada |
+| 0 | Proje klasörü ve GitHub | ✅ Tamamlandı (19 Aralık 2026) |
 | 1 | İskelet (Vite + React) | ⬜ |
 | 2 | Tasarım sistemi ve arayüz iskeleti | ⬜ |
 | 3 | Veri, geçmiş, kayıt | ⬜ |
@@ -46,4 +46,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 
 ## Oturum günlüğü
 - 19.12.2026 — Proje klasörü oluşturuldu; CLAUDE.md, PLAN, STATUS, FEATURES, DESIGN yazıldı; prototip eklendi.
-- 19.12.2026 — `vision-board` klasöründe git deposu başlatıldı, ilk commit yapıldı. `gh` CLI kurulu olmadığından GitHub deposu oluşturma/push adımı kullanıcıya bırakıldı (adımlar aşağıda).
+- 19.12.2026 — `vision-board` klasöründe git deposu başlatıldı, ilk commit yapıldı. `gh` CLI kurulu olmadığından, kullanıcı GitHub web arayüzünden private "vision-board" deposunu manuel oluşturdu; `origin` (https://github.com/busraaozturk/vision-board.git) eklenip `main` dalı push edildi.
