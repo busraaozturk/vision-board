@@ -38,6 +38,7 @@ Yeni bir kütüphane eklemeden önce gerekçesini `docs/STATUS.md` içindeki "Ka
 - Bir dosya tek iş yapar; ~250 satırı geçen dosyayı böl.
 - CSS: `src/styles/tokens.css` içindeki değişkenleri kullan; renkleri koda gömme. Bileşen stilleri CSS Modules (`*.module.css`).
 - Arayüz metinleri **Türkçe**; metinleri `src/data/strings.js` içinde topla.
+- Kod içindeki tüm adlar (değişken, fonksiyon, CSS sınıfı, dosya) İngilizce; kullanıcıya görünen metinler Türkçe ve `src/data/strings.js` içinde.
 - Erişilebilirlik: dokunma alanları en az 44×44 px, görünür odak halkası, `aria-label`lar, `prefers-reduced-motion` desteği.
 
 ## Çalışma akışı (her görevde uy)

@@ -21,10 +21,9 @@ Aşağıdaki "Claude Code'a ver" metinlerini olduğu gibi kopyalayıp Claude Cod
 ## Adım 1 — İskelet
 - Vite + React (JavaScript) kurulumu; ESLint, Prettier, Vitest, Playwright
 - Boş sayfa + `npm run dev`, `npm run build`, `npm test`, `npm run lint` komutları
-- Vercel'e bağlantı (önizleme adresi)
 
 **Claude Code'a ver:**
-> docs/PLAN.md'deki Adım 1'i uygula. Vite + React (JavaScript, TypeScript değil) projesi kur; ESLint, Prettier, Vitest ve Playwright'ı ekle; package.json'a dev/build/test/lint/e2e komutlarını koy. src/ klasör yapısını CLAUDE.md ve docs/FEATURES.md'ye göre boş dosyalarla oluştur. Vercel bağlantısı için bana yapmam gerekenleri listele. Bitince STATUS'u güncelle ve commit et.
+> docs/PLAN.md'deki Adım 1'i uygula. Vite + React (JavaScript, TypeScript değil) projesi kur; ESLint, Prettier, Vitest ve Playwright'ı ekle; package.json'a dev/build/test/lint/e2e komutlarını koy. src/ klasör yapısını CLAUDE.md ve docs/FEATURES.md'ye göre boş dosyalarla oluştur. Bitince STATUS'u güncelle ve commit et.
 
 **Kabul:** Boş sayfa yerelde açılıyor, testler (boş da olsa) çalışıyor.
 
@@ -106,7 +105,7 @@ Aşağıdaki "Claude Code'a ver" metinlerini olduğu gibi kopyalayıp Claude Cod
 ---
 
 ## Adım 10 — Yayın
-- Alan adı, Vercel üretim ortamı
+- Vercel'e bağlantı (önizleme adresi) ve üretim ortamı, alan adı
 - Gizlilik metni (veriler yalnızca cihazda), KVKK notu
 - Çerezsiz analitik (ör. Plausible) — isteğe bağlı
 - Sürüm 1.0 etiketi
