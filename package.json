@@ -18,8 +18,10 @@
     "@fontsource/geist-sans": "^5.3.1",
     "@fontsource/patrick-hand": "^5.3.1",
     "@fontsource/playfair-display": "^5.3.1",
+    "idb": "^8.0.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",

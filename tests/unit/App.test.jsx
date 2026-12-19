@@ -7,7 +7,6 @@ describe('App', () => {
   it('boş panoyu hatasız render eder', () => {
     render(<App />)
     expect(screen.getByText(strings.topBar.defaultTitle)).toBeInTheDocument()
-    expect(screen.getByText(strings.board.emptyHint)).toBeInTheDocument()
     expect(screen.getByText(strings.footer.caption)).toBeInTheDocument()
   })
 })

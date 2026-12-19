@@ -1,8 +1,14 @@
 import { strings } from '../../data/strings.js'
+import { selectCanRedo, selectCanUndo, useBoardStore } from '../../store/boardStore.js'
 import styles from './TopBar.module.css'
 
 export default function TopBar() {
   const t = strings.topBar
+  const saveStatus = useBoardStore((state) => state.saveStatus)
+  const canUndo = useBoardStore(selectCanUndo)
+  const canRedo = useBoardStore(selectCanRedo)
+  const undo = useBoardStore((state) => state.undo)
+  const redo = useBoardStore((state) => state.redo)
 
   return (
     <header className={styles.topBar}>
@@ -34,8 +40,8 @@ export default function TopBar() {
           </button>
         </div>
         <span className="divider" />
-        <span className={styles.status} role="status">
-          {t.ready}
+        <span className={styles.status} data-status={saveStatus} role="status">
+          {t.status[saveStatus] ?? t.status.idle}
         </span>
       </div>
       <div className={styles.right}>
@@ -44,7 +50,8 @@ export default function TopBar() {
           className="iconButton"
           title={`${t.undo} (Ctrl+Z)`}
           aria-label={t.undo}
-          disabled
+          disabled={!canUndo}
+          onClick={undo}
         >
           <svg
             viewBox="0 0 24 24"
@@ -64,7 +71,8 @@ export default function TopBar() {
           className="iconButton"
           title={`${t.redo} (Ctrl+Shift+Z)`}
           aria-label={t.redo}
-          disabled
+          disabled={!canRedo}
+          onClick={redo}
         >
           <svg
             viewBox="0 0 24 24"

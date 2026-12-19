@@ -6,14 +6,21 @@ import Stage from './components/board/Stage.jsx'
 import Footer from './components/layout/Footer.jsx'
 import TopBar from './components/layout/TopBar.jsx'
 import { createPaperTexture } from './engine/paperTexture.js'
+import { useBoardStore } from './store/boardStore.js'
 
 export default function App() {
+  const init = useBoardStore((state) => state.init)
+
   useEffect(() => {
     const texture = createPaperTexture()
     if (texture) {
       document.documentElement.style.setProperty('--paper-texture', `url(${texture})`)
     }
   }, [])
+
+  useEffect(() => {
+    init()
+  }, [init])
 
   return (
     <div className={styles.page}>

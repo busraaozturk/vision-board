@@ -82,6 +82,31 @@
     center / contain no-repeat;
 }
 
+.status[data-status='loading']::before,
+.status[data-status='saving']::before {
+  -webkit-mask: none;
+  mask: none;
+  width: 7px;
+  height: 7px;
+  margin: 4px;
+  border-radius: 50%;
+  background: #c4932f;
+}
+
+.status[data-status='error'] {
+  color: var(--color-danger);
+}
+
+.status[data-status='error']::before {
+  -webkit-mask: none;
+  mask: none;
+  width: 7px;
+  height: 7px;
+  margin: 4px;
+  border-radius: 50%;
+  background: var(--color-danger);
+}
+
 @media (max-width: 700px) {
   .topBar {
     padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px

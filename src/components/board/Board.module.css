@@ -14,17 +14,3 @@
     background var(--motion-duration),
     width var(--motion-duration);
 }
-
-.empty {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  color: rgb(60 50 40 / 0.42);
-  font-size: 15px;
-  line-height: 1.4;
-  pointer-events: none;
-  text-align: center;
-  padding: var(--space-5);
-}

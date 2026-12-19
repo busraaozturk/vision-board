@@ -8,6 +8,10 @@
   width: 100%;
 }
 
+.dropdown {
+  position: relative;
+}
+
 .swatch {
   display: inline-block;
   width: 26px;
@@ -25,4 +29,26 @@
   border-radius: 2px;
   flex: none;
   color: var(--color-text-secondary);
+}
+
+.swatchGrid {
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 4px;
+}
+
+.ratioList {
+  top: calc(100% + 6px);
+  left: 0;
+}
+
+.listRatioIcon {
+  display: inline-block;
+  width: auto;
+  height: 14px;
+  border: 1.8px solid currentColor;
+  border-radius: 2px;
+  flex: none;
 }

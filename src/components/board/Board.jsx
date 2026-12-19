@@ -1,10 +1,16 @@
-import { strings } from '../../data/strings.js'
+import { useBoardStore } from '../../store/boardStore.js'
+import { ratioToNumber } from '../../engine/ratio.js'
 import styles from './Board.module.css'
 
 export default function Board() {
+  const bg = useBoardStore((state) => state.board.bg)
+  const r = useBoardStore((state) => state.board.r)
+  const isPaper = bg === 'paper'
+
   return (
-    <div className={`${styles.board} paper`} style={{ '--ratio': '1' }}>
-      <p className={styles.empty}>{strings.board.emptyHint}</p>
-    </div>
+    <div
+      className={`${styles.board} ${isPaper ? 'paper' : ''}`}
+      style={{ '--ratio': ratioToNumber(r), background: isPaper ? undefined : bg }}
+    />
   )
 }
