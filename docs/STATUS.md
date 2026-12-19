@@ -3,13 +3,14 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 1 — İskelet (Vite + React)** (bkz. docs/PLAN.md). Adım 0 tamamlandı.
+**Adım 1 — İskelet (Vite + React)** (bkz. docs/PLAN.md). Adım 0 ve Adım 1a tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
 |---|---|---|
 | — | Prototip (tek HTML dosyası) | ✅ Tamamlandı (19 Aralık 2026) |
 | 0 | Proje klasörü ve GitHub | ✅ Tamamlandı (19 Aralık 2026) |
+| 1a | Klasör yapısı | ✅ Tamamlandı (19 Aralık 2026) |
 | 1 | İskelet (Vite + React) | ⬜ |
 | 2 | Tasarım sistemi ve arayüz iskeleti | ⬜ |
 | 3 | Veri, geçmiş, kayıt | ⬜ |
@@ -47,3 +48,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 ## Oturum günlüğü
 - 19.12.2026 — Proje klasörü oluşturuldu; CLAUDE.md, PLAN, STATUS, FEATURES, DESIGN yazıldı; prototip eklendi.
 - 19.12.2026 — `vision-board` klasöründe git deposu başlatıldı, ilk commit yapıldı. `gh` CLI kurulu olmadığından, kullanıcı GitHub web arayüzünden private "vision-board" deposunu manuel oluşturdu; `origin` (https://github.com/busraaozturk/vision-board.git) eklenip `main` dalı push edildi.
+- 19.12.2026 — Adım 1a: `adim-1a-klasorler` dalında kod yazılmadan klasör yapısı (public/decor, public/icons, src/store, src/engine, src/components/{layout,board,menus,dialogs}, src/data, src/styles, tests/unit, tests/e2e) oluşturuldu, her klasöre açıklayıcı README.md eklendi. Prototipteki üç bant görseli (masking, kraft, clear) base64'ten çözülüp `public/decor/*.webp` olarak kaydedildi.
