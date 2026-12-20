@@ -2,13 +2,15 @@
 import { create } from 'zustand'
 import { createDefaultState } from './defaultState.js'
 import { createHistory, pushSnapshot, redo as redoHistory, undo as undoHistory } from './history.js'
+import { createItemActions } from './itemActions.js'
 import { migrateState } from './migrate.js'
-import { cleanupUnusedImages, createAutoSave, openBoardDb } from './persist.js'
+import { cleanupUnusedImages, createAutoSave, loadImageUrls, openBoardDb } from './persist.js'
+import { createPhotoActions } from './photoActions.js'
 
 /**
  * @typedef {'idle' | 'loading' | 'saving' | 'saved' | 'error'} SaveStatus
  *
- * @typedef {Object} BoardStoreState
+ * @typedef {Object} BoardStoreBase
  * @property {import('./types.js').BoardState} board
  * @property {{past: string[], future: string[]}} history
  * @property {SaveStatus} saveStatus
@@ -18,6 +20,8 @@ import { cleanupUnusedImages, createAutoSave, openBoardDb } from './persist.js'
  * @property {(r: string) => void} setRatio
  * @property {() => void} undo
  * @property {() => void} redo
+ *
+ * @typedef {BoardStoreBase & ReturnType<typeof createItemActions> & ReturnType<typeof createPhotoActions>} BoardStoreState
  */
 
 /** @type {import('idb').IDBPDatabase | null} */
@@ -29,6 +33,8 @@ export const useBoardStore = create((set, get) => ({
   board: createDefaultState(),
   history: createHistory(),
   saveStatus: /** @type {SaveStatus} */ ('idle'),
+  ...createItemActions(set, get),
+  ...createPhotoActions(set, get, () => db),
 
   async init() {
     set({ saveStatus: 'loading' })
@@ -39,7 +45,8 @@ export const useBoardStore = create((set, get) => ({
       const board = migrateState(raw)
       await cleanupUnusedImages(db, board)
       autoSave = createAutoSave(db, (status) => set({ saveStatus: status }))
-      set({ board, history: createHistory() })
+      const imageUrls = await loadImageUrls(db, board)
+      set({ board, imageUrls, history: createHistory(), selectedId: null })
       if (found) {
         set({ saveStatus: 'saved' })
       } else {
@@ -55,7 +62,7 @@ export const useBoardStore = create((set, get) => ({
     const snapshot = JSON.stringify(board)
     const next = structuredClone(board)
     mutator(next)
-    set({ board: next, history: pushSnapshot(history, snapshot) })
+    set({ board: next, history: pushSnapshot(history, snapshot), photoError: false })
     autoSave?.schedule(next)
   },
 
@@ -71,12 +78,17 @@ export const useBoardStore = create((set, get) => ({
     })
   },
 
+  /** Sayfa gizlenirken/kapanırken bekleyen kaydı hemen yazar. */
+  flushSave() {
+    autoSave?.flushPending()
+  },
+
   undo() {
     const { board, history } = get()
     const result = undoHistory(history, JSON.stringify(board))
     if (!result) return
     const board2 = JSON.parse(result.snapshot)
-    set({ board: board2, history: result.history })
+    set({ board: board2, history: result.history, selectedId: keepSelection(get(), board2) })
     autoSave?.schedule(board2)
   },
 
@@ -85,10 +97,15 @@ export const useBoardStore = create((set, get) => ({
     const result = redoHistory(history, JSON.stringify(board))
     if (!result) return
     const board2 = JSON.parse(result.snapshot)
-    set({ board: board2, history: result.history })
+    set({ board: board2, history: result.history, selectedId: keepSelection(get(), board2) })
     autoSave?.schedule(board2)
   },
 }))
+
+/** Geri al/ileri al sonrası seçili öge artık yoksa seçimi kaldırır. */
+function keepSelection({ selectedId }, board) {
+  return board.items.some((item) => item.id === selectedId) ? selectedId : null
+}
 
 /** @param {BoardStoreState} state */
 export function selectCanUndo(state) {

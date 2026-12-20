@@ -50,6 +50,38 @@ export const strings = {
     caption: 'Fotoğrafları panoya sürükleyebilirsin.',
     shortcuts: 'Kısayollar',
   },
+  item: {
+    rotate: 'Döndür',
+    resize: 'Boyutlandır',
+  },
+  photoMenu: {
+    label: 'Fotoğraf',
+    /** @type {[string, string][]} */
+    styles: [
+      ['classic', 'Klasik'],
+      ['polaroid', 'Polaroid'],
+      ['tape', 'Bantlı'],
+    ],
+    rotateLeft: 'Sola döndür',
+    rotateRight: 'Sağa döndür',
+    layer: 'Katman',
+    layerTitle: 'Katman sırası',
+    /** @type {['top' | 'up' | 'down' | 'bottom', string][]} */
+    layers: [
+      ['top', 'En öne'],
+      ['up', 'Öne getir'],
+      ['down', 'Arkaya gönder'],
+      ['bottom', 'En arkaya'],
+    ],
+    lock: 'Kilitle',
+    unlock: 'Kilidi aç',
+    duplicate: 'Çoğalt',
+    duplicateTitle: 'Çoğalt (Ctrl+D)',
+    remove: 'Sil',
+    removeTitle: 'Sil (Delete)',
+    adding: (current, total) => `Fotoğraf ekleniyor ${current}/${total}`,
+    failed: 'Fotoğraf eklenemedi',
+  },
   zoom: {
     zoomOut: 'Uzaklaştır',
     zoomIn: 'Yakınlaştır',

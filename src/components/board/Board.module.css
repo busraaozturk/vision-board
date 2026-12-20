@@ -12,3 +12,39 @@
     background var(--motion-duration),
     width var(--motion-duration);
 }
+
+.board {
+  touch-action: none;
+}
+
+.drop {
+  outline: 2px dashed var(--color-accent);
+  outline-offset: 6px;
+}
+
+.guideX,
+.guideY {
+  position: absolute;
+  z-index: 999999;
+  pointer-events: none;
+  background: var(--color-accent);
+}
+
+.guideX {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -0.5px;
+}
+
+.guideY {
+  left: 0;
+  right: 0;
+  height: 1px;
+  margin-top: -0.5px;
+}
+
+.guideX[hidden],
+.guideY[hidden] {
+  display: none;
+}

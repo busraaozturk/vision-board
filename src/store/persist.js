@@ -49,6 +49,26 @@ export async function cleanupUnusedImages(db, state) {
 }
 
 /**
+ * Panodaki fotoğrafların blob'larını nesne URL'lerine çevirir.
+ * @param {import('idb').IDBPDatabase} db
+ * @param {import('./types.js').BoardState} state
+ * @returns {Promise<Record<string, string>>}
+ */
+export async function loadImageUrls(db, state) {
+  /** @type {Record<string, string>} */
+  const urls = {}
+  for (const item of state.items) {
+    const src = /** @type {{ src?: string }} */ (item).src
+    if (!src?.startsWith('idb:')) continue
+    const key = src.slice(4)
+    if (urls[key]) continue
+    const blob = await db.get('img', key)
+    if (blob) urls[key] = URL.createObjectURL(blob)
+  }
+  return urls
+}
+
+/**
  * 400ms gecikmeli otomatik kayıt + sayfa gizlenince anında kayıt (`flush`) sağlayan yardımcı.
  * Prototipteki `save()`/`flush()` ile aynı davranış (başarısızlıkta 3 denemeye kadar 2sn'de bir tekrar).
  * @param {import('idb').IDBPDatabase} db
@@ -59,9 +79,12 @@ export function createAutoSave(db, onStatusChange) {
   let timer = null
   let failCount = 0
 
+  let pending = null
+
   async function flush(state) {
     if (timer) clearTimeout(timer)
     timer = null
+    pending = null
     const snapshot = JSON.parse(JSON.stringify(state))
     try {
       await db.put('kv', snapshot, 'state')
@@ -79,13 +102,19 @@ export function createAutoSave(db, onStatusChange) {
   function schedule(state) {
     onStatusChange?.('saving')
     if (timer) clearTimeout(timer)
+    pending = state
     timer = setTimeout(() => flush(state), SAVE_DEBOUNCE_MS)
   }
 
   function cancel() {
     if (timer) clearTimeout(timer)
     timer = null
+    pending = null
   }
 
-  return { schedule, flush, cancel }
+  function flushPending() {
+    if (pending) flush(pending)
+  }
+
+  return { schedule, flush, flushPending, cancel }
 }

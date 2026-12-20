@@ -7,6 +7,14 @@ export default function TopBar() {
   const t = strings.topBar
   const title = useBoardStore((state) => state.board.title)
   const saveStatus = useBoardStore((state) => state.saveStatus)
+  const progress = useBoardStore((state) => state.photoProgress)
+  const photoError = useBoardStore((state) => state.photoError)
+  const statusKey = progress ? 'saving' : photoError ? 'error' : saveStatus
+  const statusText = progress
+    ? strings.photoMenu.adding(progress.current, progress.total)
+    : photoError
+      ? strings.photoMenu.failed
+      : (t.status[saveStatus] ?? t.status.idle)
   const canUndo = useBoardStore(selectCanUndo)
   const canRedo = useBoardStore(selectCanRedo)
   const undo = useBoardStore((state) => state.undo)
@@ -42,8 +50,8 @@ export default function TopBar() {
           </button>
         </div>
         <span className={`divider ${styles.statusDivider}`} />
-        <span className={styles.status} data-status={saveStatus} role="status">
-          {t.status[saveStatus] ?? t.status.idle}
+        <span className={styles.status} data-status={statusKey} role="status">
+          {statusText}
         </span>
       </div>
       <div className={styles.right}>

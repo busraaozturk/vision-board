@@ -23,6 +23,17 @@ export default function App() {
     init()
   }, [init])
 
+  useEffect(() => {
+    const flush = () => useBoardStore.getState().flushSave()
+    const onVisibility = () => document.hidden && flush()
+    document.addEventListener('visibilitychange', onVisibility)
+    window.addEventListener('pagehide', flush)
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      window.removeEventListener('pagehide', flush)
+    }
+  }, [])
+
   return (
     <div className={styles.page}>
       <TopBar />

@@ -5,6 +5,7 @@ import { createHistory } from '../../src/store/history.js'
 vi.mock('../../src/store/persist.js', () => ({
   openBoardDb: vi.fn().mockResolvedValue({ get: vi.fn().mockResolvedValue(undefined) }),
   cleanupUnusedImages: vi.fn().mockResolvedValue(undefined),
+  loadImageUrls: vi.fn().mockResolvedValue({}),
   createAutoSave: vi.fn(() => ({ schedule: vi.fn(), flush: vi.fn(), cancel: vi.fn() })),
 }))
 

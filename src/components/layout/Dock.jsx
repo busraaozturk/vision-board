@@ -1,13 +1,35 @@
 // @ts-check
+import { useRef } from 'react'
 import { strings } from '../../data/strings.js'
+import { useBoardStore } from '../../store/boardStore.js'
 import styles from './Dock.module.css'
 
 export default function Dock() {
   const t = strings.dock
+  const inputRef = useRef(/** @type {HTMLInputElement | null} */ (null))
+  const addPhotos = useBoardStore((state) => state.addPhotos)
+  const busy = useBoardStore((state) => state.photoProgress !== null)
 
   return (
-    <div className={styles.dock}>
-      <button type="button" className={`${styles.dockButton} ${styles.primary}`}>
+    <div className={styles.dock} data-dock>
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        data-testid="photo-input"
+        onChange={(event) => {
+          if (event.target.files) addPhotos([...event.target.files])
+          event.target.value = ''
+        }}
+      />
+      <button
+        type="button"
+        className={`${styles.dockButton} ${styles.primary}`}
+        disabled={busy}
+        onClick={() => inputRef.current?.click()}
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"

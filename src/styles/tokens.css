@@ -16,6 +16,9 @@
   --color-stamp-ink: #a3213f;
   --color-board-paper: #faf8f5;
   --color-saving: #c4932f;
+  --color-frame-polaroid: #fbfaf7;
+  --color-tape-light: rgb(244 236 214 / 0.82);
+  --color-tape-dark: rgb(236 226 200 / 0.82);
 
   --font-ui: 'Geist Sans', 'DM Sans', system-ui, sans-serif;
   --font-logo: 'DM Serif Display', Georgia, serif;
@@ -33,6 +36,10 @@
 
   --shadow-panel: 0 1px 2px rgb(41 31 36 / 0.06), 0 6px 20px rgb(41 31 36 / 0.07);
   --shadow-popover: 0 12px 32px rgb(41 31 36 / 0.14);
+  --shadow-handle: 0 2px 6px rgb(0 0 0 / 0.3);
+  --shadow-tape: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-sheet: 0 -10px 30px rgb(41 31 36 / 0.14);
+  --shadow-item: drop-shadow(0 0.4cqw 0.8cqw rgb(50 35 20 / 0.22));
   --shadow-control: 0 1px 2px rgb(41 31 36 / 0.04);
   --shadow-board: 0 1px 2px rgb(41 31 36 / 0.06), 0 14px 36px rgb(41 31 36 / 0.09);
 
@@ -44,6 +51,7 @@
   --space-6: 24px;
 
   --touch-target: 40px;
+  --handle-size: 26px;
 
   --motion-duration: 0.3s;
   --motion-duration-slow: 0.55s;
@@ -53,6 +61,7 @@
 @media (pointer: coarse) {
   :root {
     --touch-target: 44px;
+    --handle-size: 44px;
   }
 }
 

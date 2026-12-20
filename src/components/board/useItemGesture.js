@@ -1,0 +1,126 @@
+// @ts-check
+import { useCallback } from 'react'
+import { DRAG_THRESHOLD_PX, clampPosition, rotationFor, scaleFor } from '../../engine/gestures.js'
+import { SNAP_DISTANCE_PX, snapRect, snapTargets } from '../../engine/snap.js'
+import { useBoardStore } from '../../store/boardStore.js'
+
+/** Diğer ögelerin yüzde cinsinden dikdörtgenleri (yükseklik DOM'dan ölçülür). */
+function otherRects(board, id) {
+  const { items } = useBoardStore.getState().board
+  return items.flatMap((item) => {
+    const element = board.querySelector(`[data-item-id="${item.id}"]`)
+    if (item.id === id || !element) return []
+    const h = (element.offsetHeight / board.offsetHeight) * 100
+    return [{ x: item.x, y: item.y, w: item.w, h }]
+  })
+}
+
+function showGuides(board, x, y) {
+  const vertical = board.querySelector('[data-guide="x"]')
+  const horizontal = board.querySelector('[data-guide="y"]')
+  vertical.hidden = x === null
+  horizontal.hidden = y === null
+  if (x !== null) vertical.style.left = `${x}%`
+  if (y !== null) horizontal.style.top = `${y}%`
+}
+
+const ghostMenu = (on) =>
+  document.querySelector('[data-item-menu]')?.toggleAttribute('data-ghost', on)
+
+/**
+ * Taşı / döndür / ölçekle. Hareket sırasında React durumu güncellenmez: stil doğrudan DOM'a
+ * rAF ile yazılır, bırakınca store'a tek kayıt düşer (bkz. CLAUDE.md → Performans kuralı).
+ * @param {any} item
+ */
+export function useItemGesture(item) {
+  return useCallback(
+    (/** @type {import('react').PointerEvent<HTMLElement>} */ event) => {
+      if (!event.isPrimary || event.button > 0) return
+      event.preventDefault()
+      const { select, updateItem } = useBoardStore.getState()
+      select(item.id)
+      if (item.lock) return
+
+      const element = event.currentTarget
+      const board = /** @type {HTMLElement} */ (element.parentElement)
+      const handle = /** @type {HTMLElement} */ (event.target).dataset.handle
+      const boardRect = board.getBoundingClientRect()
+      const rect = element.getBoundingClientRect()
+      const center = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+      const start = { x: event.clientX, y: event.clientY }
+      const distance = Math.max(8, Math.hypot(start.x - center.x, start.y - center.y))
+      const angle = Math.atan2(start.y - center.y, start.x - center.x)
+      const heightRatio = element.offsetHeight / element.offsetWidth
+      const height = (element.offsetHeight / board.offsetHeight) * 100
+
+      let targets = null
+      let patch = null
+      let last = null
+      let frame = 0
+
+      function apply() {
+        frame = 0
+        if (handle === 'rotate') {
+          const now = Math.atan2(last.clientY - center.y, last.clientX - center.x)
+          patch = { r: rotationFor(item.r || 0, angle, now, last.shiftKey) }
+          element.style.transform = `rotate(${patch.r}deg)`
+        } else if (handle === 'scale') {
+          const ratio = Math.hypot(last.clientX - center.x, last.clientY - center.y) / distance
+          patch = scaleFor(item, ratio, boardRect.width / boardRect.height, heightRatio)
+          element.style.width = `${patch.w}%`
+          element.style.left = `${patch.x}%`
+          element.style.top = `${patch.y}%`
+        } else {
+          let x = item.x + ((last.clientX - start.x) / boardRect.width) * 100
+          let y = item.y + ((last.clientY - start.y) / boardRect.height) * 100
+          let guide = { x: null, y: null }
+          if (!last.altKey) {
+            const snapped = snapRect({ x, y, w: item.w, h: height }, targets, {
+              x: (SNAP_DISTANCE_PX / boardRect.width) * 100,
+              y: (SNAP_DISTANCE_PX / boardRect.height) * 100,
+            })
+            ;({ x, y } = snapped)
+            guide = { x: snapped.guideX, y: snapped.guideY }
+          }
+          patch = clampPosition(x, y)
+          element.style.left = `${patch.x}%`
+          element.style.top = `${patch.y}%`
+          showGuides(board, guide.x, guide.y)
+        }
+      }
+
+      function move(e) {
+        if (e.pointerId !== event.pointerId) return
+        if (!last && Math.hypot(e.clientX - start.x, e.clientY - start.y) < DRAG_THRESHOLD_PX) {
+          return
+        }
+        if (!last) {
+          ghostMenu(true)
+          targets = snapTargets(otherRects(board, item.id))
+        }
+        last = e
+        if (!frame) frame = requestAnimationFrame(apply)
+      }
+
+      function end(e) {
+        if (e.pointerId !== event.pointerId) return
+        element.removeEventListener('pointermove', move)
+        element.removeEventListener('pointerup', end)
+        element.removeEventListener('pointercancel', end)
+        if (frame) {
+          cancelAnimationFrame(frame)
+          apply()
+        }
+        showGuides(board, null, null)
+        ghostMenu(false)
+        if (patch) updateItem(item.id, patch)
+      }
+
+      element.setPointerCapture?.(event.pointerId)
+      element.addEventListener('pointermove', move)
+      element.addEventListener('pointerup', end)
+      element.addEventListener('pointercancel', end)
+    },
+    [item],
+  )
+}

@@ -18,3 +18,10 @@
     grid-template-rows: auto minmax(0, 1fr);
   }
 }
+
+/* Mobilde öge menüsü alttan açıkken alt çubuğa ayrılan boşluk kalkar (prototipteki gibi). */
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  :global(body.sheet) .main {
+    padding-bottom: 10px;
+  }
+}
