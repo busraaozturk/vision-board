@@ -8,6 +8,7 @@ import Footer from './components/layout/Footer.jsx'
 import TopBar from './components/layout/TopBar.jsx'
 import ClearDialog from './components/dialogs/ClearDialog.jsx'
 import LetterDialog from './components/dialogs/LetterDialog.jsx'
+import PrivacyDialog from './components/dialogs/PrivacyDialog.jsx'
 import TemplateDialog from './components/dialogs/TemplateDialog.jsx'
 import { useShortcuts } from './components/layout/useShortcuts.js'
 import { createPaperTexture } from './engine/paperTexture.js'
@@ -83,6 +84,7 @@ export default function App() {
       )}
       {dialog === 'templates' && <TemplateDialog />}
       {dialog === 'clear' && <ClearDialog />}
+      {dialog === 'privacy' && <PrivacyDialog />}
       <LetterDialog />
     </div>
   )

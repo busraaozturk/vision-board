@@ -5,7 +5,14 @@ import { daysLeft, isDue } from '../../engine/letter.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
-import { MailIcon, MoreIcon, SoundIcon, TemplateIcon, TrashIcon } from '../common/icons.jsx'
+import {
+  MailIcon,
+  MoreIcon,
+  ShieldIcon,
+  SoundIcon,
+  TemplateIcon,
+  TrashIcon,
+} from '../common/icons.jsx'
 import dock from './Dock.module.css'
 import DockPopover from './DockPopover.jsx'
 import styles from './DockPopover.module.css'
@@ -70,6 +77,16 @@ export default function MoreMenu() {
           >
             <TrashIcon />
             {t.clear}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              close()
+              openDialog('privacy')
+            }}
+          >
+            <ShieldIcon />
+            {t.privacy}
           </button>
         </>
       )}

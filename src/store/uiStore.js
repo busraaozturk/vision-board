@@ -22,7 +22,7 @@ export const useUiStore = create((set, get) => ({
   /** Az önce basılan damga (canlandırma için). */
   freshStamp: /** @type {string | null} */ (null),
   /** Açık pencere. */
-  dialog: /** @type {'templates' | 'clear' | 'letter' | null} */ (null),
+  dialog: /** @type {'templates' | 'clear' | 'privacy' | null} */ (null),
   previewing: false,
   arranging: false,
   notice: /** @type {string | null} */ (null),

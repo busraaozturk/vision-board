@@ -141,3 +141,11 @@ test('günü gelen mektup kendiliğinden açılır, metin düz yazı olarak gör
   await page.reload()
   await expect(page.getByRole('dialog').getByText('<b>merhaba</b>')).toBeVisible()
 })
+
+test('gizlilik metni menüden açılır ve Esc ile kapanır', async ({ page }) => {
+  await more(page, 'Gizlilik')
+  const dialog = page.getByRole('dialog', { name: 'Gizlilik' })
+  await expect(dialog.getByText('Verilerin cihazında kalır')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(dialog).toHaveCount(0)
+})

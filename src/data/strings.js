@@ -207,6 +207,34 @@ export const strings = {
     soundOn: 'Sesler açık',
     soundOff: 'Sesler kapalı',
     clear: 'Panoyu temizle',
+    privacy: 'Gizlilik',
+  },
+  privacy: {
+    title: 'Gizlilik',
+    close: 'Kapat',
+    /** @type {[string, string][]} */
+    sections: [
+      [
+        'Verilerin cihazında kalır',
+        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. Hiçbiri bir sunucuya gönderilmez; indirdiğin görsel de cihazında oluşturulur.',
+      ],
+      [
+        'Hesap, çerez ve takip yok',
+        'Üyelik istemiyoruz; çerez, reklam ya da analiz aracı kullanmıyoruz. Ses ve kılavuz tercihlerin de tarayıcında tutulur.',
+      ],
+      [
+        'Barındırma kayıtları',
+        'Site Vercel üzerinde barındırılır. Sayfa açılırken Vercel, her web sitesinde olduğu gibi IP adresi ve tarayıcı bilgisi gibi teknik kayıtları işleyebilir.',
+      ],
+      [
+        'KVKK notu',
+        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan, saklanan ya da paylaşılan bir kişisel veri yoktur.',
+      ],
+      [
+        'Silme ve kaybolma riski',
+        'Tarayıcı verilerini temizlersen pano ve mektup kalıcı olarak silinir. Safari, uzun süre açılmayan sitelerin verilerini kendiliğinden silebilir; uygulamayı ana ekrana ekle ve panonu ara ara görsel olarak indir.',
+      ],
+    ],
   },
   clearDialog: {
     text: 'Panodaki her şey silinsin mi? “Geri al” ile geri getirebilirsin.',

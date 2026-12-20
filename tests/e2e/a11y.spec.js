@@ -38,6 +38,7 @@ const SCREENS = {
   'mektup penceresi': (page) => openMore(page, 'Geleceğe mektup yaz'),
   'temizleme onayı': (page) => openMore(page, 'Panoyu temizle'),
   'diğer menüsü': (page) => openMore(page),
+  'gizlilik penceresi': (page) => openMore(page, 'Gizlilik'),
   'düzenle menüsü': (page) => page.getByRole('button', { name: 'Düzenle', exact: true }).click(),
   'süs paneli': (page) => page.getByRole('button', { name: 'Süsle' }).click(),
   'indirme penceresi': (page) => page.getByRole('button', { name: 'İndir', exact: true }).click(),
