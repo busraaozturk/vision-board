@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 9 — Kalite ve PWA** sürüyor (`adim-9-kalite` dalı, henüz `main`'e birleştirilmedi). Kalan: gerçek cihaz testi (iPhone Safari, Android Chrome) ve onay bekleyen erişilebilirlik farkları. Adım 0–8 tamamlandı.
+**Adım 9 — Kalite ve PWA** sürüyor (`adim-9-kalite` dalı, henüz `main`'e birleştirilmedi). Kalan: gerçek cihaz testi (iPhone Safari, Android Chrome). Adım 0–8 tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -54,10 +54,10 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — PWA: `vite-plugin-pwa` + `workbox-build`, `workbox-window`. Yeni sürüm açık sekmeler kapanınca devreye girer (yazarken sayfa yenilenmez). Simgeler kendi çizimimiz (`scripts/make-icons.mjs`).
 - 20.12.2026 — Erişilebilirlik denetimi için geliştirme bağımlılığı `@axe-core/playwright`. Pano içeriği (rengi kullanıcı seçer) denetim dışında.
 - 20.12.2026 — `npm run e2e` artık derlemeyi de yapar: çevrimdışı testleri (`tests/pwa/`) derlenmiş sürümde çalışır.
-- 20.12.2026 — Viewport etiketi prototiple eşitlendi (`viewport-fit=cover`, `interactive-widget=resizes-content`, `maximum-scale=1`); eksikliği çentikli telefonlarda güvenli alanları etkisiz bırakıyordu.
+- 20.12.2026 — Viewport etiketi prototiple eşitlendi (`viewport-fit=cover`, `interactive-widget=resizes-content`); eksikliği çentikli telefonlarda güvenli alanları etkisiz bırakıyordu.
+- 20.12.2026 — Kullanıcı onayıyla prototipten bilinçli erişilebilirlik farkları: (1) ikincil metin rengi `#7d7076` → `#72666c` (WCAG AA kontrastı; şablonların kendi yazı renkleri değişmedi); (2) `maximum-scale=1` kaldırıldı (sayfa yakınlaştırılabilir); (3) odak bir düğme ya da bağlantıdayken Enter seçili metni düzenlemeye açmaz.
 
 ## Bilinen sorunlar (yeni)
-- Onay bekliyor (prototipten fark yaratır): (1) ikincil gri metin (`#7d7076`) 4,1–4,3 kontrastla WCAG AA sınırının (4,5) altında; (2) `maximum-scale=1` Android'de sayfa yakınlaştırmayı engeller; (3) bir metin seçiliyken odak düğmedeyken Enter düğmeye basmak yerine metni düzenlemeye açar.
 - iOS Simülatörü için Xcode kurulu değil; Playwright WebKit de kurulu değil. Safari hiç denenmedi.
 - `npm audit`: geliştirme bağımlılıklarında (Workbox → `glob`/`minimatch`) 4 orta düzey uyarı; yayınlanan koda girmiyor (`npm audit --omit=dev` temiz).
 - Sesler yalnızca kodda doğrulandı; kulakla dinlenip prototiple karşılaştırılmadı.

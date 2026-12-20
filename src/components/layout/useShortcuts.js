@@ -42,7 +42,8 @@ function handleKey(/** @type {KeyboardEvent} */ event) {
     else if (key === '0') run(fitZoom)
   } else if ((event.key === 'Delete' || event.key === 'Backspace') && item && !item.lock) {
     run(() => store.removeItem(item.id))
-  } else if (event.key === 'Enter' && item?.t === 'txt') {
+  } else if (event.key === 'Enter' && item?.t === 'txt' && !active?.closest('button, a[href]')) {
+    // Odak bir düğmedeyse Enter o düğmeye aittir.
     run(() => flushSync(() => store.startEdit(item.id)))
   }
 }

@@ -194,3 +194,14 @@ test('mobilde süs paneli alttan açılır; yazarken alt çubuk gizlenir', async
   await addText(page, 'a')
   await expect(page.getByRole('button', { name: 'Süsle' })).toBeHidden()
 })
+
+test('odak düğmedeyken Enter düğmeye basar, metni düzenlemeye açmaz', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('status')).toHaveText('Kaydedildi')
+  await addText(page, 'Merhaba')
+  await page.keyboard.press('Escape')
+  await note(page).click()
+  await textMenu(page).getByRole('button', { name: 'Çoğalt' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(note(page)).toHaveCount(2)
+})

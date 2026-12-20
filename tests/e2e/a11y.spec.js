@@ -6,10 +6,8 @@ import { expect, test } from '@playwright/test'
 async function violations(page) {
   const result = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    // İkisi de prototipten gelen, onay bekleyen farklar (bkz. docs/STATUS.md → Bilinen sorunlar):
-    // `maximum-scale=1` ve ikincil gri metnin 4.1–4.3 kontrastı.
     // "A−"/"A+" bir sözcük değil simgedir; ad olarak "Yazıyı küçült/büyüt" doğrudur.
-    .disableRules(['meta-viewport', 'color-contrast', 'label-content-name-mismatch'])
+    .disableRules(['label-content-name-mismatch'])
     .exclude('[data-testid="board"]')
     .analyze()
   return result.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(' | ')}`)
