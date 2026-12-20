@@ -6,9 +6,7 @@
   border-radius: var(--radius-board);
   overflow: hidden;
   container-type: inline-size;
-  box-shadow:
-    0 1px 2px rgb(41 31 36 / 0.06),
-    0 14px 36px rgb(41 31 36 / 0.09);
+  box-shadow: var(--shadow-board);
   background: var(--color-board-paper);
   transition:
     background var(--motion-duration),

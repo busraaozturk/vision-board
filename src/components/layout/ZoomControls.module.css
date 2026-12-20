@@ -12,7 +12,7 @@
   background: var(--color-white);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-button);
-  box-shadow: 0 1px 2px rgb(41 31 36 / 0.04);
+  box-shadow: var(--shadow-control);
 }
 
 .button {
@@ -42,7 +42,7 @@
   padding: 0;
   display: grid;
   place-items: center;
-  box-shadow: 0 1px 2px rgb(41 31 36 / 0.04);
+  box-shadow: var(--shadow-control);
 }
 
 @media (max-width: 700px) {

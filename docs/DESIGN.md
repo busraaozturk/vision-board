@@ -22,7 +22,7 @@ Uygulama **her zaman açık temada** çalışır (cihaz karanlık modda olsa bil
 | Kullanım | Font |
 |---|---|
 | Logo ("vision."), başlıklar | DM Serif Display (italik logo) |
-| Arayüz | Geist (400/500/600) |
+| Arayüz | Geist (400/500/600; Fontsource adı `Geist Sans`) |
 | Notlar — Sade | DM Sans |
 | Notlar — Zarif | Playfair Display |
 | Notlar — El yazısı | Caveat |

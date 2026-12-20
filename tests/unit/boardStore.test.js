@@ -73,7 +73,7 @@ describe('useBoardStore', () => {
   it('init: kayıt yoksa yeni panoyu hemen kaydeder (flush)', async () => {
     await useBoardStore.getState().init()
     const autoSave = persist.createAutoSave.mock.results.at(-1).value
-    expect(autoSave.flush).toHaveBeenCalledWith(expect.objectContaining({ title: 'Panom' }))
+    expect(autoSave.flush).toHaveBeenCalledWith(expect.objectContaining({ title: '2027 panom' }))
   })
 
   it('init: kayıt varsa durumu "saved" yapar, hemen kaydetmez', async () => {

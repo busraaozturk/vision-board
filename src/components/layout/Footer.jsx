@@ -1,3 +1,4 @@
+// @ts-check
 import { strings } from '../../data/strings.js'
 import Dock from './Dock.jsx'
 import styles from './Footer.module.css'

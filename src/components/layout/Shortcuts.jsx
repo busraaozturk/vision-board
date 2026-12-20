@@ -1,3 +1,4 @@
+// @ts-check
 import { strings } from '../../data/strings.js'
 import styles from './Shortcuts.module.css'
 

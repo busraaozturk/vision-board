@@ -4,7 +4,6 @@
 export const strings = {
   topBar: {
     logo: 'vision.',
-    defaultTitle: 'Panom',
     editTitle: 'Pano adını düzenle',
     undo: 'Geri al',
     redo: 'İleri al',
@@ -22,16 +21,15 @@ export const strings = {
     background: 'Zemin',
     size: 'Pano boyutu',
     writeLetter: 'Geleceğe mektup yaz',
-    /** @type {[string, string][]} */
-    backgrounds: [
-      ['paper', 'Kâğıt'],
-      ['#1e2a4a', 'Lacivert'],
-      ['#262626', 'Kömür'],
-      ['#ffffff', 'Beyaz'],
-      ['#f6c9c0', 'Pudra'],
-      ['#ff5a36', 'Mercan'],
-      ['#e6e0ff', 'Lila'],
-    ],
+    backgroundNames: {
+      paper: 'Kâğıt',
+      navy: 'Lacivert',
+      charcoal: 'Kömür',
+      white: 'Beyaz',
+      blush: 'Pudra',
+      coral: 'Mercan',
+      lilac: 'Lila',
+    },
     /** @type {[string, string][]} */
     ratios: [
       ['16/9', '16:9 Yatay'],

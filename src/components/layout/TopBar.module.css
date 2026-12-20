@@ -90,7 +90,7 @@
   height: 7px;
   margin: 4px;
   border-radius: 50%;
-  background: #c4932f;
+  background: var(--color-saving);
 }
 
 .status[data-status='error'] {
@@ -127,8 +127,12 @@
     max-width: 34vw;
   }
 
-  .titleEdit,
-  .status {
+  /* Üst öncelik: .titleEdit, global .iconButton sınıfıyla aynı özgüllükte bir display değeri
+     taşıyor; derleme sırasına bağlı kalmamak için burada ata seçiciyle özgüllük artırılıyor. */
+  .topBar .titleEdit,
+  .status,
+  .statusDivider,
+  .logoDivider {
     display: none;
   }
 

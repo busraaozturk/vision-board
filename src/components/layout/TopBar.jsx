@@ -1,9 +1,11 @@
+// @ts-check
 import { strings } from '../../data/strings.js'
 import { selectCanRedo, selectCanUndo, useBoardStore } from '../../store/boardStore.js'
 import styles from './TopBar.module.css'
 
 export default function TopBar() {
   const t = strings.topBar
+  const title = useBoardStore((state) => state.board.title)
   const saveStatus = useBoardStore((state) => state.saveStatus)
   const canUndo = useBoardStore(selectCanUndo)
   const canRedo = useBoardStore(selectCanRedo)
@@ -16,9 +18,9 @@ export default function TopBar() {
         <span className={styles.logo} aria-label="vision">
           {t.logo}
         </span>
-        <span className="divider" />
+        <span className={`divider ${styles.logoDivider}`} />
         <div className={styles.titleGroup}>
-          <h1 className={styles.title}>{t.defaultTitle}</h1>
+          <h1 className={styles.title}>{title}</h1>
           <button
             type="button"
             className={`iconButton ${styles.titleEdit}`}
@@ -39,7 +41,7 @@ export default function TopBar() {
             </svg>
           </button>
         </div>
-        <span className="divider" />
+        <span className={`divider ${styles.statusDivider}`} />
         <span className={styles.status} data-status={saveStatus} role="status">
           {t.status[saveStatus] ?? t.status.idle}
         </span>

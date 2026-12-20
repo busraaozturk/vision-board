@@ -20,7 +20,7 @@ Prototipi, bakımı kolay, test edilebilir ve canlıya alınabilir bir React pro
 - **vite-plugin-pwa** — kurulabilir uygulama
 - **Vitest + React Testing Library** (birim), **Playwright** (uçtan uca)
 - **ESLint + Prettier**
-- Yayın: **Vercel** (GitHub'a gönderimde otomatik)
+- Yayın: **Vercel** (bağlantı Adım 10'da yapılacak; sonrasında GitHub'a gönderimde otomatik)
 
 Yeni bir kütüphane eklemeden önce gerekçesini `docs/STATUS.md` içindeki "Kararlar" bölümüne yaz.
 
@@ -44,12 +44,13 @@ Yeni bir kütüphane eklemeden önce gerekçesini `docs/STATUS.md` içindeki "Ka
 ## Çalışma akışı (her görevde uy)
 1. `docs/STATUS.md` → "Sıradaki adım"ı oku. Yalnızca o adım üzerinde çalış.
 2. Prototipteki ilgili davranışı incele, sonra uygula.
-3. İlgili testleri yaz/güncelle; `npm run lint` ve `npm test` geçmeden adımı bitmiş sayma.
+3. İlgili testleri yaz/güncelle; `npm run lint` ve `npm test` geçmeden adımı bitmiş sayma. Her adımda `npm run e2e` de geçmeli; arayüzü etkileyen her değişiklikten sonra Playwright ile ekran görüntüsü alıp prototiple karşılaştır.
 4. `docs/STATUS.md` dosyasını güncelle: tamamlananlar, kararlar, bilinen sorunlar, sıradaki adım.
 5. Anlamlı, Türkçe commit mesajı: `adım-3: boardStore ve geçmiş eklendi` gibi. Doğrudan `main`'e değil, adım dalına (`adim-3-store`) commit et; adım bitince birleştir.
 6. Kapsam dışı fikirleri uygulama; `docs/STATUS.md` → "Fikirler" bölümüne yaz.
 
 ## Yasaklar
+- Ev dizinindeki (`/Users/busraozturk`) ayrı git deposunda `git add` çalıştırma; bu proje kendi deposunda yönetilir.
 - TypeScript, sunucu, veritabanı, kullanıcı hesabı ekleme (ilk sürümde).
 - Prototipteki bir özelliği sessizce çıkarma veya davranışını değiştirme. Değişiklik gerekiyorsa önce sor.
 - `.env`, anahtar, token veya kişisel veri commit etme.

@@ -27,7 +27,7 @@ tests/e2e/                         → Playwright uçtan uca testleri
 ## Başlangıç
 1. `prototype/vision-board-prototype.html` dosyasını tarayıcıda açarak uygulamayı gör.
 2. Bu klasörü Claude Code'da aç.
-3. `docs/PLAN.md` → Adım 0'daki görev metnini Claude Code'a ver.
+3. `docs/STATUS.md` → "Sıradaki adım"a bak; ilgili görev metni `docs/PLAN.md`'de.
 
 ## Teknoloji
-React + JavaScript, Vite, Zustand, IndexedDB, PWA, Vitest, Playwright, Vercel.
+React + JavaScript, Vite, Zustand, IndexedDB, Fontsource, PWA (vite-plugin-pwa, Adım 9), Vitest, Playwright, Vercel.

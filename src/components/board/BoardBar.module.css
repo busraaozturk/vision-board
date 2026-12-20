@@ -52,3 +52,21 @@
   border-radius: 2px;
   flex: none;
 }
+
+.letterButton {
+  margin-left: auto;
+}
+
+.letterButton svg {
+  color: var(--color-primary);
+}
+
+@media (max-width: 560px) {
+  .letterButton {
+    padding: 0 12px;
+  }
+
+  .letterButton span {
+    display: none;
+  }
+}

@@ -75,7 +75,11 @@ describe('createAutoSave', () => {
     await vi.advanceTimersByTimeAsync(SAVE_DEBOUNCE_MS)
 
     expect(db.put).toHaveBeenCalledTimes(1)
-    expect(db.put).toHaveBeenCalledWith('kv', expect.objectContaining({ title: 'Panom' }), 'state')
+    expect(db.put).toHaveBeenCalledWith(
+      'kv',
+      expect.objectContaining({ title: '2027 panom' }),
+      'state',
+    )
     expect(statuses).toEqual(['saving', 'saved'])
   })
 

@@ -1,3 +1,4 @@
+// @ts-check
 import { useBoardStore } from '../../store/boardStore.js'
 import { ratioToNumber } from '../../engine/ratio.js'
 import styles from './Board.module.css'
@@ -9,6 +10,7 @@ export default function Board() {
 
   return (
     <div
+      data-testid="board"
       className={`${styles.board} ${isPaper ? 'paper' : ''}`}
       style={{ '--ratio': ratioToNumber(r), background: isPaper ? undefined : bg }}
     />

@@ -1,3 +1,4 @@
+// @ts-check
 import { useEffect } from 'react'
 import styles from './App.module.css'
 import Board from './components/board/Board.jsx'

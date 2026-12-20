@@ -1,3 +1,4 @@
+// @ts-check
 import styles from './Stage.module.css'
 
 export default function Stage({ children }) {

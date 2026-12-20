@@ -1,4 +1,6 @@
+// @ts-check
 import { useEffect, useRef, useState } from 'react'
+import { BACKGROUNDS } from '../../data/backgrounds.js'
 import { strings } from '../../data/strings.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import styles from './BoardBar.module.css'
@@ -69,14 +71,14 @@ export default function BoardBar() {
         </button>
         {openMenu === 'bg' && (
           <div className={`popover ${styles.swatchGrid}`} aria-label={t.background}>
-            {t.backgrounds.map(([value, name]) => (
+            {BACKGROUNDS.map(({ id, value }) => (
               <button
                 key={value}
                 type="button"
                 className={`colorSwatch ${value === bg ? 'on' : ''} ${value === 'paper' ? 'paper' : ''}`}
                 style={value === 'paper' ? undefined : { background: value }}
-                title={name}
-                aria-label={name}
+                title={t.backgroundNames[id]}
+                aria-label={t.backgroundNames[id]}
                 onClick={() => {
                   setBackground(value)
                   closeMenu()
@@ -128,7 +130,7 @@ export default function BoardBar() {
           </div>
         )}
       </div>
-      <button type="button" className="pill" aria-haspopup="dialog">
+      <button type="button" className={`pill ${styles.letterButton}`} aria-haspopup="dialog">
         <svg
           viewBox="0 0 24 24"
           fill="none"
