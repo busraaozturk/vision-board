@@ -30,17 +30,38 @@ export const strings = {
       coral: 'Mercan',
       lilac: 'Lila',
     },
-    /** @type {[string, string][]} */
-    ratios: [
-      ['16/9', '16:9 Yatay'],
-      ['9/16', '9:16 Dikey'],
-      ['1/1', '1:1 Kare'],
-      ['1179/2556', 'Kilit ekranı · iPhone'],
-      ['1080/2400', 'Kilit ekranı · Android'],
-      ['210/297', 'A4 Dikey'],
-      ['297/210', 'A4 Yatay'],
-      ['297/420', 'A3 Dikey'],
-      ['420/297', 'A3 Yatay'],
+    /** @type {[string, [string, string][]][]} */
+    ratioGroups: [
+      [
+        'Genel',
+        [
+          ['16/9', '16:9 Yatay'],
+          ['9/16', '9:16 Dikey'],
+          ['1/1', '1:1 Kare'],
+        ],
+      ],
+      [
+        'Duvar kâğıdı',
+        [
+          ['1179/2556', 'Kilit ekranı · iPhone'],
+          ['1080/2400', 'Kilit ekranı · Android'],
+          ['2048/2732', 'Tablet Dikey'],
+          ['2732/2048', 'Tablet Yatay'],
+          ['2560/1600', 'Masaüstü · 16:10'],
+          ['2560/1440', 'Masaüstü · 16:9'],
+        ],
+      ],
+      [
+        'Baskı',
+        [
+          ['148/210', 'A5 Dikey'],
+          ['210/148', 'A5 Yatay'],
+          ['210/297', 'A4 Dikey'],
+          ['297/210', 'A4 Yatay'],
+          ['297/420', 'A3 Dikey'],
+          ['420/297', 'A3 Yatay'],
+        ],
+      ],
     ],
   },
   dock: {
@@ -182,6 +203,7 @@ export const strings = {
     format: 'Biçim',
     resolution: 'Çözünürlük',
     info: (width, height) => `${width} × ${height} piksel · yalnızca pano`,
+    wallpaperInfo: (width, height) => `${width} × ${height} piksel · duvar kâğıdı için tam boyut`,
     lockInfo: (width, height, name) => `${width} × ${height} piksel · ${name} için tam boyut`,
     /** @type {Record<string, string>} */
     lockNames: { '1179/2556': 'iPhone kilit ekranı', '1080/2400': 'Android kilit ekranı' },

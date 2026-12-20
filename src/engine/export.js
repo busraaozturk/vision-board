@@ -3,6 +3,7 @@
 import { EXPORT_COLORS as C } from '../data/exportStyle.js'
 import { LOCK_SCREENS } from '../data/lockScreens.js'
 import { PAPER_SIZES } from '../data/paperSizes.js'
+import { WALLPAPERS } from '../data/wallpapers.js'
 import { drawItem } from './exportItems.js'
 import { loadImage } from './image.js'
 import { buildPdf } from './pdf.js'
@@ -12,11 +13,11 @@ const LONG_SIDE = 1200
 const JPEG_QUALITY = 0.92
 
 /**
- * 1x = 1200px uzun kenar; kilit ekranı ve kâğıt boyutlarında ölçekten bağımsız sabit boyut.
+ * 1x = 1200px uzun kenar; kilit ekranı, duvar kâğıdı ve kâğıt boyutlarında ölçekten bağımsız sabit boyut.
  * @param {string} ratio @param {number} scale @returns {[number, number]}
  */
 export function exportSize(ratio, scale) {
-  const fixed = LOCK_SCREENS[ratio] || PAPER_SIZES[ratio]
+  const fixed = LOCK_SCREENS[ratio] || WALLPAPERS[ratio] || PAPER_SIZES[ratio]
   if (fixed) return [fixed.width, fixed.height]
   const value = ratioToNumber(ratio)
   return value >= 1

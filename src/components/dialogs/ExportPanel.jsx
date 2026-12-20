@@ -3,6 +3,7 @@
 import { createPortal } from 'react-dom'
 import { LOCK_SCREENS } from '../../data/lockScreens.js'
 import { PAPER_SIZES } from '../../data/paperSizes.js'
+import { WALLPAPERS } from '../../data/wallpapers.js'
 import { strings } from '../../data/strings.js'
 import { exportSize } from '../../engine/export.js'
 import { useBoardStore } from '../../store/boardStore.js'
@@ -42,9 +43,11 @@ export default function ExportPanel({ panelRef, settings, onChange, busy, messag
   const [width, height] = exportSize(ratio, settings.scale)
   const isLock = Boolean(LOCK_SCREENS[ratio])
   const paper = PAPER_SIZES[ratio]
+  const isWallpaper = Boolean(WALLPAPERS[ratio])
   const format = usableFormat(settings.format, ratio)
   let info = t.info(width, height)
   if (isLock) info = t.lockInfo(width, height, t.lockNames[ratio])
+  if (isWallpaper) info = t.wallpaperInfo(width, height)
   if (paper) info = t.paperInfo(paper.name, paper.mm)
 
   const panel = (
@@ -61,7 +64,7 @@ export default function ExportPanel({ panelRef, settings, onChange, busy, messag
         text={(format) => format.toUpperCase()}
         onChange={(format) => onChange({ ...settings, format })}
       />
-      {!isLock && !paper && (
+      {!isLock && !isWallpaper && !paper && (
         <Choice
           label={t.resolution}
           options={SCALES}
