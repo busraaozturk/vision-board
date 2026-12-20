@@ -37,6 +37,10 @@ export const strings = {
       ['1/1', '1:1 Kare'],
       ['1179/2556', 'Kilit ekranı · iPhone'],
       ['1080/2400', 'Kilit ekranı · Android'],
+      ['210/297', 'A4 Dikey'],
+      ['297/210', 'A4 Yatay'],
+      ['297/420', 'A3 Dikey'],
+      ['420/297', 'A3 Yatay'],
     ],
   },
   dock: {
@@ -181,7 +185,9 @@ export const strings = {
     lockInfo: (width, height, name) => `${width} × ${height} piksel · ${name} için tam boyut`,
     /** @type {Record<string, string>} */
     lockNames: { '1179/2556': 'iPhone kilit ekranı', '1080/2400': 'Android kilit ekranı' },
+    paperInfo: (name, [w, h]) => `${name} · ${w} × ${h} mm · baskıya uygun`,
     go: 'Görseli indir',
+    goPdf: 'PDF indir',
     busy: 'Hazırlanıyor…',
     working: 'Görsel oluşturuluyor, bu birkaç saniye sürebilir.',
     done: 'İndirildi.',
