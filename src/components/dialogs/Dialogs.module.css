@@ -69,3 +69,14 @@
   border-radius: 8px;
   background: var(--color-thumb);
 }
+
+.privacy {
+  width: min(560px, 100%);
+  padding: 24px;
+  font-size: 14.5px;
+}
+
+.privacy h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}

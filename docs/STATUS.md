@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 10 — Yayın** (bkz. docs/PLAN.md). Adım 0–9 tamamlandı. Adım 10'da ayrıca: Adım 9'dan ertelenen gerçek cihaz testi (iPhone Safari, Android Chrome), adres duyurulmadan önce.
+**Adım 10 — Yayın** sürüyor. Kalan: (1) Vercel bağlantısı (proje sahibi yapar), (2) yayın adresinde kontrol ve gerçek cihaz testi (iPhone Safari, Android Chrome), (3) `v1.0.0` etiketi. İsteğe bağlı: alan adı, gizlilik metnine iletişim adresi.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -20,7 +20,7 @@
 | 7 | Dışa aktarma | ✅ Tamamlandı (20 Aralık 2026) |
 | 8 | Ürün özellikleri | ✅ Tamamlandı (20 Aralık 2026) |
 | 9 | Kalite ve PWA | ✅ Tamamlandı (20 Aralık 2026; cihaz testi Adım 10'a ertelendi) |
-| 10 | Yayın | ⬜ |
+| 10 | Yayın | ⏳ Hazırlık bitti; Vercel bağlantısı bekliyor |
 
 Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · ⚠️ sorun var
 
@@ -56,8 +56,12 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — `npm run e2e` artık derlemeyi de yapar: çevrimdışı testleri (`tests/pwa/`) derlenmiş sürümde çalışır.
 - 20.12.2026 — Viewport etiketi prototiple eşitlendi (`viewport-fit=cover`, `interactive-widget=resizes-content`); eksikliği çentikli telefonlarda güvenli alanları etkisiz bırakıyordu.
 - 20.12.2026 — Kullanıcı onayıyla prototipten bilinçli erişilebilirlik farkları: (1) ikincil metin rengi `#7d7076` → `#72666c` (WCAG AA kontrastı; şablonların kendi yazı renkleri değişmedi); (2) `maximum-scale=1` kaldırıldı (sayfa yakınlaştırılabilir); (3) odak bir düğme ya da bağlantıdayken Enter seçili metni düzenlemeye açmaz.
+- 20.12.2026 — Gizlilik metni ve KVKK notu uygulama içinde (⋯ → Gizlilik); prototipte yoktur. Hukuki danışmanlıkla gözden geçirilmedi, iletişim adresi içermiyor.
+- 20.12.2026 — Analitik eklenmedi (isteğe bağlıydı).
+- 20.12.2026 — `vercel.json`: güvenlik başlıkları ve `assets/` için uzun süreli önbellek. İçerik güvenlik politikası (CSP) eklenmedi. Node sürümü `24.x`.
 
 ## Bilinen sorunlar (yeni)
+- Safari, uzun süre açılmayan sitelerin verilerini silebilir; ana ekrana eklenmeyen kullanımda pano ve mektup kaybolabilir (gizlilik metninde uyarı var).
 - Gerçek telefonda hiç test yapılmadı (20.12.2026'da Adım 10'a ertelendi); ana ekrana kurulum ve çevrimdışı çalışma yayın adresinde denenmeli.
 - iOS Simülatörü için Xcode kurulu değil; Playwright WebKit de kurulu değil. Safari hiç denenmedi.
 - `npm audit`: geliştirme bağımlılıklarında (Workbox → `glob`/`minimatch`) 4 orta düzey uyarı; yayınlanan koda girmiyor (`npm audit --omit=dev` temiz).
@@ -100,3 +104,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Adım 7 (`adim-7-disa-aktarma`): PNG/JPG, 1x/2x/3x ve kilit ekranı boyutları (`engine/export.js`, `engine/exportItems.js`), indirme penceresi ve hata durumları. Aynı pano prototipte ve uygulamada indirilip karşılaştırıldı (2400×2400, belirgin farklı piksel yok). Adım 5'ten kalan hata düzeltildi: yeni metin boş açılıyor ve yazmadan çıkınca siliniyordu. `main`'e birleştirildi.
 - 20.12.2026 — Adım 8 (`adim-8-urun`): 6 şablon ve şablon penceresi, "Gerçekleşti" damgası/sayacı/görsele çizimi, "Gelecekteki bana" mektubu, sesler, kilit ekranı kılavuzu, tek dokunuşla düzenleme, ön izleme, ⋯ menüsü, panoyu temizleme ve pano adını düzenleme. Masaüstü, mobil ve indirilen görsel prototiple karşılaştırıldı. Önceki adımdan kalan bir fark düzeltildi: boyut düğmesindeki simge her oranda kare görünüyordu. `main`'e birleştirildi.
 - 20.12.2026 — Adım 9 (`adim-9-kalite`): PWA (manifest, simgeler, çevrimdışı), axe erişilebilirlik testleri (10 ekran, masaüstü ve mobil), küçük kalan dokunma alanları 44px yapıldı, dokunmatik mobil senaryolar, 40 ögeli sürükleme ölçümü (4 kat yavaşlatılmış işlemci, headless Chromium: kare ortancası 16,7 ms). `public/` içindeki README'ler `docs/ASSETS.md`'ye taşındı.
+- 20.12.2026 — Adım 10 (`adim-10-yayin`): gizlilik penceresi, `vercel.json`, sürüm 1.0.0.
