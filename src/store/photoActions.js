@@ -7,6 +7,7 @@ import {
   shrinkImage,
 } from '../engine/photo.js'
 import { fillSlot } from '../engine/newItems.js'
+import { playSound } from '../engine/sounds.js'
 import { ratioToNumber } from '../engine/ratio.js'
 import { createId } from './id.js'
 
@@ -88,6 +89,7 @@ export function createPhotoActions(set, get, getDb) {
         }
       })
       set({ selectedId: lastId })
+      playSound('rustle')
     },
   }
 }

@@ -2,7 +2,8 @@
 /** Panoyu tuvale yeniden çizip PNG/JPG üretir (ekran görüntüsü değildir). */
 import { EXPORT_COLORS as C } from '../data/exportStyle.js'
 import { LOCK_SCREENS } from '../data/lockScreens.js'
-import { drawItem, loadImage } from './exportItems.js'
+import { drawItem } from './exportItems.js'
+import { loadImage } from './image.js'
 import { ratioToNumber } from './ratio.js'
 
 const LONG_SIDE = 1200
@@ -82,9 +83,10 @@ async function loadFonts(element) {
  * @param {string} options.paperTexture Kâğıt dokusu adresi (yoksa boş)
  * @param {'png' | 'jpg'} options.format
  * @param {number} options.scale
+ * @param {string} [options.grain] Damga dokusu adresi
  * @returns {Promise<Blob>}
  */
-export async function renderImage({ board, element, zoom, paperTexture, format, scale }) {
+export async function renderImage({ board, element, zoom, paperTexture, grain, format, scale }) {
   const [width, height] = exportSize(board.r, scale)
   const boardWidth = element.clientWidth
   if (!boardWidth) throw new Error('board')
@@ -103,7 +105,7 @@ export async function renderImage({ board, element, zoom, paperTexture, format, 
     const node = /** @type {HTMLElement | null} */ (
       element.querySelector(`[data-item-id="${item.id}"]`)
     )
-    if (node) await drawItem(g, { item, element: node, k, unit, zoom })
+    if (node) await drawItem(g, { item, element: node, k, unit, zoom, grain })
   }
 
   return new Promise((resolve, reject) => {

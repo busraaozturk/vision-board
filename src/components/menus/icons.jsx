@@ -37,3 +37,20 @@ export function AlignIcon({ align }) {
     </svg>
   )
 }
+
+export function StampIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M9 4h6v4l-1 3h-4L9 8z" />
+      <path d="M5 14h14v3H5zM7 20h10" />
+    </svg>
+  )
+}

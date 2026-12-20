@@ -25,3 +25,32 @@
     padding-bottom: 10px;
   }
 }
+
+/* Ön izleme: yalnızca pano kalır. */
+:global(body.clean [data-chrome]),
+:global(body.clean [data-dock]),
+:global(body.clean [data-item-menu]) {
+  display: none !important;
+}
+
+.exitPreview {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 14px;
+  z-index: 99;
+  background: var(--color-white);
+  color: var(--color-primary);
+  border-color: var(--color-line);
+  box-shadow: var(--shadow-panel);
+  font-weight: 600;
+}
+
+:global(body.clean) .main {
+  padding: 0;
+  grid-template-rows: 100dvh;
+}
+
+:global(body.clean [data-testid='board']) {
+  border-radius: 0;
+  box-shadow: none;
+}

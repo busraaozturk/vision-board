@@ -4,9 +4,13 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { DECOR, DECOR_CATEGORIES, decorSource } from '../../data/decor/index.js'
 import { strings } from '../../data/strings.js'
+import { playSound } from '../../engine/sounds.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import styles from './DecorPanel.module.css'
 import { useIsSheet } from './useIsSheet.js'
+
+/** @type {Record<string, 'tape' | 'pin' | 'peel' | 'rustle'>} */
+const CATEGORY_SOUNDS = { tape: 'tape', acc: 'pin', sticker: 'peel', doodle: 'rustle' }
 
 /** @param {{ onClose: () => void }} props */
 export default function DecorPanel({ onClose }) {
@@ -59,6 +63,7 @@ export default function DecorPanel({ onClose }) {
               type="button"
               aria-label={t.names[key]}
               onClick={() => {
+                playSound(CATEGORY_SOUNDS[DECOR[key].cat])
                 useBoardStore.getState().addDecor(key)
                 onClose()
               }}

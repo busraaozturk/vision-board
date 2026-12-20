@@ -7,7 +7,7 @@ import ZoomControls from './ZoomControls.jsx'
 
 export default function Footer() {
   return (
-    <div className={styles.footer}>
+    <div data-chrome className={styles.footer}>
       <Shortcuts />
       <div className={styles.mid}>
         <Dock />

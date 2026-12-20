@@ -1,5 +1,6 @@
 // @ts-check
 import { useCallback } from 'react'
+import { playSound } from '../../engine/sounds.js'
 import { DRAG_THRESHOLD_PX, clampPosition, rotationFor, scaleFor } from '../../engine/gestures.js'
 import { SNAP_DISTANCE_PX, snapRect, snapTargets } from '../../engine/snap.js'
 import { useBoardStore } from '../../store/boardStore.js'
@@ -149,8 +150,10 @@ export function useItemGesture(item, onTap) {
         }
         showGuides(board, null, null)
         ghostMenu(false)
-        if (patch) updateItem(item.id, patch)
-        else if (!handle && e.type === 'pointerup') {
+        if (patch) {
+          updateItem(item.id, patch)
+          playSound('tap')
+        } else if (!handle && e.type === 'pointerup') {
           if (wasSelected) onTap.text?.()
           onTap.slot?.()
         }

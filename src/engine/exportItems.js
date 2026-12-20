@@ -5,18 +5,10 @@
  */
 import { EXPORT_COLORS as C, SHADOWS, shadowColor } from '../data/exportStyle.js'
 import { INK, TEXT_STYLES } from '../data/textStyles.js'
+import { drawStamp } from './exportStamp.js'
 import { clamp } from './gestures.js'
+import { loadImage } from './image.js'
 import { hexColor, tornPoints } from './text.js'
-
-/** @param {string} src @returns {Promise<HTMLImageElement>} */
-export function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const image = new Image()
-    image.onload = () => resolve(image)
-    image.onerror = () => reject(new Error('img'))
-    image.src = src
-  })
-}
 
 function shadow(g, unit, [dy, blur, alpha]) {
   g.shadowColor = shadowColor(alpha)
@@ -227,7 +219,7 @@ const PAINTERS = { img: drawPhoto, txt: drawText, deco: drawDecor }
 
 /**
  * @param {CanvasRenderingContext2D} g
- * @param {{item: any, element: HTMLElement, k: number, unit: number, zoom: number}} context
+ * @param {{item: any, element: HTMLElement, k: number, unit: number, zoom: number, grain?: string}} context
  *   `k`: tuval pikseli / ekran pikseli, `unit`: 1cqw'nin tuval karşılığı.
  */
 export async function drawItem(g, context) {
@@ -243,5 +235,7 @@ export async function drawItem(g, context) {
   g.rotate(((item.r || 0) * Math.PI) / 180)
   g.translate(-width / 2, -height / 2)
   await paint(g, { ...context, width, height })
+  const stamp = item.done && element.querySelector('[data-stamp]')
+  if (stamp) await drawStamp(g, stamp, width, height, k, context.grain)
   g.restore()
 }

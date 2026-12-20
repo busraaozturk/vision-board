@@ -1,5 +1,6 @@
 // @ts-check
 import { create } from 'zustand'
+import { createBoardActions } from './boardActions.js'
 import { createDefaultState } from './defaultState.js'
 import { createHistory, pushSnapshot, redo as redoHistory, undo as undoHistory } from './history.js'
 import { createItemActions } from './itemActions.js'
@@ -22,7 +23,7 @@ import { createTextActions } from './textActions.js'
  * @property {() => void} undo
  * @property {() => void} redo
  *
- * @typedef {BoardStoreBase & ReturnType<typeof createItemActions> & ReturnType<typeof createPhotoActions> & ReturnType<typeof createTextActions>} BoardStoreState
+ * @typedef {BoardStoreBase & ReturnType<typeof createBoardActions> & ReturnType<typeof createItemActions> & ReturnType<typeof createPhotoActions> & ReturnType<typeof createTextActions>} BoardStoreState
  */
 
 /** @type {import('idb').IDBPDatabase | null} */
@@ -30,10 +31,14 @@ let db = null
 /** @type {ReturnType<typeof createAutoSave> | null} */
 let autoSave = null
 
+/** Mektup gibi pano dışı kayıtlar aynı veritabanını kullanır. */
+export const getBoardDb = () => db
+
 export const useBoardStore = create((set, get) => ({
   board: createDefaultState(),
   history: createHistory(),
   saveStatus: /** @type {SaveStatus} */ ('idle'),
+  ...createBoardActions(set, get),
   ...createItemActions(set, get),
   ...createPhotoActions(set, get, () => db),
   ...createTextActions(set, get),

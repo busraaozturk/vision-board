@@ -1,58 +1,41 @@
 // @ts-check
+import { setZoom } from '../board/zoomController.js'
 import DownloadButton from '../dialogs/DownloadButton.jsx'
+import TitleEditor from './TitleEditor.jsx'
 import { strings } from '../../data/strings.js'
+import { useUiStore } from '../../store/uiStore.js'
 import { selectCanRedo, selectCanUndo, useBoardStore } from '../../store/boardStore.js'
 import styles from './TopBar.module.css'
 
 export default function TopBar() {
   const t = strings.topBar
-  const title = useBoardStore((state) => state.board.title)
+  const notice = useUiStore((state) => state.notice)
   const saveStatus = useBoardStore((state) => state.saveStatus)
   const progress = useBoardStore((state) => state.photoProgress)
   const photoError = useBoardStore((state) => state.photoError)
-  const statusKey = progress ? 'saving' : photoError ? 'error' : saveStatus
+  const statusKey = progress ? 'saving' : notice || photoError ? 'error' : saveStatus
   const statusText = progress
     ? strings.photoMenu.adding(progress.current, progress.total)
     : photoError
       ? strings.photoMenu.failed
       : (t.status[saveStatus] ?? t.status.idle)
+  const shownStatus = notice ?? statusText
   const canUndo = useBoardStore(selectCanUndo)
   const canRedo = useBoardStore(selectCanRedo)
   const undo = useBoardStore((state) => state.undo)
   const redo = useBoardStore((state) => state.redo)
 
   return (
-    <header className={styles.topBar}>
+    <header className={styles.topBar} data-chrome>
       <div className={styles.left}>
         <span className={styles.logo} aria-label="vision">
           {t.logo}
         </span>
         <span className={`divider ${styles.logoDivider}`} />
-        <div className={styles.titleGroup}>
-          <h1 className={styles.title}>{title}</h1>
-          <button
-            type="button"
-            className={`iconButton ${styles.titleEdit}`}
-            aria-label={t.editTitle}
-            title={t.editTitle}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M4 20h4L19 9l-4-4L4 16z" />
-              <path d="m13.5 6.5 4 4" />
-            </svg>
-          </button>
-        </div>
+        <TitleEditor />
         <span className={`divider ${styles.statusDivider}`} />
         <span className={styles.status} data-status={statusKey} role="status">
-          {statusText}
+          {shownStatus}
         </span>
       </div>
       <div className={styles.right}>
@@ -102,6 +85,11 @@ export default function TopBar() {
           type="button"
           className={`outlineButton ${styles.labelledButton}`}
           aria-label={t.preview}
+          onClick={() => {
+            useBoardStore.getState().select(null)
+            setZoom(1)
+            useUiStore.setState({ previewing: true })
+          }}
         >
           <svg
             viewBox="0 0 24 24"
