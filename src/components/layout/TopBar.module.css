@@ -124,7 +124,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   .topBar {
     padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px
       max(14px, env(safe-area-inset-left));

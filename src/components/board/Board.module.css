@@ -7,6 +7,7 @@
   overflow: hidden;
   container-type: inline-size;
   box-shadow: var(--shadow-board);
+  transform-origin: 0 0;
   background: var(--color-board-paper);
   transition:
     background var(--motion-duration),

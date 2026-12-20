@@ -1,11 +1,12 @@
 // @ts-check
-import { useEffect, useRef } from 'react'
+import { useRef } from 'react'
 import { useBoardStore } from '../../store/boardStore.js'
 import { ratioToNumber } from '../../engine/ratio.js'
 import styles from './Board.module.css'
 import BoardItem from './BoardItem.jsx'
 import { useOutsideDeselect } from './useOutsideDeselect.js'
 import { usePhotoDrop } from './usePhotoDrop.js'
+import { useViewportGestures } from './useViewportGestures.js'
 
 export default function Board() {
   const bg = useBoardStore((state) => state.board.bg)
@@ -16,17 +17,7 @@ export default function Board() {
 
   const dragging = usePhotoDrop(ref)
   useOutsideDeselect()
-
-  // Pano üstü çubuk pano kenarlarına hizalanır (prototipteki gibi); genişlik React durumu olmadan CSS değişkenine yazılır.
-  useEffect(() => {
-    const board = ref.current
-    if (!board || typeof ResizeObserver === 'undefined') return undefined
-    const observer = new ResizeObserver(() => {
-      document.documentElement.style.setProperty('--board-width', `${board.offsetWidth}px`)
-    })
-    observer.observe(board)
-    return () => observer.disconnect()
-  }, [])
+  useViewportGestures(ref)
 
   return (
     <div

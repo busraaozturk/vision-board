@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 6 — Yakınlaştırma, dokunmatik, klavye** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3, 4 ve 5 tamamlandı.
+**Adım 7 — Dışa aktarma** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3, 4, 5 ve 6 tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -16,7 +16,7 @@
 | 3 | Veri, geçmiş, kayıt | ✅ Tamamlandı (19 Aralık 2026) |
 | 4 | Fotoğraf ögesi ve hareket motoru | ✅ Tamamlandı (20 Aralık 2026) |
 | 5 | Metin, süs, fotoğraf yeri | ✅ Tamamlandı (20 Aralık 2026) |
-| 6 | Yakınlaştırma, dokunmatik, klavye | ⬜ |
+| 6 | Yakınlaştırma, dokunmatik, klavye | ✅ Tamamlandı (20 Aralık 2026) |
 | 7 | Dışa aktarma | ⬜ |
 | 8 | Ürün özellikleri | ⬜ |
 | 9 | Kalite ve PWA | ⬜ |
@@ -45,9 +45,12 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 
 - 20.12.2026 — Süs SVG'leri `<img>` içinde data URL olarak çizilir (prototipte HTML olarak ekleniyordu). Neden: `innerHTML`/`dangerouslySetInnerHTML` gerekmez, degrade/filtre kimlikleri ögeler arasında çakışmaz, Adım 7'de tuvale doğrudan çizilebilir. Çizimler `src/data/decor/` altında.
 - 20.12.2026 — Renk/opaklık sürüklenirken değer store'da `preview` olarak tutulur, bırakınca tek geçmiş kaydı düşer. "Sürüklemede React durumu güncellenmez" kuralı taşıma/döndürme/ölçekleme için geçerli kalır.
+- 20.12.2026 — Yakınlaştırma değeri React/Zustand dışında, `components/board/zoomController.js` içinde tutulur ve DOM'a doğrudan yazılır. Neden: iki parmak hareketinde React durumu güncellenmemeli. Yakınlaştırma prototipteki gibi kaydedilmez.
 
 ## Bilinen sorunlar (yeni)
-- Öge menülerinde "Gerçekleşti" düğmesi yok (Adım 8). Klavye kısayolları (metni Enter ile düzenleme dâhil), iki parmakla yakınlaştırma/sürüklemeyi iptal ve pano kaydırma Adım 6'da; sesler Adım 8'de.
+- Öge menülerinde "Gerçekleşti" düğmesi yok (Adım 8). Sesler Adım 8'de.
+- Bir metin seçiliyken Enter, odak bir düğmedeyse bile metni düzenlemeye açar (prototipteki davranış). Erişilebilirlik için Adım 9'da değerlendirilmeli.
+- İki parmak hareketi yalnızca Chromium'da taklit olayla denendi; iPhone Safari ve gerçek cihaz denenmedi.
 - Fotoğraf yeri ögesini arayüzden ekleme yolu Adım 8'deki şablonlarla gelecek; şimdilik yalnızca kayıtlı veriden yüklenir.
 - Metin yazarken mobil klavye davranışı gerçek cihazda denenmedi.
 - Dokunmatik hareketler gerçek cihazda denenmedi (e2e yalnızca fareyle).
@@ -83,3 +86,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — `adim-3-gorsel`: prototiple görsel farklar giderildi (pano üstü çubuk pano kenarlarına hizalı, mektup simgesi bordo, ≤900px'te kayıt durumu yalnızca simge). Logo farkının nedeni bir hataydı: Fontsource `latin-ext-*.css` dosyaları `unicode-range` olmadan yalnızca ek harfleri içeriyor, temel latin harfleri yedek fonta düşüyordu (Geist dışındaki 6 font). Ağırlık dosyalarına (`400.css` vb.) geçildi. Ayrıca genel stiller artık bileşen stillerinden önce içe aktarılıyor. `main`'e birleştirildi.
 - 20.12.2026 — Adım 4 (`adim-4-fotograf`): fotoğraf yükleme (çoklu, sürükle-bırak, 2000px WebP, IndexedDB blob), taşı/döndür/ölçekle (`engine/gestures.js`), hizalama çizgileri (`engine/snap.js`), katman (`engine/layers.js`), klasik/polaroid/bantlı stiller ve fotoğraf menüsü (masaüstünde yüzen, mobilde alt panel). Store'a seçim ve öge işlemleri eklendi (`itemActions.js`, `photoActions.js`). Adım 3'ten eksik kalan "sayfa gizlenince anında kayıt" bağlandı. IndexedDB açılamazsa fotoğraf prototipteki gibi 900px data URL olarak eklenir. `main`'e birleştirildi.
 - 20.12.2026 — Adım 5 (`adim-5-metin-sus`): metin (4 stil, yerinde düzenleme, yazı tipi/boyut/kalın/hizalama/renk), 24 süs ve Süsle paneli, fotoğraf yeri (dokununca galeri, bırakınca dolar). Öge menüsü tek bileşende toplandı (`ItemMenu`). `main`'e birleştirildi.
+- 20.12.2026 — Adım 6 (`adim-6-zoom`): yakınlaştırma (%50–%300, düğmeler, Ctrl+tekerlek, iki parmak), sığdır, boş alanı sürükleyerek kaydırma, ikinci parmakla sürükleme iptali, klavye kısayolları ve Kısayollar paneli; yatay telefon da mobil yerleşimi kullanır. `main`'e birleştirildi.

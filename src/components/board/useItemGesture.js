@@ -3,6 +3,7 @@ import { useCallback } from 'react'
 import { DRAG_THRESHOLD_PX, clampPosition, rotationFor, scaleFor } from '../../engine/gestures.js'
 import { SNAP_DISTANCE_PX, snapRect, snapTargets } from '../../engine/snap.js'
 import { useBoardStore } from '../../store/boardStore.js'
+import { setActiveGesture } from './activeGesture.js'
 
 /** Diğer ögelerin yüzde cinsinden dikdörtgenleri (yükseklik DOM'dan ölçülür). */
 function otherRects(board, id) {
@@ -119,11 +120,29 @@ export function useItemGesture(item, onTap) {
         if (!frame) frame = requestAnimationFrame(apply)
       }
 
-      function end(e) {
-        if (e.pointerId !== event.pointerId) return
+      const original = element.getAttribute('style') || ''
+      const originalText = text?.getAttribute('style') || ''
+
+      function detach() {
         element.removeEventListener('pointermove', move)
         element.removeEventListener('pointerup', end)
         element.removeEventListener('pointercancel', end)
+        setActiveGesture(null)
+      }
+
+      /** İkinci parmak değdi: hareket geri alınır, kayıt düşmez. */
+      function cancel() {
+        detach()
+        cancelAnimationFrame(frame)
+        element.setAttribute('style', original)
+        text?.setAttribute('style', originalText)
+        showGuides(board, null, null)
+        ghostMenu(false)
+      }
+
+      function end(e) {
+        if (e.pointerId !== event.pointerId) return
+        detach()
         if (frame) {
           cancelAnimationFrame(frame)
           apply()
@@ -141,6 +160,7 @@ export function useItemGesture(item, onTap) {
       element.addEventListener('pointermove', move)
       element.addEventListener('pointerup', end)
       element.addEventListener('pointercancel', end)
+      setActiveGesture(cancel)
     },
     [item, onTap],
   )

@@ -6,11 +6,13 @@ import BoardBar from './components/board/BoardBar.jsx'
 import Stage from './components/board/Stage.jsx'
 import Footer from './components/layout/Footer.jsx'
 import TopBar from './components/layout/TopBar.jsx'
+import { useShortcuts } from './components/layout/useShortcuts.js'
 import { createPaperTexture } from './engine/paperTexture.js'
 import { useBoardStore } from './store/boardStore.js'
 
 export default function App() {
   const init = useBoardStore((state) => state.init)
+  useShortcuts()
 
   useEffect(() => {
     const texture = createPaperTexture()

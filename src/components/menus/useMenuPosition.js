@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { clamp } from '../../engine/gestures.js'
 import { useIsSheet } from './useIsSheet.js'
+import { subscribeZoom } from '../board/zoomController.js'
 
 const GAP_EXTRA = 28
 
@@ -50,6 +51,12 @@ export function useMenuPosition(item, expanded) {
     const element = stage.querySelector(`[data-item-id="${item.id}"]`)
     if (element) observer.observe(element)
     return () => observer.disconnect()
+  }, [menu, isSheet, item.id])
+
+  // Yakınlaştırma veya kaydırma ögeyi ekranda oynatır.
+  useEffect(() => {
+    if (!menu || isSheet) return undefined
+    return subscribeZoom(() => place(menu, item.id))
   }, [menu, isSheet, item.id])
 
   useEffect(() => {

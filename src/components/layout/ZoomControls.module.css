@@ -45,7 +45,7 @@
   box-shadow: var(--shadow-control);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   .zoomControls {
     display: none;
   }

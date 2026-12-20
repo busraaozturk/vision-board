@@ -158,6 +158,21 @@ export const strings = {
     addPhoto: 'Fotoğraf ekle',
     pick: '+ Fotoğraf seç',
   },
+  shortcuts: {
+    title: 'Klavye kısayolları',
+    /** @type {[string, string[], string?][]} */
+    rows: [
+      ['Geri al', ['Ctrl', 'Z']],
+      ['İleri al', ['Ctrl', 'Shift', 'Z']],
+      ['Çoğalt', ['Ctrl', 'D']],
+      ['Sil', ['Delete']],
+      ['Metni düzenle', ['Enter']],
+      ['Yakınlaştır / uzaklaştır', ['Ctrl', '+', '−']],
+      ['Ekrana sığdır', ['Ctrl', '0']],
+      ['Hizalamayı kapat', ['Alt'], ' + sürükle'],
+      ['Seçimi kaldır', ['Esc']],
+    ],
+  },
   zoom: {
     zoomOut: 'Uzaklaştır',
     zoomIn: 'Yakınlaştır',
