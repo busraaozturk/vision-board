@@ -108,6 +108,7 @@ Aşağıdaki "Claude Code'a ver" metinlerini olduğu gibi kopyalayıp Claude Cod
 - Vercel'e bağlantı (önizleme adresi) ve üretim ortamı, alan adı
 - Gizlilik metni (veriler yalnızca cihazda), KVKK notu
 - Çerezsiz analitik (ör. Plausible) — isteğe bağlı
+- Gerçek cihaz testi (Adım 9'dan ertelendi): iPhone Safari ve Android Chrome, yayın adresi duyurulmadan önce
 - Sürüm 1.0 etiketi
 
 ---

@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 9 — Kalite ve PWA** sürüyor (`adim-9-kalite` dalı, henüz `main`'e birleştirilmedi). Kalan: gerçek cihaz testi (iPhone Safari, Android Chrome). Adım 0–8 tamamlandı.
+**Adım 10 — Yayın** (bkz. docs/PLAN.md). Adım 0–9 tamamlandı. Adım 10'da ayrıca: Adım 9'dan ertelenen gerçek cihaz testi (iPhone Safari, Android Chrome), adres duyurulmadan önce.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -19,7 +19,7 @@
 | 6 | Yakınlaştırma, dokunmatik, klavye | ✅ Tamamlandı (20 Aralık 2026) |
 | 7 | Dışa aktarma | ✅ Tamamlandı (20 Aralık 2026) |
 | 8 | Ürün özellikleri | ✅ Tamamlandı (20 Aralık 2026) |
-| 9 | Kalite ve PWA | ⏳ Gerçek cihaz testi bekliyor |
+| 9 | Kalite ve PWA | ✅ Tamamlandı (20 Aralık 2026; cihaz testi Adım 10'a ertelendi) |
 | 10 | Yayın | ⬜ |
 
 Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · ⚠️ sorun var
@@ -58,6 +58,7 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Kullanıcı onayıyla prototipten bilinçli erişilebilirlik farkları: (1) ikincil metin rengi `#7d7076` → `#72666c` (WCAG AA kontrastı; şablonların kendi yazı renkleri değişmedi); (2) `maximum-scale=1` kaldırıldı (sayfa yakınlaştırılabilir); (3) odak bir düğme ya da bağlantıdayken Enter seçili metni düzenlemeye açmaz.
 
 ## Bilinen sorunlar (yeni)
+- Gerçek telefonda hiç test yapılmadı (20.12.2026'da Adım 10'a ertelendi); ana ekrana kurulum ve çevrimdışı çalışma yayın adresinde denenmeli.
 - iOS Simülatörü için Xcode kurulu değil; Playwright WebKit de kurulu değil. Safari hiç denenmedi.
 - `npm audit`: geliştirme bağımlılıklarında (Workbox → `glob`/`minimatch`) 4 orta düzey uyarı; yayınlanan koda girmiyor (`npm audit --omit=dev` temiz).
 - Sesler yalnızca kodda doğrulandı; kulakla dinlenip prototiple karşılaştırılmadı.
