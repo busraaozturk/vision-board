@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 5 — Metin, süs, fotoğraf yeri ögeleri** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3 ve 4 tamamlandı.
+**Adım 6 — Yakınlaştırma, dokunmatik, klavye** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3, 4 ve 5 tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -15,7 +15,7 @@
 | 2 | Tasarım sistemi ve arayüz iskeleti | ✅ Tamamlandı (19 Aralık 2026) |
 | 3 | Veri, geçmiş, kayıt | ✅ Tamamlandı (19 Aralık 2026) |
 | 4 | Fotoğraf ögesi ve hareket motoru | ✅ Tamamlandı (20 Aralık 2026) |
-| 5 | Metin, süs, fotoğraf yeri | ⬜ |
+| 5 | Metin, süs, fotoğraf yeri | ✅ Tamamlandı (20 Aralık 2026) |
 | 6 | Yakınlaştırma, dokunmatik, klavye | ⬜ |
 | 7 | Dışa aktarma | ⬜ |
 | 8 | Ürün özellikleri | ⬜ |
@@ -43,11 +43,16 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 19.12.2026 — Pano içindeki boş-pano ipucu metni (prototipte `#empty`) gösterilmeyecek. Neden: Prototipte bu metin sonradan gelen bir CSS kuralıyla (`display:none!important`) her zaman gizli kalıyor — JS açmaya çalışsa da kazanamıyor; yani gerçek prototipte bu metin hiç görünmüyor, yalnızca dock altındaki "Fotoğrafları panoya sürükleyebilirsin." yazısı görünüyor. Kullanıcıya soruldu, prototipe birebir uyma (gizleme) seçildi.
 - 19.12.2026 — `vision-board` klasöründe bağımsız bir git deposu başlatıldı (ilk commit: "adım-0: proje klasörü ve prototip"). Not: `~/Desktop/vision-board` kullanıcının ev dizini (`/Users/busraozturk`) altında ve o dizinin kendisi de ayrı, ilgisiz bir git deposu (`origin` → `busraaozturk/30DaysJavascript`, yerelden 30 commit geride) — bu iç içe durum normal ve vision-board deposunu etkilemiyor, ama ev dizinindeki o dış depoda asla geniş kapsamlı `git add` çalıştırılmamalı (içinde `.ssh/`, `.aspnet/`, `.nuget/` gibi izlenmeyen klasörler var).
 
+- 20.12.2026 — Süs SVG'leri `<img>` içinde data URL olarak çizilir (prototipte HTML olarak ekleniyordu). Neden: `innerHTML`/`dangerouslySetInnerHTML` gerekmez, degrade/filtre kimlikleri ögeler arasında çakışmaz, Adım 7'de tuvale doğrudan çizilebilir. Çizimler `src/data/decor/` altında.
+- 20.12.2026 — Renk/opaklık sürüklenirken değer store'da `preview` olarak tutulur, bırakınca tek geçmiş kaydı düşer. "Sürüklemede React durumu güncellenmez" kuralı taşıma/döndürme/ölçekleme için geçerli kalır.
+
 ## Bilinen sorunlar (yeni)
-- Fotoğraf menüsünde "Gerçekleşti" düğmesi yok (Adım 8). Klavye kısayolları, iki parmakla yakınlaştırma/sürüklemeyi iptal ve pano kaydırma Adım 6'da; sesler Adım 8'de; fotoğraf yerine bırakma Adım 5'te.
+- Öge menülerinde "Gerçekleşti" düğmesi yok (Adım 8). Klavye kısayolları (metni Enter ile düzenleme dâhil), iki parmakla yakınlaştırma/sürüklemeyi iptal ve pano kaydırma Adım 6'da; sesler Adım 8'de.
+- Fotoğraf yeri ögesini arayüzden ekleme yolu Adım 8'deki şablonlarla gelecek; şimdilik yalnızca kayıtlı veriden yüklenir.
+- Metin yazarken mobil klavye davranışı gerçek cihazda denenmedi.
 - Dokunmatik hareketler gerçek cihazda denenmedi (e2e yalnızca fareyle).
 - `jsdom@31`, Node için `^22.22.2 || ^24.15.0 || >=26.0.0` istiyor; geliştirici makinesinde Node v24.14.0 var. `npm install` sırasında zararsız bir `EBADENGINE` uyarısı çıkıyor; testler şimdilik sorunsuz çalışıyor. Node güncellenirse uyarı kalkar.
-- Uçtan uca testler yalnızca Chromium'da ve 4 temel senaryoda çalışıyor; açılır menülerin dışarı tıklama/Esc/odak davranışı henüz e2e ile test edilmiyor.
+- Uçtan uca testler yalnızca Chromium'da ve temel senaryolarda çalışıyor; açılır menülerin dışarı tıklama/Esc/odak davranışı henüz e2e ile test edilmiyor.
 - `public/decor/README.md` ve `public/icons/README.md` derlemeye (`dist/`) kopyalanıyor; yayından (Adım 10) önce `public/` dışına alınmalı.
 - `// @ts-check` dosyalarda var ama tip denetimi yalnızca editörde çalışır (otomatik bir denetim komutu yok).
 
@@ -77,3 +82,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Adım 3 kapatıldı: belgeler ve kodla tutarsızlıklar giderildi (bkz. Kararlar), Playwright duman testleri eklendi, `adim-3-store` → `main`'e birleştirildi.
 - 20.12.2026 — `adim-3-gorsel`: prototiple görsel farklar giderildi (pano üstü çubuk pano kenarlarına hizalı, mektup simgesi bordo, ≤900px'te kayıt durumu yalnızca simge). Logo farkının nedeni bir hataydı: Fontsource `latin-ext-*.css` dosyaları `unicode-range` olmadan yalnızca ek harfleri içeriyor, temel latin harfleri yedek fonta düşüyordu (Geist dışındaki 6 font). Ağırlık dosyalarına (`400.css` vb.) geçildi. Ayrıca genel stiller artık bileşen stillerinden önce içe aktarılıyor. `main`'e birleştirildi.
 - 20.12.2026 — Adım 4 (`adim-4-fotograf`): fotoğraf yükleme (çoklu, sürükle-bırak, 2000px WebP, IndexedDB blob), taşı/döndür/ölçekle (`engine/gestures.js`), hizalama çizgileri (`engine/snap.js`), katman (`engine/layers.js`), klasik/polaroid/bantlı stiller ve fotoğraf menüsü (masaüstünde yüzen, mobilde alt panel). Store'a seçim ve öge işlemleri eklendi (`itemActions.js`, `photoActions.js`). Adım 3'ten eksik kalan "sayfa gizlenince anında kayıt" bağlandı. IndexedDB açılamazsa fotoğraf prototipteki gibi 900px data URL olarak eklenir. `main`'e birleştirildi.
+- 20.12.2026 — Adım 5 (`adim-5-metin-sus`): metin (4 stil, yerinde düzenleme, yazı tipi/boyut/kalın/hizalama/renk), 24 süs ve Süsle paneli, fotoğraf yeri (dokununca galeri, bırakınca dolar). Öge menüsü tek bileşende toplandı (`ItemMenu`). `main`'e birleştirildi.

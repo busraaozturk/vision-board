@@ -46,6 +46,22 @@
   pointer-events: none;
 }
 
+.shadow-flat {
+  filter: none;
+}
+
+.shadow-tp {
+  filter: var(--shadow-deco-tp);
+}
+
+.shadow-sh {
+  filter: var(--shadow-deco-sh);
+}
+
+.slot {
+  cursor: pointer;
+}
+
 .tapeStrip {
   position: absolute;
   top: -1.1cqw;
@@ -74,7 +90,7 @@
   box-shadow: var(--shadow-handle);
 }
 
-.item[data-selected]:not([data-locked]) .handle {
+.item[data-selected]:not([data-locked]):not([data-editing]) .handle {
   display: grid;
 }
 

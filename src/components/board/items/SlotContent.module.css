@@ -1,0 +1,27 @@
+.slot {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5em;
+  border: max(1.5px, 0.22cqw) dashed var(--color-slot-line);
+  border-radius: 2px;
+  background: var(--color-slot-fill);
+  color: var(--color-slot-text);
+  font: 500 calc(var(--item-w) * 0.055cqw) / 1.2 var(--font-ui);
+  text-align: center;
+}
+
+.slot svg {
+  width: 26%;
+  height: auto;
+}
+
+:global([data-item-type='ph']):hover .slot {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--color-slot-hover);
+}
+
+:global([data-item-type='ph']):has(> span:not([data-handle])) .slot {
+  background: var(--color-slot-taped);
+}

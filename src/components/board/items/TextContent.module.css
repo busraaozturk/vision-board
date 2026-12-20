@@ -1,0 +1,76 @@
+.note {
+  position: relative;
+}
+
+.text {
+  line-height: 1.2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+  min-height: 1.2em;
+  cursor: inherit;
+}
+
+.text[contenteditable='true'],
+.text[contenteditable='plaintext-only'] {
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
+  outline: none;
+}
+
+.plain,
+.hand {
+  filter: none;
+}
+
+.plain .note,
+.hand .note {
+  padding: 0.3cqw 0.6cqw;
+}
+
+.hand .text {
+  line-height: 1.05;
+}
+
+.postit {
+  filter: var(--shadow-postit);
+}
+
+.postit .note {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.8cqw;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.055), transparent 16%),
+    linear-gradient(160deg, rgb(255 255 255 / 0.28), transparent 55%), var(--note-color);
+}
+
+.postit .note::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16%;
+  height: 16%;
+  background: linear-gradient(
+    135deg,
+    transparent 49%,
+    rgb(0 0 0 / 0.05) 50%,
+    rgb(255 255 255 / 0.45) 100%
+  );
+  pointer-events: none;
+}
+
+.torn {
+  filter: var(--shadow-torn);
+}
+
+.torn .note {
+  padding: 2.4cqw;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgb(120 100 70 / 0.025) 3px 4px),
+    var(--note-color);
+}

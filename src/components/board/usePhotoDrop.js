@@ -40,7 +40,13 @@ export function usePhotoDrop(boardRef) {
       const at = inside
         ? { x: ((cx - rect.left) / rect.width) * 100, y: ((cy - rect.top) / rect.height) * 100 }
         : null
-      useBoardStore.getState().addPhotos(event.dataTransfer.files, at)
+      const slot = document
+        .elementsFromPoint(cx, cy)
+        .map((element) => element.closest('[data-item-type="ph"]'))
+        .find(Boolean)
+      useBoardStore
+        .getState()
+        .addPhotos(event.dataTransfer.files, at, slot?.getAttribute('data-item-id'))
     }
 
     const listeners = { dragenter: enter, dragleave: leave, dragover: over, drop }

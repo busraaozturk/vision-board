@@ -91,3 +91,10 @@
     display: none;
   }
 }
+
+/* Metin yazarken mobil alt çubuk klavyeye yer açar. */
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  :global(body.typing) .dock {
+    display: none;
+  }
+}

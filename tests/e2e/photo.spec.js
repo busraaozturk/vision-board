@@ -103,8 +103,13 @@ test('menü: stil, kilit, çoğalt, sil', async ({ page }) => {
 test('mobilde menü alttan panel olarak açılır ve alt çubuk gizlenir', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
 
-  const box = await menu(page).boundingBox()
-  expect(Math.abs(box.y + box.height - 844)).toBeLessThan(2)
+  // Panel, ortam sorgusu değiştikten sonra yeniden çizilir.
+  await expect
+    .poll(async () => {
+      const box = await menu(page).boundingBox()
+      return Math.abs(box.y + box.height - 844)
+    })
+    .toBeLessThan(2)
   await expect(page.getByRole('button', { name: 'Fotoğraf', exact: true })).toBeHidden()
 })
 

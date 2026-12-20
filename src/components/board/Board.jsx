@@ -35,7 +35,9 @@ export default function Board() {
       className={`${styles.board} ${isPaper ? 'paper' : ''} ${dragging ? styles.drop : ''}`}
       style={{ '--ratio': ratioToNumber(r), background: isPaper ? undefined : bg }}
     >
-      {items.map((item) => (item.t === 'img' ? <BoardItem key={item.id} item={item} /> : null))}
+      {items.map((item) => (
+        <BoardItem key={item.id} item={item} />
+      ))}
       <div className={styles.guideX} data-guide="x" hidden />
       <div className={styles.guideY} data-guide="y" hidden />
     </div>

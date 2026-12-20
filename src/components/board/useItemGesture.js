@@ -31,19 +31,31 @@ const ghostMenu = (on) =>
  * Taşı / döndür / ölçekle. Hareket sırasında React durumu güncellenmez: stil doğrudan DOM'a
  * rAF ile yazılır, bırakınca store'a tek kayıt düşer (bkz. CLAUDE.md → Performans kuralı).
  * @param {any} item
+ * @param {{text?: () => void, slot?: () => void}} onTap Hareketsiz dokunuş
  */
-export function useItemGesture(item) {
+export function useItemGesture(item, onTap) {
   return useCallback(
     (/** @type {import('react').PointerEvent<HTMLElement>} */ event) => {
       if (!event.isPrimary || event.button > 0) return
+      const target = /** @type {HTMLElement} */ (event.target)
+      // Düzenlenen metnin içine tıklama imleci taşır.
+      if (target.isContentEditable) return
       event.preventDefault()
-      const { select, updateItem } = useBoardStore.getState()
+      const { select, updateItem, selectedId } = useBoardStore.getState()
+      const wasSelected = selectedId === item.id
+      // preventDefault odağı yerinde bıraktığı için düzenlenen metin elle kapatılır.
+      const active = /** @type {HTMLElement | null} */ (document.activeElement)
+      if (active?.isContentEditable) active.blur()
       select(item.id)
-      if (item.lock) return
+      const handle = target.dataset.handle
+      if (item.lock) {
+        if (wasSelected && !handle && onTap.text) setTimeout(onTap.text)
+        return
+      }
 
       const element = event.currentTarget
       const board = /** @type {HTMLElement} */ (element.parentElement)
-      const handle = /** @type {HTMLElement} */ (event.target).dataset.handle
+      const text = /** @type {HTMLElement | null} */ (element.querySelector('[data-text]'))
       const boardRect = board.getBoundingClientRect()
       const rect = element.getBoundingClientRect()
       const center = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
@@ -70,6 +82,11 @@ export function useItemGesture(item) {
           element.style.width = `${patch.w}%`
           element.style.left = `${patch.x}%`
           element.style.top = `${patch.y}%`
+          element.style.setProperty('--item-w', String(patch.w))
+          if (text) {
+            patch.fs = +((item.fs * patch.w) / item.w).toFixed(2)
+            text.style.fontSize = `${patch.fs}cqw`
+          }
         } else {
           let x = item.x + ((last.clientX - start.x) / boardRect.width) * 100
           let y = item.y + ((last.clientY - start.y) / boardRect.height) * 100
@@ -114,6 +131,10 @@ export function useItemGesture(item) {
         showGuides(board, null, null)
         ghostMenu(false)
         if (patch) updateItem(item.id, patch)
+        else if (!handle && e.type === 'pointerup') {
+          if (wasSelected) onTap.text?.()
+          onTap.slot?.()
+        }
       }
 
       element.setPointerCapture?.(event.pointerId)
@@ -121,6 +142,6 @@ export function useItemGesture(item) {
       element.addEventListener('pointerup', end)
       element.addEventListener('pointercancel', end)
     },
-    [item],
+    [item, onTap],
   )
 }

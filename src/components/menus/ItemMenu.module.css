@@ -94,3 +94,77 @@
     min-width: 44px;
   }
 }
+
+.menu button.pick {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.menu select {
+  min-height: 36px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-hover);
+  font-size: 14px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 6px;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.field input[type='color'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.field input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.field input[type='color']::-webkit-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.field input[type='color']::-moz-color-swatch {
+  border: 0;
+  border-radius: 50%;
+}
+
+.field input[type='range'] {
+  width: 84px;
+  accent-color: var(--color-accent);
+}
+
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+  :global(body.typing) .menu {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .menu select,
+  .field {
+    min-height: 44px;
+  }
+
+  .field input[type='color'] {
+    width: 32px;
+    height: 32px;
+  }
+}

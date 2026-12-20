@@ -16,3 +16,24 @@ export function LockIcon() {
     </svg>
   )
 }
+
+const ALIGN_PATHS = {
+  left: 'M4 6h16M4 12h10M4 18h13',
+  center: 'M4 6h16M7 12h10M5.5 18h13',
+  right: 'M4 6h16M10 12h10M7 18h13',
+}
+
+export function AlignIcon({ align }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d={ALIGN_PATHS[align]} />
+    </svg>
+  )
+}

@@ -1,26 +1,30 @@
 // @ts-check
-import { useRef } from 'react'
+import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { strings } from '../../data/strings.js'
 import { useBoardStore } from '../../store/boardStore.js'
+import { openPhotoPicker, registerPhotoInput, takePickerTarget } from '../board/photoPicker.js'
+import DecorPanel from '../menus/DecorPanel.jsx'
 import styles from './Dock.module.css'
 
 export default function Dock() {
   const t = strings.dock
-  const inputRef = useRef(/** @type {HTMLInputElement | null} */ (null))
+  const [decorOpen, setDecorOpen] = useState(false)
   const addPhotos = useBoardStore((state) => state.addPhotos)
   const busy = useBoardStore((state) => state.photoProgress !== null)
 
   return (
     <div className={styles.dock} data-dock>
       <input
-        ref={inputRef}
+        ref={registerPhotoInput}
         type="file"
         accept="image/*"
         multiple
         hidden
         data-testid="photo-input"
         onChange={(event) => {
-          if (event.target.files) addPhotos([...event.target.files])
+          const slotId = takePickerTarget()
+          if (event.target.files) addPhotos([...event.target.files], null, slotId)
           event.target.value = ''
         }}
       />
@@ -28,7 +32,7 @@ export default function Dock() {
         type="button"
         className={`${styles.dockButton} ${styles.primary}`}
         disabled={busy}
-        onClick={() => inputRef.current?.click()}
+        onClick={() => openPhotoPicker()}
       >
         <svg
           viewBox="0 0 24 24"
@@ -46,7 +50,12 @@ export default function Dock() {
         <span>{t.addPhoto}</span>
       </button>
       <span className="divider" />
-      <button type="button" className={styles.dockButton}>
+      <button
+        type="button"
+        className={styles.dockButton}
+        // flushSync: mobil klavye yalnızca dokunuş içinde verilen odakta açılır.
+        onClick={() => flushSync(() => useBoardStore.getState().addText())}
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -61,7 +70,16 @@ export default function Dock() {
         <span>{t.addText}</span>
       </button>
       <span className="divider" />
-      <button type="button" className={styles.dockButton} aria-expanded="false">
+      <button
+        type="button"
+        className={styles.dockButton}
+        aria-expanded={decorOpen}
+        data-decor-toggle
+        onClick={() => {
+          if (!decorOpen) useBoardStore.getState().select(null)
+          setDecorOpen(!decorOpen)
+        }}
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -121,6 +139,7 @@ export default function Dock() {
           <circle cx="19" cy="12" r="1.3" fill="currentColor" />
         </svg>
       </button>
+      {decorOpen && <DecorPanel onClose={() => setDecorOpen(false)} />}
     </div>
   )
 }

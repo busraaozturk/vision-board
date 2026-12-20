@@ -6,6 +6,7 @@ import { createItemActions } from './itemActions.js'
 import { migrateState } from './migrate.js'
 import { cleanupUnusedImages, createAutoSave, loadImageUrls, openBoardDb } from './persist.js'
 import { createPhotoActions } from './photoActions.js'
+import { createTextActions } from './textActions.js'
 
 /**
  * @typedef {'idle' | 'loading' | 'saving' | 'saved' | 'error'} SaveStatus
@@ -21,7 +22,7 @@ import { createPhotoActions } from './photoActions.js'
  * @property {() => void} undo
  * @property {() => void} redo
  *
- * @typedef {BoardStoreBase & ReturnType<typeof createItemActions> & ReturnType<typeof createPhotoActions>} BoardStoreState
+ * @typedef {BoardStoreBase & ReturnType<typeof createItemActions> & ReturnType<typeof createPhotoActions> & ReturnType<typeof createTextActions>} BoardStoreState
  */
 
 /** @type {import('idb').IDBPDatabase | null} */
@@ -35,6 +36,7 @@ export const useBoardStore = create((set, get) => ({
   saveStatus: /** @type {SaveStatus} */ ('idle'),
   ...createItemActions(set, get),
   ...createPhotoActions(set, get, () => db),
+  ...createTextActions(set, get),
 
   async init() {
     set({ saveStatus: 'loading' })
@@ -64,6 +66,20 @@ export const useBoardStore = create((set, get) => ({
     mutator(next)
     set({ board: next, history: pushSnapshot(history, snapshot), photoError: false })
     autoSave?.schedule(next)
+  },
+
+  /** Geçmiş kaydı düşmeden değiştirir ve kaydeder (yazarken). */
+  applyUnrecorded(mutator) {
+    const next = structuredClone(get().board)
+    mutator(next)
+    set({ board: next })
+    autoSave?.schedule(next)
+  },
+
+  /** Sürekli bir işlemin bitiminde, başlangıç anlık görüntüsünü geçmişe ekler. */
+  record(snapshot) {
+    if (snapshot === JSON.stringify(get().board)) return
+    set({ history: pushSnapshot(get().history, snapshot) })
   },
 
   setBackground(bg) {

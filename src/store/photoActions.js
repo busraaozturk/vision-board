@@ -6,6 +6,7 @@ import {
   photoPlacement,
   shrinkImage,
 } from '../engine/photo.js'
+import { fillSlot } from '../engine/newItems.js'
 import { ratioToNumber } from '../engine/ratio.js'
 import { createId } from './id.js'
 
@@ -36,8 +37,12 @@ export function createPhotoActions(set, get, getDb) {
     photoProgress: /** @type {{current: number, total: number} | null} */ (null),
     photoError: false,
 
-    /** @param {FileList | File[]} fileList @param {{x: number, y: number} | null} [at] */
-    async addPhotos(fileList, at = null) {
+    /**
+     * @param {FileList | File[]} fileList
+     * @param {{x: number, y: number} | null} [at]
+     * @param {string | null} [slotId] Doldurulacak fotoğraf yeri
+     */
+    async addPhotos(fileList, at = null, slotId = null) {
       const files = [...fileList].filter((file) => file.type.startsWith('image/'))
       if (!files.length || get().photoProgress) return
 
@@ -59,6 +64,12 @@ export function createPhotoActions(set, get, getDb) {
         const boardRatio = ratioToNumber(board.r)
         for (const { src, aspect, index } of added) {
           lastId = createId()
+          const slot = board.items.find((item) => item.id === slotId && item.t === 'ph')
+          if (slot && index === added[0].index) {
+            board.items = board.items.filter((item) => item !== slot)
+            board.items.push({ id: lastId, src, ...fillSlot(slot, aspect) })
+            continue
+          }
           const place = photoPlacement({
             count: files.length,
             index,

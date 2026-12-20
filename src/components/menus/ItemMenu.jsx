@@ -1,19 +1,30 @@
 // @ts-check
+/** Seçili ögenin bağlamsal menüsü: türe özel denetimler + ortak işlemler. */
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { strings } from '../../data/strings.js'
 import { useBoardStore } from '../../store/boardStore.js'
+import DecorControls from './DecorControls.jsx'
 import { LockIcon } from './icons.jsx'
-import styles from './PhotoMenu.module.css'
+import styles from './ItemMenu.module.css'
+import PhotoControls from './PhotoControls.jsx'
+import TextControls from './TextControls.jsx'
 import { useMenuPosition } from './useMenuPosition.js'
 
 const ROTATE_STEP = 15
 
-export default function PhotoMenu() {
+const KINDS = {
+  img: { Controls: PhotoControls, label: strings.photoMenu.label },
+  ph: { Controls: PhotoControls, label: strings.photoMenu.label },
+  txt: { Controls: TextControls, label: strings.textMenu.label },
+  deco: { Controls: DecorControls, label: strings.decor.label },
+}
+
+export default function ItemMenu() {
   const item = useBoardStore((state) =>
     state.board.items.find((entry) => entry.id === state.selectedId),
   )
-  if (!item || item.t !== 'img') return null
+  if (!item || !KINDS[item.t]) return null
   // `key`: seçim değişince katman satırı kapanır.
   return <Menu key={item.id} item={item} />
 }
@@ -22,30 +33,23 @@ export default function PhotoMenu() {
 function Menu({ item }) {
   const t = strings.photoMenu
   const [layersOpen, setLayersOpen] = useState(false)
-  const { setPhotoStyle, rotateItem, moveItemLayer, toggleLock, duplicateItem, removeItem } =
+  const editing = useBoardStore((state) => state.editing?.id === item.id)
+  const { rotateItem, moveItemLayer, toggleLock, duplicateItem, removeItem } =
     useBoardStore.getState()
   const { ref, isSheet } = useMenuPosition(item, layersOpen)
   const lockLabel = item.lock ? t.unlock : t.lock
+  const { Controls, label } = KINDS[item.t]
 
   const menu = (
     <div
       ref={ref}
       className={`${styles.menu} ${isSheet ? styles.sheet : ''}`}
       data-item-menu
+      data-ghost={editing || undefined}
       role="toolbar"
-      aria-label={t.label}
+      aria-label={label}
     >
-      {t.styles.map(([value, name]) => (
-        <button
-          key={value}
-          type="button"
-          className={(item.st || 'polaroid') === value ? styles.on : ''}
-          aria-pressed={(item.st || 'polaroid') === value}
-          onClick={() => setPhotoStyle(item.id, value)}
-        >
-          {name}
-        </button>
-      ))}
+      <Controls item={item} />
       <span className={styles.separator} />
       <button
         type="button"

@@ -1,17 +1,9 @@
 // @ts-check
-import { useCallback, useEffect, useLayoutEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { clamp } from '../../engine/gestures.js'
+import { useIsSheet } from './useIsSheet.js'
 
-const SHEET_QUERY = '(max-width: 700px), (max-height: 500px) and (pointer: coarse)'
 const GAP_EXTRA = 28
-
-const media = () => window.matchMedia?.(SHEET_QUERY)
-
-function subscribe(onChange) {
-  const list = media()
-  list?.addEventListener('change', onChange)
-  return () => list?.removeEventListener('change', onChange)
-}
 
 /** Menüyü ögenin üstüne (sığmazsa altına) yerleştirir; prototipteki `placeMenu`. */
 function place(menu, id) {
@@ -41,7 +33,7 @@ function place(menu, id) {
 
 /** @param {any} item @param {boolean} expanded */
 export function useMenuPosition(item, expanded) {
-  const isSheet = useSyncExternalStore(subscribe, () => media()?.matches ?? false)
+  const isSheet = useIsSheet()
   const [menu, setMenu] = useState(/** @type {HTMLDivElement | null} */ (null))
   const ref = useCallback((node) => setMenu(node), [])
 
