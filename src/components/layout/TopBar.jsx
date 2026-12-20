@@ -1,4 +1,5 @@
 // @ts-check
+import DownloadButton from '../dialogs/DownloadButton.jsx'
 import { strings } from '../../data/strings.js'
 import { selectCanRedo, selectCanUndo, useBoardStore } from '../../store/boardStore.js'
 import styles from './TopBar.module.css'
@@ -116,24 +117,7 @@ export default function TopBar() {
           </svg>
           <span>{t.preview}</span>
         </button>
-        <button
-          type="button"
-          className={`primaryButton ${styles.labelledButton}`}
-          aria-label={t.download}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-          </svg>
-          <span>{t.download}</span>
-        </button>
+        <DownloadButton className={`primaryButton ${styles.labelledButton}`} />
       </div>
     </header>
   )

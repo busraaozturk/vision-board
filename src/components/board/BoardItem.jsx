@@ -46,6 +46,7 @@ function BoardItem({ item: stored }) {
       className={`${styles.item} ${shellClass(item)}`}
       data-item-id={item.id}
       data-item-type={item.t}
+      data-shadow={item.t === 'deco' ? DECOR[item.k]?.sh : undefined}
       data-selected={selected || undefined}
       data-locked={item.lock || undefined}
       data-editing={editing || undefined}
@@ -65,7 +66,7 @@ function BoardItem({ item: stored }) {
       {item.t === 'deco' && <DecorContent item={item} />}
       {item.t === 'ph' && <SlotContent item={item} />}
       {(item.t === 'img' || item.t === 'ph') && item.st === 'tape' && (
-        <span className={styles.tapeStrip} />
+        <span className={styles.tapeStrip} data-tape />
       )}
       <span
         className={`${styles.handle} ${styles.rotate}`}

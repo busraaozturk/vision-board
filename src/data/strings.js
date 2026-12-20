@@ -173,6 +173,24 @@ export const strings = {
       ['Seçimi kaldır', ['Esc']],
     ],
   },
+  export: {
+    title: 'İndir',
+    format: 'Biçim',
+    resolution: 'Çözünürlük',
+    info: (width, height) => `${width} × ${height} piksel · yalnızca pano`,
+    lockInfo: (width, height, name) => `${width} × ${height} piksel · ${name} için tam boyut`,
+    /** @type {Record<string, string>} */
+    lockNames: { '1179/2556': 'iPhone kilit ekranı', '1080/2400': 'Android kilit ekranı' },
+    go: 'Görseli indir',
+    busy: 'Hazırlanıyor…',
+    working: 'Görsel oluşturuluyor, bu birkaç saniye sürebilir.',
+    done: 'İndirildi.',
+    failed: 'Görsel oluşturulamadı. Tekrar dene ya da daha düşük çözünürlük seç.',
+    previewAlt: 'Panonun görseli',
+    previewText:
+      'Bu görünümde dosya doğrudan indirilemiyor. Görsele sağ tıklayıp ya da basılı tutup kaydedebilirsin.',
+    close: 'Kapat',
+  },
   zoom: {
     zoomOut: 'Uzaklaştır',
     zoomIn: 'Yakınlaştır',

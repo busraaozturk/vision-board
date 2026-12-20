@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 7 — Dışa aktarma** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3, 4, 5 ve 6 tamamlandı.
+**Adım 8 — Ürün özellikleri** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3, 4, 5, 6 ve 7 tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -17,7 +17,7 @@
 | 4 | Fotoğraf ögesi ve hareket motoru | ✅ Tamamlandı (20 Aralık 2026) |
 | 5 | Metin, süs, fotoğraf yeri | ✅ Tamamlandı (20 Aralık 2026) |
 | 6 | Yakınlaştırma, dokunmatik, klavye | ✅ Tamamlandı (20 Aralık 2026) |
-| 7 | Dışa aktarma | ⬜ |
+| 7 | Dışa aktarma | ✅ Tamamlandı (20 Aralık 2026) |
 | 8 | Ürün özellikleri | ⬜ |
 | 9 | Kalite ve PWA | ⬜ |
 | 10 | Yayın | ⬜ |
@@ -46,8 +46,12 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Süs SVG'leri `<img>` içinde data URL olarak çizilir (prototipte HTML olarak ekleniyordu). Neden: `innerHTML`/`dangerouslySetInnerHTML` gerekmez, degrade/filtre kimlikleri ögeler arasında çakışmaz, Adım 7'de tuvale doğrudan çizilebilir. Çizimler `src/data/decor/` altında.
 - 20.12.2026 — Renk/opaklık sürüklenirken değer store'da `preview` olarak tutulur, bırakınca tek geçmiş kaydı düşer. "Sürüklemede React durumu güncellenmez" kuralı taşıma/döndürme/ölçekleme için geçerli kalır.
 - 20.12.2026 — Yakınlaştırma değeri React/Zustand dışında, `components/board/zoomController.js` içinde tutulur ve DOM'a doğrudan yazılır. Neden: iki parmak hareketinde React durumu güncellenmemeli. Yakınlaştırma prototipteki gibi kaydedilmez.
+- 20.12.2026 — İndirme, tarayıcının dosya indirmesiyle (`a[download]`) yapılır. Prototipteki `downloads` yeteneği yalnızca Claude ortamında vardı; onun yokluğunda gösterilen görsel penceresi artık tarayıcı indirme desteklemiyorsa açılır.
+- 20.12.2026 — "Gerçekleşti" damgasının görsele çizilmesi Adım 8'e bırakıldı (damga panoda henüz çizilmiyor; ikisi birlikte yapılacak).
 
 ## Bilinen sorunlar (yeni)
+- İndirme yalnızca Chromium'da denendi. iPhone Safari (özellikle ana ekrana eklenmiş hâlde) ve Firefox denenmedi.
+- Eski kayıtlardaki "gerçekleşti" tarihli ögeler damgasız görünür ve damgasız iner (Adım 8).
 - Öge menülerinde "Gerçekleşti" düğmesi yok (Adım 8). Sesler Adım 8'de.
 - Bir metin seçiliyken Enter, odak bir düğmedeyse bile metni düzenlemeye açar (prototipteki davranış). Erişilebilirlik için Adım 9'da değerlendirilmeli.
 - İki parmak hareketi yalnızca Chromium'da taklit olayla denendi; iPhone Safari ve gerçek cihaz denenmedi.
@@ -87,3 +91,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Adım 4 (`adim-4-fotograf`): fotoğraf yükleme (çoklu, sürükle-bırak, 2000px WebP, IndexedDB blob), taşı/döndür/ölçekle (`engine/gestures.js`), hizalama çizgileri (`engine/snap.js`), katman (`engine/layers.js`), klasik/polaroid/bantlı stiller ve fotoğraf menüsü (masaüstünde yüzen, mobilde alt panel). Store'a seçim ve öge işlemleri eklendi (`itemActions.js`, `photoActions.js`). Adım 3'ten eksik kalan "sayfa gizlenince anında kayıt" bağlandı. IndexedDB açılamazsa fotoğraf prototipteki gibi 900px data URL olarak eklenir. `main`'e birleştirildi.
 - 20.12.2026 — Adım 5 (`adim-5-metin-sus`): metin (4 stil, yerinde düzenleme, yazı tipi/boyut/kalın/hizalama/renk), 24 süs ve Süsle paneli, fotoğraf yeri (dokununca galeri, bırakınca dolar). Öge menüsü tek bileşende toplandı (`ItemMenu`). `main`'e birleştirildi.
 - 20.12.2026 — Adım 6 (`adim-6-zoom`): yakınlaştırma (%50–%300, düğmeler, Ctrl+tekerlek, iki parmak), sığdır, boş alanı sürükleyerek kaydırma, ikinci parmakla sürükleme iptali, klavye kısayolları ve Kısayollar paneli; yatay telefon da mobil yerleşimi kullanır. `main`'e birleştirildi.
+- 20.12.2026 — Adım 7 (`adim-7-disa-aktarma`): PNG/JPG, 1x/2x/3x ve kilit ekranı boyutları (`engine/export.js`, `engine/exportItems.js`), indirme penceresi ve hata durumları. Aynı pano prototipte ve uygulamada indirilip karşılaştırıldı (2400×2400, belirgin farklı piksel yok). Adım 5'ten kalan hata düzeltildi: yeni metin boş açılıyor ve yazmadan çıkınca siliniyordu. `main`'e birleştirildi.
