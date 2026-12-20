@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { PAPER_SIZES } from '../../src/data/paperSizes.js'
+import { strings } from '../../src/data/strings.js'
+import { WALLPAPERS } from '../../src/data/wallpapers.js'
 import { exportSize } from '../../src/engine/export.js'
 import { buildPdf } from '../../src/engine/pdf.js'
 import { ratioToNumber } from '../../src/engine/ratio.js'
 
 describe('kâğıt boyutları', () => {
+  it('menüdeki her kâğıt ve duvar kâğıdı boyutu kendi pikselinde iner', () => {
+    const menu = strings.boardBar.ratioGroups.flatMap(([, options]) => options.map(([r]) => r))
+    for (const [ratio, size] of Object.entries({ ...PAPER_SIZES, ...WALLPAPERS })) {
+      expect(menu).toContain(ratio)
+      expect(exportSize(ratio, 1)).toEqual([size.width, size.height])
+      expect(size.width / size.height).toBeCloseTo(ratioToNumber(ratio), 2)
+    }
+  })
+
   it('pikseller orana uyar ve iOS tuval sınırını aşmaz', () => {
     for (const [ratio, size] of Object.entries(PAPER_SIZES)) {
       expect(exportSize(ratio, 3)).toEqual([size.width, size.height])

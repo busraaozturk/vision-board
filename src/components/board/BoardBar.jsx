@@ -17,7 +17,8 @@ export default function BoardBar() {
   const closeMenu = () => setOpenMenu(null)
   const menuRef = useOutsideClose(openMenu !== null, closeMenu)
 
-  const ratioLabel = t.ratios.find(([value]) => value === r)?.[1] ?? r
+  const ratios = t.ratioGroups.flatMap(([, options]) => options)
+  const ratioLabel = ratios.find(([value]) => value === r)?.[1] ?? r
 
   return (
     <div className={styles.boardBar} ref={menuRef} data-chrome>
@@ -90,19 +91,24 @@ export default function BoardBar() {
         </button>
         {openMenu === 'ratio' && (
           <div className={`popover list ${styles.ratioList}`} aria-label={t.size}>
-            {t.ratios.map(([value, name]) => (
-              <button
-                key={value}
-                type="button"
-                className={value === r ? 'on' : ''}
-                onClick={() => {
-                  setRatio(value)
-                  closeMenu()
-                }}
-              >
-                <span className={styles.listRatioIcon} style={{ aspectRatio: value }} />
-                {name}
-              </button>
+            {t.ratioGroups.map(([group, options]) => (
+              <div key={group} role="group" aria-label={group} className={styles.group}>
+                <p>{group}</p>
+                {options.map(([value, name]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    className={value === r ? 'on' : ''}
+                    onClick={() => {
+                      setRatio(value)
+                      closeMenu()
+                    }}
+                  >
+                    <span className={styles.listRatioIcon} style={{ aspectRatio: value }} />
+                    {name}
+                  </button>
+                ))}
+              </div>
             ))}
           </div>
         )}
