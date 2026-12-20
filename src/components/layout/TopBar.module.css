@@ -107,6 +107,23 @@
   background: var(--color-danger);
 }
 
+/* Dar ekranda kayıt durumu yalnızca simge olarak görünür (prototipteki gibi). */
+@media (max-width: 900px) {
+  .status {
+    font-size: 0;
+    gap: 0;
+  }
+
+  .statusDivider,
+  .logoDivider {
+    display: none;
+  }
+
+  .title {
+    max-width: 30vw;
+  }
+}
+
 @media (max-width: 700px) {
   .topBar {
     padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px
@@ -129,10 +146,7 @@
 
   /* Üst öncelik: .titleEdit, global .iconButton sınıfıyla aynı özgüllükte bir display değeri
      taşıyor; derleme sırasına bağlı kalmamak için burada ata seçiciyle özgüllük artırılıyor. */
-  .topBar .titleEdit,
-  .status,
-  .statusDivider,
-  .logoDivider {
+  .topBar .titleEdit {
     display: none;
   }
 

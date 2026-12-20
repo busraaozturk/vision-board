@@ -1,23 +1,23 @@
-/* Fontsource ile yerel yazı tipleri (latin-ext dahil, Türkçe karakter desteği için). bkz. docs/DESIGN.md. */
-@import '@fontsource/dm-serif-display/latin-ext-400.css';
-@import '@fontsource/dm-serif-display/latin-ext-400-italic.css';
+/* Fontsource ile yerel yazı tipleri (ağırlık dosyaları latin ve latin-ext alt kümelerini birlikte içerir). bkz. docs/DESIGN.md. */
+@import '@fontsource/dm-serif-display/400.css';
+@import '@fontsource/dm-serif-display/400-italic.css';
 
 @import '@fontsource/geist-sans/latin-400.css';
 @import '@fontsource/geist-sans/latin-500.css';
 @import '@fontsource/geist-sans/latin-600.css';
 
-@import '@fontsource/dm-sans/latin-ext-400.css';
-@import '@fontsource/dm-sans/latin-ext-500.css';
-@import '@fontsource/dm-sans/latin-ext-700.css';
+@import '@fontsource/dm-sans/400.css';
+@import '@fontsource/dm-sans/500.css';
+@import '@fontsource/dm-sans/700.css';
 
-@import '@fontsource/playfair-display/latin-ext-400.css';
-@import '@fontsource/playfair-display/latin-ext-700.css';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/700.css';
 
-@import '@fontsource/caveat/latin-ext-400.css';
-@import '@fontsource/caveat/latin-ext-500.css';
-@import '@fontsource/caveat/latin-ext-700.css';
+@import '@fontsource/caveat/400.css';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
 
-@import '@fontsource/patrick-hand/latin-ext-400.css';
+@import '@fontsource/patrick-hand/400.css';
 
-@import '@fontsource/courier-prime/latin-ext-400.css';
-@import '@fontsource/courier-prime/latin-ext-700.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';

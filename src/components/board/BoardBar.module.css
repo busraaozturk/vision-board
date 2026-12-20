@@ -5,7 +5,8 @@
   flex-wrap: wrap;
   row-gap: var(--space-2);
   justify-self: center;
-  width: 100%;
+  min-width: min(var(--board-width, 100%), 100%);
+  max-width: 100%;
 }
 
 .dropdown {
