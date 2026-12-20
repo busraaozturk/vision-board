@@ -77,6 +77,14 @@ test('metin ekle, yaz, dokunarak yeniden düzenle, boşaltınca silinir', async 
   await expect(note(page)).toHaveText('Japonya gezisi')
 })
 
+test('yeni metin "Yeni hedef" yazısıyla açılır ve yazmadan çıkınca kalır', async ({ page }) => {
+  await page.getByRole('button', { name: 'Metin', exact: true }).click()
+  await expect(note(page)).toBeFocused()
+  await expect(note(page)).toHaveText('Yeni hedef')
+  await clickOutside(page)
+  await expect(note(page)).toHaveText('Yeni hedef')
+})
+
 test('metin menüsü: stil, yazı tipi, boyut, hizalama; ölçekleme yazıyı büyütür', async ({
   page,
 }) => {

@@ -14,7 +14,9 @@ export default function TextContent({ item }) {
 
   useLayoutEffect(() => {
     const node = ref.current
-    if (node && !isEditing && node.textContent !== item.text) node.textContent = item.text
+    // Yeni metin doğrudan düzenlemede açılır: boş düğüme de ilk yazı yazılmalı.
+    const writable = node && (!isEditing || !node.hasChildNodes())
+    if (writable && node.textContent !== item.text) node.textContent = item.text
   }, [item.text, isEditing])
 
   useLayoutEffect(() => {
