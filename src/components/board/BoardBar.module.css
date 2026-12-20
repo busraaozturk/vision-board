@@ -41,6 +41,8 @@
 }
 
 .ratioList {
+  max-height: 60dvh;
+  overflow-y: auto;
   top: calc(100% + 6px);
   left: 0;
 }

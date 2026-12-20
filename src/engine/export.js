@@ -2,20 +2,22 @@
 /** Panoyu tuvale yeniden çizip PNG/JPG üretir (ekran görüntüsü değildir). */
 import { EXPORT_COLORS as C } from '../data/exportStyle.js'
 import { LOCK_SCREENS } from '../data/lockScreens.js'
+import { PAPER_SIZES } from '../data/paperSizes.js'
 import { drawItem } from './exportItems.js'
 import { loadImage } from './image.js'
+import { buildPdf } from './pdf.js'
 import { ratioToNumber } from './ratio.js'
 
 const LONG_SIDE = 1200
 const JPEG_QUALITY = 0.92
 
 /**
- * 1x = 1200px uzun kenar; kilit ekranında ölçekten bağımsız cihaz boyutu.
+ * 1x = 1200px uzun kenar; kilit ekranı ve kâğıt boyutlarında ölçekten bağımsız sabit boyut.
  * @param {string} ratio @param {number} scale @returns {[number, number]}
  */
 export function exportSize(ratio, scale) {
-  const lock = LOCK_SCREENS[ratio]
-  if (lock) return [lock.width, lock.height]
+  const fixed = LOCK_SCREENS[ratio] || PAPER_SIZES[ratio]
+  if (fixed) return [fixed.width, fixed.height]
   const value = ratioToNumber(ratio)
   return value >= 1
     ? [LONG_SIDE * scale, Math.round(LONG_SIDE / value) * scale]
@@ -81,7 +83,7 @@ async function loadFonts(element) {
  * @param {HTMLElement} options.element Ekrandaki pano
  * @param {number} options.zoom
  * @param {string} options.paperTexture Kâğıt dokusu adresi (yoksa boş)
- * @param {'png' | 'jpg'} options.format
+ * @param {'png' | 'jpg' | 'pdf'} options.format PDF yalnızca kâğıt boyutlarında
  * @param {number} options.scale
  * @param {string} [options.grain] Damga dokusu adresi
  * @returns {Promise<Blob>}
@@ -108,11 +110,15 @@ export async function renderImage({ board, element, zoom, paperTexture, grain, f
     if (node) await drawItem(g, { item, element: node, k, unit, zoom, grain })
   }
 
-  return new Promise((resolve, reject) => {
+  const blob = await new Promise((resolve, reject) => {
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error('blob'))),
-      format === 'jpg' ? 'image/jpeg' : 'image/png',
+      (result) => (result ? resolve(result) : reject(new Error('blob'))),
+      format === 'png' ? 'image/png' : 'image/jpeg',
       JPEG_QUALITY,
     )
   })
+  if (format !== 'pdf') return blob
+  const jpeg = new Uint8Array(await blob.arrayBuffer())
+  const pdf = buildPdf(jpeg, { width, height, mm: PAPER_SIZES[board.r].mm })
+  return new Blob([pdf], { type: 'application/pdf' })
 }

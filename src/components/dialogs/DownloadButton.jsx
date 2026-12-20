@@ -12,7 +12,7 @@ export default function DownloadButton({ className }) {
   const t = strings.export
   const [open, setOpen] = useState(false)
   const [settings, setSettings] = useState(
-    /** @type {{format: 'png' | 'jpg', scale: number}} */ ({ format: 'png', scale: 2 }),
+    /** @type {{format: 'png' | 'jpg' | 'pdf', scale: number}} */ ({ format: 'png', scale: 2 }),
   )
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState(/** @type {{text: string, error?: boolean}|null} */ (null))

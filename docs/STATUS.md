@@ -107,3 +107,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Adım 10 (`adim-10-yayin`): gizlilik penceresi, `vercel.json`, sürüm 1.0.0.
 - 20.12.2026 — `tests/e2e/journey.spec.js`: boş panodan şablona, fotoğrafa, damgaya, mektuba, indirmeye ve yenilemeye kadar tek kullanıcı yolculuğu.
 - 20.12.2026 — 701–999 px genişlikte alt çubuk, Kısayollar ve yakınlaştırmanın üstüne biniyordu (prototipte de böyle). Kullanıcı onayıyla bilinçli fark: bu aralıkta çubuk üstte, yan düğmeler altında. Uygulama Chrome’da da elle denendi.
+- 20.12.2026 — Kullanıcı isteğiyle yeni özellik (prototipte yok): A4 ve A3 pano boyutları (dikey/yatay), PNG/JPG/PDF indirme. A4 300 dpi; A3 iPhone tuval sınırı nedeniyle yaklaşık 293 dpi (`data/paperSizes.js`). PDF kütüphanesiz üretilir (`engine/pdf.js`, tek sayfa JPEG). A3 üretimi gerçek telefonda denenmedi.
