@@ -18,6 +18,30 @@
   color: var(--color-text-secondary);
 }
 
+/* Dar pencerede üç sütun sığmaz: alt çubuk üstte, Kısayollar ve yakınlaştırma altında iki yanda.
+   Prototipte bu genişliklerde çubuk yan düğmelerin üstüne biner (bilinçli fark). */
+@media (max-width: 999px) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .mid {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+
+  .footer > :first-child {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .footer > :last-child {
+    grid-row: 2;
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
 @media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
   .footer {
     display: block;
