@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 9 — Kalite ve PWA** (bkz. docs/PLAN.md). Adım 0–8 tamamlandı.
+**Adım 10 — Yayın** (bkz. docs/PLAN.md). Adım 0–9 tamamlandı. Adım 10'da ayrıca: Adım 9'dan ertelenen gerçek cihaz testi (iPhone Safari, Android Chrome), adres duyurulmadan önce.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -19,7 +19,7 @@
 | 6 | Yakınlaştırma, dokunmatik, klavye | ✅ Tamamlandı (20 Aralık 2026) |
 | 7 | Dışa aktarma | ✅ Tamamlandı (20 Aralık 2026) |
 | 8 | Ürün özellikleri | ✅ Tamamlandı (20 Aralık 2026) |
-| 9 | Kalite ve PWA | ⬜ |
+| 9 | Kalite ve PWA | ✅ Tamamlandı (20 Aralık 2026; cihaz testi Adım 10'a ertelendi) |
 | 10 | Yayın | ⬜ |
 
 Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · ⚠️ sorun var
@@ -51,17 +51,22 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Pano verisi olmayan arayüz durumu (açık pencere, ön izleme, ses/kılavuz tercihi, geçici uyarı) `store/uiStore.js`'te, mektup `store/letterStore.js`'te tutulur.
 - 20.12.2026 — Mektupta prototipteki localStorage yedeği korundu (pano kaydından farklı olarak): mektup kaybı geri getirilemez.
 - 20.12.2026 — Şablon yerleşimleri ve küçük resimleri prototipten betikle birebir aktarıldı (`data/templates/`, `components/dialogs/thumbs/`). Üretilen `MonthsThumb.jsx` 250 satırı biraz aşıyor; yalnızca çizim olduğu için bölünmedi.
+- 20.12.2026 — PWA: `vite-plugin-pwa` + `workbox-build`, `workbox-window`. Yeni sürüm açık sekmeler kapanınca devreye girer (yazarken sayfa yenilenmez). Simgeler kendi çizimimiz (`scripts/make-icons.mjs`).
+- 20.12.2026 — Erişilebilirlik denetimi için geliştirme bağımlılığı `@axe-core/playwright`. Pano içeriği (rengi kullanıcı seçer) denetim dışında.
+- 20.12.2026 — `npm run e2e` artık derlemeyi de yapar: çevrimdışı testleri (`tests/pwa/`) derlenmiş sürümde çalışır.
+- 20.12.2026 — Viewport etiketi prototiple eşitlendi (`viewport-fit=cover`, `interactive-widget=resizes-content`); eksikliği çentikli telefonlarda güvenli alanları etkisiz bırakıyordu.
+- 20.12.2026 — Kullanıcı onayıyla prototipten bilinçli erişilebilirlik farkları: (1) ikincil metin rengi `#7d7076` → `#72666c` (WCAG AA kontrastı; şablonların kendi yazı renkleri değişmedi); (2) `maximum-scale=1` kaldırıldı (sayfa yakınlaştırılabilir); (3) odak bir düğme ya da bağlantıdayken Enter seçili metni düzenlemeye açmaz.
 
 ## Bilinen sorunlar (yeni)
+- Gerçek telefonda hiç test yapılmadı (20.12.2026'da Adım 10'a ertelendi); ana ekrana kurulum ve çevrimdışı çalışma yayın adresinde denenmeli.
+- iOS Simülatörü için Xcode kurulu değil; Playwright WebKit de kurulu değil. Safari hiç denenmedi.
+- `npm audit`: geliştirme bağımlılıklarında (Workbox → `glob`/`minimatch`) 4 orta düzey uyarı; yayınlanan koda girmiyor (`npm audit --omit=dev` temiz).
 - Sesler yalnızca kodda doğrulandı; kulakla dinlenip prototiple karşılaştırılmadı.
 - İndirme yalnızca Chromium'da denendi. iPhone Safari (özellikle ana ekrana eklenmiş hâlde) ve Firefox denenmedi.
-- Bir metin seçiliyken Enter, odak bir düğmedeyse bile metni düzenlemeye açar (prototipteki davranış). Erişilebilirlik için Adım 9'da değerlendirilmeli.
 - İki parmak hareketi yalnızca Chromium'da taklit olayla denendi; iPhone Safari ve gerçek cihaz denenmedi.
 - Metin yazarken mobil klavye davranışı gerçek cihazda denenmedi.
 - Dokunmatik hareketler gerçek cihazda denenmedi (e2e yalnızca fareyle).
 - `jsdom@31`, Node için `^22.22.2 || ^24.15.0 || >=26.0.0` istiyor; geliştirici makinesinde Node v24.14.0 var. `npm install` sırasında zararsız bir `EBADENGINE` uyarısı çıkıyor; testler şimdilik sorunsuz çalışıyor. Node güncellenirse uyarı kalkar.
-- Uçtan uca testler yalnızca Chromium'da ve temel senaryolarda çalışıyor; açılır menülerin dışarı tıklama/Esc/odak davranışı henüz e2e ile test edilmiyor.
-- `public/decor/README.md` ve `public/icons/README.md` derlemeye (`dist/`) kopyalanıyor; yayından (Adım 10) önce `public/` dışına alınmalı.
 - `// @ts-check` dosyalarda var ama tip denetimi yalnızca editörde çalışır (otomatik bir denetim komutu yok).
 
 ## Bilinen sorunlar (prototipten devralınan)
@@ -94,3 +99,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Adım 6 (`adim-6-zoom`): yakınlaştırma (%50–%300, düğmeler, Ctrl+tekerlek, iki parmak), sığdır, boş alanı sürükleyerek kaydırma, ikinci parmakla sürükleme iptali, klavye kısayolları ve Kısayollar paneli; yatay telefon da mobil yerleşimi kullanır. `main`'e birleştirildi.
 - 20.12.2026 — Adım 7 (`adim-7-disa-aktarma`): PNG/JPG, 1x/2x/3x ve kilit ekranı boyutları (`engine/export.js`, `engine/exportItems.js`), indirme penceresi ve hata durumları. Aynı pano prototipte ve uygulamada indirilip karşılaştırıldı (2400×2400, belirgin farklı piksel yok). Adım 5'ten kalan hata düzeltildi: yeni metin boş açılıyor ve yazmadan çıkınca siliniyordu. `main`'e birleştirildi.
 - 20.12.2026 — Adım 8 (`adim-8-urun`): 6 şablon ve şablon penceresi, "Gerçekleşti" damgası/sayacı/görsele çizimi, "Gelecekteki bana" mektubu, sesler, kilit ekranı kılavuzu, tek dokunuşla düzenleme, ön izleme, ⋯ menüsü, panoyu temizleme ve pano adını düzenleme. Masaüstü, mobil ve indirilen görsel prototiple karşılaştırıldı. Önceki adımdan kalan bir fark düzeltildi: boyut düğmesindeki simge her oranda kare görünüyordu. `main`'e birleştirildi.
+- 20.12.2026 — Adım 9 (`adim-9-kalite`): PWA (manifest, simgeler, çevrimdışı), axe erişilebilirlik testleri (10 ekran, masaüstü ve mobil), küçük kalan dokunma alanları 44px yapıldı, dokunmatik mobil senaryolar, 40 ögeli sürükleme ölçümü (4 kat yavaşlatılmış işlemci, headless Chromium: kare ortancası 16,7 ms). `public/` içindeki README'ler `docs/ASSETS.md`'ye taşındı.
