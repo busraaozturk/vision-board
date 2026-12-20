@@ -15,12 +15,14 @@ export async function createImage(format, scale) {
   if (active?.isContentEditable) active.blur()
   const { board } = useBoardStore.getState()
   const element = /** @type {HTMLElement} */ (document.querySelector('[data-testid="board"]'))
-  const texture = document.documentElement.style.getPropertyValue('--paper-texture')
+  const url = (name) =>
+    document.documentElement.style.getPropertyValue(name).replace(/^url\(["']?|["']?\)$/g, '')
   const blob = await renderImage({
     board,
     element,
     zoom: getZoom(),
-    paperTexture: texture.replace(/^url\(["']?|["']?\)$/g, ''),
+    paperTexture: url('--paper-texture'),
+    grain: url('--grain'),
     format,
     scale,
   })

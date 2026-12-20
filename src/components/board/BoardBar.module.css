@@ -24,8 +24,8 @@
 
 .ratioIcon {
   display: inline-block;
-  width: 18px;
-  height: 18px;
+  width: auto;
+  height: 14px;
   border: 1.8px solid currentColor;
   border-radius: 2px;
   flex: none;
@@ -69,5 +69,71 @@
 
   .letterButton span {
     display: none;
+  }
+}
+
+.counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  font-size: 13.5px;
+  color: var(--color-primary);
+  background: var(--color-selected);
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+
+.counter::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.counter + .letterButton {
+  margin-left: 0;
+}
+
+.guideOn,
+.guideOn svg {
+  color: var(--color-primary);
+}
+
+.guideOn {
+  border-color: var(--color-guide-on-line);
+  background: var(--color-selected);
+}
+
+.sealed svg {
+  color: var(--color-primary);
+}
+
+.letterButton.due,
+.letterButton.due svg {
+  color: var(--color-white);
+}
+
+.letterButton.due {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.letterButton.due:not(:hover) {
+  animation: letter-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes letter-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgb(104 29 50 / 0.14);
+  }
+}
+
+@media (max-width: 560px) {
+  .counter {
+    font-size: 12.5px;
+    padding: 4px 10px;
   }
 }

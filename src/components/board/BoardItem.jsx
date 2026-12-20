@@ -8,6 +8,7 @@ import styles from './BoardItem.module.css'
 import DecorContent from './items/DecorContent.jsx'
 import PhotoContent from './items/PhotoContent.jsx'
 import SlotContent from './items/SlotContent.jsx'
+import Stamp from './items/Stamp.jsx'
 import TextContent from './items/TextContent.jsx'
 import textStyles from './items/TextContent.module.css'
 import { openPhotoPicker } from './photoPicker.js'
@@ -65,6 +66,7 @@ function BoardItem({ item: stored }) {
       {item.t === 'txt' && <TextContent item={item} />}
       {item.t === 'deco' && <DecorContent item={item} />}
       {item.t === 'ph' && <SlotContent item={item} />}
+      {item.done && item.t !== 'deco' && <Stamp item={item} />}
       {(item.t === 'img' || item.t === 'ph') && item.st === 'tape' && (
         <span className={styles.tapeStrip} data-tape />
       )}

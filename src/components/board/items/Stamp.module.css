@@ -1,0 +1,54 @@
+.stamp {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  pointer-events: none;
+  font: 700 calc(var(--item-w) * 0.085cqw) / 1.05 var(--font-note-mono);
+  color: var(--color-stamp-ink);
+  text-align: center;
+  letter-spacing: 0.06em;
+  padding: 0.32em 0.7em 0.36em;
+  border: 0.09em solid;
+  border-radius: 0.22em;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  opacity: 0.9;
+  text-shadow: 0 0 0.5px rgb(255 255 255 / 0.4);
+  mask: var(--grain, none) 0 0 / 90px repeat;
+  white-space: nowrap;
+}
+
+.stamp::before {
+  content: '';
+  position: absolute;
+  inset: 0.14em;
+  border: 0.04em solid;
+  border-radius: 0.14em;
+}
+
+.stamp small {
+  display: block;
+  font-size: 0.58em;
+  letter-spacing: 0.1em;
+  margin-top: 0.18em;
+}
+
+.fresh {
+  animation: stamp-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-18deg) scale(1.9);
+  }
+
+  60% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) rotate(-12deg) scale(1);
+  }
+}

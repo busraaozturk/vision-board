@@ -1,0 +1,77 @@
+.guide {
+  position: absolute;
+  inset: 0;
+  z-index: 999990;
+  pointer-events: none;
+  color: rgb(255 255 255 / 0.8);
+  text-shadow: 0 1px 6px rgb(0 0 0 / 0.25);
+}
+
+.light {
+  color: rgb(41 31 36 / 0.38);
+  text-shadow: none;
+}
+
+.clock {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 5.5%;
+  height: 17%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 1.2%;
+  border: 1.5px dashed currentColor;
+  border-radius: 4cqw;
+  opacity: 0.9;
+}
+
+.clock span {
+  font: 600 4.6cqw/1.2 var(--font-ui);
+  text-transform: capitalize;
+}
+
+.clock b {
+  font: 600 24cqw/1 var(--font-ui);
+  letter-spacing: -0.02em;
+}
+
+.android .clock {
+  align-items: flex-start;
+  padding-left: 6%;
+}
+
+.android .clock b {
+  font-weight: 400;
+  font-size: 21cqw;
+}
+
+.round {
+  position: absolute;
+  bottom: 4.6%;
+  width: 13cqw;
+  height: 13cqw;
+  border: 1.5px dashed currentColor;
+  border-radius: 50%;
+}
+
+.left {
+  left: 11%;
+}
+
+.right {
+  right: 11%;
+}
+
+.homeBar {
+  position: absolute;
+  bottom: 1.1%;
+  left: 50%;
+  width: 36%;
+  height: 0.55%;
+  transform: translateX(-50%);
+  border-radius: 9px;
+  background: currentColor;
+  opacity: 0.8;
+}

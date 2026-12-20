@@ -49,3 +49,16 @@
 .guideY[hidden] {
   display: none;
 }
+
+/* Tek dokunuşla düzenlemede ögeler yeni yerine kayar. */
+.board[data-arranging] [data-item-id] {
+  transition:
+    left 0.55s var(--motion-easing),
+    top 0.55s var(--motion-easing),
+    width 0.55s var(--motion-easing),
+    transform 0.55s var(--motion-easing);
+}
+
+.board[data-arranging] [data-text] {
+  transition: font-size 0.55s var(--motion-easing);
+}

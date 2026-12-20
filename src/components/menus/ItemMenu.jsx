@@ -3,9 +3,10 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { strings } from '../../data/strings.js'
+import { playSound } from '../../engine/sounds.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import DecorControls from './DecorControls.jsx'
-import { LockIcon } from './icons.jsx'
+import { LockIcon, StampIcon } from './icons.jsx'
 import styles from './ItemMenu.module.css'
 import PhotoControls from './PhotoControls.jsx'
 import TextControls from './TextControls.jsx'
@@ -34,7 +35,7 @@ function Menu({ item }) {
   const t = strings.photoMenu
   const [layersOpen, setLayersOpen] = useState(false)
   const editing = useBoardStore((state) => state.editing?.id === item.id)
-  const { rotateItem, moveItemLayer, toggleLock, duplicateItem, removeItem } =
+  const { rotateItem, moveItemLayer, toggleLock, toggleDone, duplicateItem, removeItem } =
     useBoardStore.getState()
   const { ref, isSheet } = useMenuPosition(item, layersOpen)
   const lockLabel = item.lock ? t.unlock : t.lock
@@ -70,6 +71,21 @@ function Menu({ item }) {
         ↻
       </button>
       <span className={styles.separator} />
+      {(item.t === 'img' || item.t === 'txt') && (
+        <button
+          type="button"
+          className={`${styles.done} ${item.done ? styles.on : ''}`}
+          aria-pressed={Boolean(item.done)}
+          title={item.done ? strings.stamp.remove : strings.stamp.add}
+          onClick={() => {
+            if (!item.done) playSound('stamp')
+            toggleDone(item.id)
+          }}
+        >
+          <StampIcon />
+          <span>{strings.stamp.button}</span>
+        </button>
+      )}
       <button
         type="button"
         className={layersOpen ? styles.on : ''}
@@ -96,7 +112,10 @@ function Menu({ item }) {
         className={styles.remove}
         title={t.removeTitle}
         disabled={item.lock}
-        onClick={() => removeItem(item.id)}
+        onClick={() => {
+          playSound('rustle')
+          removeItem(item.id)
+        }}
       >
         {t.remove}
       </button>

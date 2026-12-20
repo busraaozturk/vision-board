@@ -27,4 +27,5 @@ export const EXPORT_COLORS = {
   noteCornerLight: 'rgba(255,255,255,.45)',
   tornGrain: 'rgba(120,100,70,.025)',
   clear: 'rgba(0,0,0,0)',
+  stampInk: '#a3213f',
 }

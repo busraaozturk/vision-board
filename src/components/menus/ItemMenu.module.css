@@ -168,3 +168,9 @@
     height: 32px;
   }
 }
+
+.menu button.done {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

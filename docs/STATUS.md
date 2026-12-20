@@ -3,7 +3,7 @@
 > Her çalışma oturumunun sonunda bu dosyayı güncelle. En üstteki "Sıradaki adım" her zaman doğru olmalı.
 
 ## Sıradaki adım
-**Adım 8 — Ürün özellikleri** (bkz. docs/PLAN.md). Adım 0, 1a, 1, 2, 3, 4, 5, 6 ve 7 tamamlandı.
+**Adım 9 — Kalite ve PWA** (bkz. docs/PLAN.md). Adım 0–8 tamamlandı.
 
 ## Adımlar
 | Adım | Konu | Durum |
@@ -18,7 +18,7 @@
 | 5 | Metin, süs, fotoğraf yeri | ✅ Tamamlandı (20 Aralık 2026) |
 | 6 | Yakınlaştırma, dokunmatik, klavye | ✅ Tamamlandı (20 Aralık 2026) |
 | 7 | Dışa aktarma | ✅ Tamamlandı (20 Aralık 2026) |
-| 8 | Ürün özellikleri | ⬜ |
+| 8 | Ürün özellikleri | ✅ Tamamlandı (20 Aralık 2026) |
 | 9 | Kalite ve PWA | ⬜ |
 | 10 | Yayın | ⬜ |
 
@@ -47,15 +47,16 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Renk/opaklık sürüklenirken değer store'da `preview` olarak tutulur, bırakınca tek geçmiş kaydı düşer. "Sürüklemede React durumu güncellenmez" kuralı taşıma/döndürme/ölçekleme için geçerli kalır.
 - 20.12.2026 — Yakınlaştırma değeri React/Zustand dışında, `components/board/zoomController.js` içinde tutulur ve DOM'a doğrudan yazılır. Neden: iki parmak hareketinde React durumu güncellenmemeli. Yakınlaştırma prototipteki gibi kaydedilmez.
 - 20.12.2026 — İndirme, tarayıcının dosya indirmesiyle (`a[download]`) yapılır. Prototipteki `downloads` yeteneği yalnızca Claude ortamında vardı; onun yokluğunda gösterilen görsel penceresi artık tarayıcı indirme desteklemiyorsa açılır.
-- 20.12.2026 — "Gerçekleşti" damgasının görsele çizilmesi Adım 8'e bırakıldı (damga panoda henüz çizilmiyor; ikisi birlikte yapılacak).
+- 20.12.2026 — Damga görsele `engine/exportStamp.js` ile çizilir; ölçüler ekrandaki damgadan okunur.
+- 20.12.2026 — Pano verisi olmayan arayüz durumu (açık pencere, ön izleme, ses/kılavuz tercihi, geçici uyarı) `store/uiStore.js`'te, mektup `store/letterStore.js`'te tutulur.
+- 20.12.2026 — Mektupta prototipteki localStorage yedeği korundu (pano kaydından farklı olarak): mektup kaybı geri getirilemez.
+- 20.12.2026 — Şablon yerleşimleri ve küçük resimleri prototipten betikle birebir aktarıldı (`data/templates/`, `components/dialogs/thumbs/`). Üretilen `MonthsThumb.jsx` 250 satırı biraz aşıyor; yalnızca çizim olduğu için bölünmedi.
 
 ## Bilinen sorunlar (yeni)
+- Sesler yalnızca kodda doğrulandı; kulakla dinlenip prototiple karşılaştırılmadı.
 - İndirme yalnızca Chromium'da denendi. iPhone Safari (özellikle ana ekrana eklenmiş hâlde) ve Firefox denenmedi.
-- Eski kayıtlardaki "gerçekleşti" tarihli ögeler damgasız görünür ve damgasız iner (Adım 8).
-- Öge menülerinde "Gerçekleşti" düğmesi yok (Adım 8). Sesler Adım 8'de.
 - Bir metin seçiliyken Enter, odak bir düğmedeyse bile metni düzenlemeye açar (prototipteki davranış). Erişilebilirlik için Adım 9'da değerlendirilmeli.
 - İki parmak hareketi yalnızca Chromium'da taklit olayla denendi; iPhone Safari ve gerçek cihaz denenmedi.
-- Fotoğraf yeri ögesini arayüzden ekleme yolu Adım 8'deki şablonlarla gelecek; şimdilik yalnızca kayıtlı veriden yüklenir.
 - Metin yazarken mobil klavye davranışı gerçek cihazda denenmedi.
 - Dokunmatik hareketler gerçek cihazda denenmedi (e2e yalnızca fareyle).
 - `jsdom@31`, Node için `^22.22.2 || ^24.15.0 || >=26.0.0` istiyor; geliştirici makinesinde Node v24.14.0 var. `npm install` sırasında zararsız bir `EBADENGINE` uyarısı çıkıyor; testler şimdilik sorunsuz çalışıyor. Node güncellenirse uyarı kalkar.
@@ -92,3 +93,4 @@ Durum işaretleri: ⬜ başlamadı · ⏳ sırada / sürüyor · ✅ bitti · �
 - 20.12.2026 — Adım 5 (`adim-5-metin-sus`): metin (4 stil, yerinde düzenleme, yazı tipi/boyut/kalın/hizalama/renk), 24 süs ve Süsle paneli, fotoğraf yeri (dokununca galeri, bırakınca dolar). Öge menüsü tek bileşende toplandı (`ItemMenu`). `main`'e birleştirildi.
 - 20.12.2026 — Adım 6 (`adim-6-zoom`): yakınlaştırma (%50–%300, düğmeler, Ctrl+tekerlek, iki parmak), sığdır, boş alanı sürükleyerek kaydırma, ikinci parmakla sürükleme iptali, klavye kısayolları ve Kısayollar paneli; yatay telefon da mobil yerleşimi kullanır. `main`'e birleştirildi.
 - 20.12.2026 — Adım 7 (`adim-7-disa-aktarma`): PNG/JPG, 1x/2x/3x ve kilit ekranı boyutları (`engine/export.js`, `engine/exportItems.js`), indirme penceresi ve hata durumları. Aynı pano prototipte ve uygulamada indirilip karşılaştırıldı (2400×2400, belirgin farklı piksel yok). Adım 5'ten kalan hata düzeltildi: yeni metin boş açılıyor ve yazmadan çıkınca siliniyordu. `main`'e birleştirildi.
+- 20.12.2026 — Adım 8 (`adim-8-urun`): 6 şablon ve şablon penceresi, "Gerçekleşti" damgası/sayacı/görsele çizimi, "Gelecekteki bana" mektubu, sesler, kilit ekranı kılavuzu, tek dokunuşla düzenleme, ön izleme, ⋯ menüsü, panoyu temizleme ve pano adını düzenleme. Masaüstü, mobil ve indirilen görsel prototiple karşılaştırıldı. Önceki adımdan kalan bir fark düzeltildi: boyut düğmesindeki simge her oranda kare görünüyordu. `main`'e birleştirildi.
