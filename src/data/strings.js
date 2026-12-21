@@ -264,9 +264,9 @@ export const strings = {
   },
   storageNotice: {
     text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    title: 'Verilerin bu tarayıcıda saklanır',
     more: 'Gizlilik ayrıntıları',
     ok: 'Anladım',
-    label: 'Verilerin saklanması hakkında bilgi',
   },
   privacy: {
     title: 'Gizlilik',

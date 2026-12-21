@@ -1,9 +1,10 @@
 // @ts-check
-/** İlk açılışta, verilerin yalnızca bu tarayıcıda saklandığını anlatan kapatılabilir şerit. */
+/** İlk açılışta çıkan, verilerin yalnızca bu tarayıcıda saklandığını anlatan pencere. */
 import { useState } from 'react'
 import { strings } from '../../data/strings.js'
 import { useUiStore } from '../../store/uiStore.js'
-import styles from './StorageNotice.module.css'
+import Modal from '../common/Modal.jsx'
+import styles from './Dialogs.module.css'
 
 const KEY = 'vision-notice'
 
@@ -24,26 +25,32 @@ export default function StorageNotice() {
     try {
       localStorage.setItem(KEY, 'seen')
     } catch {
-      // Kayıt yapılamazsa mesaj yalnızca bu açılışta kapanır.
+      // Kayıt yapılamazsa pencere yalnızca bu açılışta kapanır.
     }
     setHidden(true)
   }
 
   return (
-    <section className={styles.notice} data-chrome aria-label={t.label}>
+    <Modal labelledBy="storage-title" onClose={dismiss} className={styles.notice}>
+      <h2 id="storage-title" className={styles.heading}>
+        {t.title}
+      </h2>
       <p>{t.text}</p>
       <div className={styles.actions}>
         <button
           type="button"
-          className={`outlineButton ${styles.button}`}
-          onClick={() => useUiStore.getState().openDialog('privacy')}
+          className="outlineButton"
+          onClick={() => {
+            dismiss()
+            useUiStore.getState().openDialog('privacy')
+          }}
         >
           {t.more}
         </button>
-        <button type="button" className={`primaryButton ${styles.button}`} onClick={dismiss}>
+        <button type="button" className="primaryButton" data-autofocus onClick={dismiss}>
           {t.ok}
         </button>
       </div>
-    </section>
+    </Modal>
   )
 }
