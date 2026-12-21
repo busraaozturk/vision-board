@@ -1,6 +1,7 @@
 // @ts-check
 import { useState } from 'react'
-import { BACKGROUNDS } from '../../data/backgrounds.js'
+import { BACKGROUND_GROUPS } from '../../data/backgrounds.js'
+import { backgroundStyle } from '../../engine/textures.js'
 import { strings } from '../../data/strings.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import { useOutsideClose } from '../common/useOutsideClose.js'
@@ -32,7 +33,7 @@ export default function BoardBar() {
         >
           <span
             className={`${styles.swatch} ${bg === 'paper' ? 'paper' : ''}`}
-            style={bg === 'paper' ? undefined : { background: bg }}
+            style={bg === 'paper' ? undefined : backgroundStyle(bg)}
           />
           {t.background}
           <svg
@@ -48,20 +49,28 @@ export default function BoardBar() {
           </svg>
         </button>
         {openMenu === 'bg' && (
-          <div className={`popover ${styles.swatchGrid}`} aria-label={t.background}>
-            {BACKGROUNDS.map(({ id, value }) => (
-              <button
-                key={value}
-                type="button"
-                className={`colorSwatch ${value === bg ? 'on' : ''} ${value === 'paper' ? 'paper' : ''}`}
-                style={value === 'paper' ? undefined : { background: value }}
-                title={t.backgroundNames[id]}
-                aria-label={t.backgroundNames[id]}
-                onClick={() => {
-                  setBackground(value)
-                  closeMenu()
-                }}
-              />
+          <div className={`popover ${styles.swatchPanel}`}>
+            {BACKGROUND_GROUPS.map(({ group, options }) => (
+              <div key={group} role="group" aria-label={t.backgroundGroups[group]}>
+                <p className={styles.groupTitle}>{t.backgroundGroups[group]}</p>
+                <div className={styles.swatchGrid}>
+                  {options.map(({ id, value }) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={`colorSwatch ${value === bg ? 'on' : ''} ${value === 'paper' ? 'paper' : ''}`}
+                      style={value === 'paper' ? undefined : backgroundStyle(value)}
+                      data-tip={t.backgroundNames[id]}
+                      aria-label={t.backgroundNames[id]}
+                      aria-pressed={value === bg}
+                      onClick={() => {
+                        setBackground(value)
+                        closeMenu()
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         )}

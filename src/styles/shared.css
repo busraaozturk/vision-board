@@ -139,3 +139,26 @@
     var(--paper-texture, none) 0 0 / 384px repeat,
     var(--color-board-paper) !important;
 }
+
+/* Üzerine gelince ya da odaklanınca hemen görünen isim ipucu (tarayıcının geç gelen `title`ı yerine). */
+[data-tip] {
+  position: relative;
+}
+
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 2px);
+  left: 50%;
+  z-index: 200;
+  transform: translateX(-50%);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: var(--color-text);
+  color: var(--color-white);
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
