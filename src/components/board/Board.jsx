@@ -3,6 +3,7 @@ import { useRef } from 'react'
 import { useBoardStore } from '../../store/boardStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 import { ratioToNumber } from '../../engine/ratio.js'
+import { backgroundStyle } from '../../engine/textures.js'
 import styles from './Board.module.css'
 import BoardItem from './BoardItem.jsx'
 import LockGuide from './LockGuide.jsx'
@@ -28,7 +29,7 @@ export default function Board() {
       data-testid="board"
       data-arranging={arranging || undefined}
       className={`${styles.board} ${isPaper ? 'paper' : ''} ${dragging ? styles.drop : ''}`}
-      style={{ '--ratio': ratioToNumber(r), background: isPaper ? undefined : bg }}
+      style={{ '--ratio': ratioToNumber(r), ...(isPaper ? undefined : backgroundStyle(bg)) }}
     >
       {items.map((item) => (
         <BoardItem key={item.id} item={item} />

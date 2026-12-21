@@ -6,7 +6,7 @@
  *
  * @typedef {Object} BoardState
  * @property {string} title Pano adı
- * @property {string} bg Zemin: 'paper' ya da '#rrggbb'
+ * @property {string} bg Zemin: 'paper', '#rrggbb' ya da 'tex:<kimlik>'
  * @property {string} r Oran, ör. '16/9' | '9/16' | '1/1' | '1179/2556' | '1080/2400'
  * @property {number} v Veri modeli sürümü
  * @property {number} top En büyük z-index

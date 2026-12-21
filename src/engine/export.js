@@ -8,6 +8,7 @@ import { drawItem } from './exportItems.js'
 import { loadImage } from './image.js'
 import { buildPdf } from './pdf.js'
 import { ratioToNumber } from './ratio.js'
+import { findTexture, textureTile } from './textures.js'
 
 const LONG_SIDE = 1200
 const JPEG_QUALITY = 0.92
@@ -35,7 +36,28 @@ export function exportFileName(title, [width, height], format) {
   return `${base} ${width}x${height}.${format}`
 }
 
+async function drawTexture(g, texture, width, height, k) {
+  g.fillStyle = texture.base
+  g.fillRect(0, 0, width, height)
+  const tile = textureTile(texture.id)
+  if (!tile) return
+  const image = await loadImage(tile)
+  if (texture.fit === 'cover') {
+    g.drawImage(image, 0, 0, width, height)
+    return
+  }
+  const pattern = g.createPattern(image, 'repeat')
+  pattern?.setTransform(new DOMMatrix().scale(k))
+  if (pattern) g.fillStyle = pattern
+  g.fillRect(0, 0, width, height)
+}
+
 async function drawBackground(g, background, width, height, k, paperTexture) {
+  const texture = findTexture(background)
+  if (texture) {
+    await drawTexture(g, texture, width, height, k)
+    return
+  }
   if (background !== 'paper') {
     g.fillStyle = background
     g.fillRect(0, 0, width, height)
