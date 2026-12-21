@@ -262,6 +262,12 @@ export const strings = {
     clear: 'Panoyu temizle',
     privacy: 'Gizlilik',
   },
+  storageNotice: {
+    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    title: 'Verilerin bu tarayıcıda saklanır',
+    more: 'Gizlilik ayrıntıları',
+    ok: 'Anladım',
+  },
   privacy: {
     title: 'Gizlilik',
     close: 'Kapat',

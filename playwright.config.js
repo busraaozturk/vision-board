@@ -7,6 +7,12 @@ const BASE_URL = `http://localhost:${PORT}`
 const PWA_PORT = 4174
 const PWA_URL = `http://localhost:${PWA_PORT}`
 
+/** İlk açılış bilgi şeridini görmüş tarayıcı durumu. */
+const seenNotice = (origin) => ({
+  cookies: [],
+  origins: [{ origin, localStorage: [{ name: 'vision-notice', value: 'seen' }] }],
+})
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -32,11 +38,16 @@ export default defineConfig({
     },
   ],
   projects: [
-    { name: 'chromium', testDir: './tests/e2e', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      testDir: './tests/e2e',
+      // Diğer testlerde açılış bilgi şeridi kapalı sayılır (ayrı test: notice.spec.js).
+      use: { ...devices['Desktop Chrome'], storageState: seenNotice(BASE_URL) },
+    },
     {
       name: 'pwa',
       testDir: './tests/pwa',
-      use: { ...devices['Desktop Chrome'], baseURL: PWA_URL },
+      use: { ...devices['Desktop Chrome'], baseURL: PWA_URL, storageState: seenNotice(PWA_URL) },
     },
   ],
 })
