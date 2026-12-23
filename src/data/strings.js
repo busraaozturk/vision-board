@@ -263,7 +263,7 @@ export const strings = {
     privacy: 'Gizlilik',
   },
   storageNotice: {
-    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır (mektubu e-postayla göndermeyi seçersen o kopya hariç). Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
     title: 'Verilerin bu tarayıcıda saklanır',
     more: 'Gizlilik ayrıntıları',
     ok: 'Anladım',
@@ -275,7 +275,11 @@ export const strings = {
     sections: [
       [
         'Verilerin cihazında kalır',
-        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. Hiçbiri bir sunucuya gönderilmez; indirdiğin görsel de cihazında oluşturulur.',
+        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. İndirdiğin görsel de cihazında oluşturulur. Tek istisna, mektupta kendin işaretlediğin e-posta seçeneğidir (aşağıya bak).',
+      ],
+      [
+        'Mektubu e-postayla göndermek',
+        'Mektubu e-postana göndermeyi seçersen mektubun metni, e-posta adresin ve açılış tarihin Formspree hizmetine iletilir. Bir kopyası orada ve vision. yöneticisinin gelen kutusunda kalabilir, yönetici bunu okuyabilir. Bu seçeneği işaretlemezsen hiçbir şey cihazından çıkmaz. Mektubunun bir kopyasının silinmesini istersen yöneticiyle iletişime geç.',
       ],
       [
         'Hesap, çerez ve takip yok',
@@ -287,7 +291,7 @@ export const strings = {
       ],
       [
         'KVKK notu',
-        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan, saklanan ya da paylaşılan bir kişisel veri yoktur.',
+        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur. Yalnızca mektubu e-postayla göndermeyi seçersen, adresin ve mektubun onayınla Formspree üzerinden bize ve sana iletilir.',
       ],
       [
         'Silme ve kaybolma riski',
@@ -355,6 +359,10 @@ export const strings = {
     optionsLabel: 'Açılış günü',
     year: 'Bir yıl sonra',
     end: 'Yıl sonunda',
+    custom: 'Tarihi ben seçeyim',
+    customHint: 'Yarından başlayarak 10 yıla kadar',
+    customDate: 'Açılış tarihi',
+    customInvalid: 'Yarından 10 yıl sonrasına kadar bir gün seç.',
     cancel: 'Vazgeç',
     seal: 'Mühürle',
     note: 'Mühürledikten sonra açılış gününe kadar okunamaz. Mektup yalnızca bu tarayıcıda saklanır.',
@@ -366,6 +374,33 @@ export const strings = {
     openTitle: 'Geçmişteki senden',
     close: 'Kapat',
     saveFailed: 'Mektup kaydedilemedi',
+    mail: {
+      check: 'Mektubu e-postama da gönder',
+      hint: 'Mektubun şimdi e-posta adresine gönderilir; açılış gününde takvimin sana “maili oku” diye hatırlatır.',
+      email: 'E-posta adresin',
+      emailPlaceholder: 'ornek@eposta.com',
+      emailInvalid: 'Geçerli bir e-posta adresi yaz.',
+      consent:
+        'Mektubumun ve e-posta adresimin Formspree hizmeti üzerinden gönderilmesini, bir kopyasının orada ve vision. yöneticisinin gelen kutusunda kalabileceğini kabul ediyorum.',
+      privacy:
+        'Bu seçenek kapalıyken mektubun yalnızca bu tarayıcıda kalır. Açıksa mektup cihazından çıkar; istemiyorsan işaretleme.',
+      sealAndSend: 'Mühürle ve gönder',
+      sent: (masked) => `Mektubun ${masked} adresine gönderildi.`,
+      failed:
+        'Mail gönderilemedi. Mektubun mühürlendi ve cihazında saklanıyor; takvim hatırlatmasını aşağıdan ekleyebilirsin.',
+    },
+    calendar: {
+      heading: 'Hatırlatıcı',
+      add: 'Takvime ekle',
+      google: 'Google Takvim',
+      hint: (date) => `${date} günü sabah 09:00’da alarm çalar.`,
+      title: 'Geleceğe mektubun var',
+      detailsMail:
+        'Geçmişteki senden bir mektup seni bekliyor. Gelen kutunda “Geleceğe mektubun” konulu maili oku.',
+      detailsApp:
+        'Geçmişteki senden bir mektup seni bekliyor. vision. uygulamasını aç; mektubun kendiliğinden açılır.',
+      fileName: 'vision-gelecege-mektup.ics',
+    },
   },
   zoom: {
     zoomOut: 'Uzaklaştır',

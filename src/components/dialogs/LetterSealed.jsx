@@ -5,10 +5,12 @@ import { daysLeft } from '../../engine/letter.js'
 import { formatDate, fromYmd } from '../../engine/stamp.js'
 import { useLetterStore } from '../../store/letterStore.js'
 import styles from './Letter.module.css'
+import LetterCalendar from './LetterCalendar.jsx'
 
 export default function LetterSealed() {
   const t = strings.letter
   const letter = useLetterStore((state) => state.letter)
+  const mailStatus = useLetterStore((state) => state.mailStatus)
   const [confirming, setConfirming] = useState(false)
   if (!letter) return null
   const days = daysLeft(letter)
@@ -23,6 +25,13 @@ export default function LetterSealed() {
       </h2>
       <p className={styles.intro}>{t.openDate(formatDate(fromYmd(letter.openAt)))}</p>
       <p className={styles.countdown}>{days === 1 ? t.tomorrow : t.daysLeft(days)}</p>
+      {letter.mail && <p className={styles.mailStatus}>{t.mail.sent(letter.mail)}</p>}
+      {mailStatus === 'failed' && (
+        <p className={`${styles.mailStatus} ${styles.mailError}`} role="alert">
+          {t.mail.failed}
+        </p>
+      )}
+      <LetterCalendar openAt={letter.openAt} mailed={Boolean(letter.mail)} />
       <div className={styles.actions}>
         <button type="button" className={styles.delete} onClick={() => setConfirming(true)}>
           {t.delete}
