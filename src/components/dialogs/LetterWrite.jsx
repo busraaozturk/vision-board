@@ -2,10 +2,10 @@
 import { useState } from 'react'
 import { strings } from '../../data/strings.js'
 import { buildIcs } from '../../engine/calendar.js'
-import { openDates } from '../../engine/letter.js'
+import { dateLimits, isValidOpenDate, openDates } from '../../engine/letter.js'
 import { mailEndpoint, mailReady, maskEmail, sendLetterMail } from '../../engine/letterMail.js'
 import { playSound } from '../../engine/sounds.js'
-import { formatDate } from '../../engine/stamp.js'
+import { formatDate, fromYmd } from '../../engine/stamp.js'
 import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 import styles from './Letter.module.css'
@@ -14,15 +14,19 @@ import LetterMailField from './LetterMailField.jsx'
 export default function LetterWrite() {
   const t = strings.letter
   const [text, setText] = useState('')
-  const [option, setOption] = useState(/** @type {'year' | 'end'} */ ('end'))
+  const [option, setOption] = useState(/** @type {'year' | 'end' | 'custom'} */ ('end'))
+  const [custom, setCustom] = useState('')
   const [mail, setMail] = useState({ on: false, email: '', consent: false })
   const dates = openDates()
   const mailUrl = mailEndpoint()
   const sendMail = Boolean(mailUrl) && mail.on
+  const limits = dateLimits()
+  const customInvalid = option === 'custom' && custom !== '' && !isValidOpenDate(custom)
+  const dateReady = option !== 'custom' || isValidOpenDate(custom)
 
   async function seal() {
     const store = useLetterStore.getState()
-    if (!(await store.seal(text.trim(), option))) {
+    if (!(await store.seal(text.trim(), option, custom))) {
       useUiStore.getState().showNotice(t.saveFailed)
       return
     }
@@ -72,7 +76,39 @@ export default function LetterWrite() {
             </button>
           ))
         }
+        <button
+          type="button"
+          role="radio"
+          aria-checked={option === 'custom'}
+          className={`${styles.wide} ${option === 'custom' ? styles.on : ''}`}
+          onClick={() => setOption('custom')}
+        >
+          {t.custom}
+          <small>
+            {custom && isValidOpenDate(custom) ? formatDate(fromYmd(custom)) : t.customHint}
+          </small>
+        </button>
       </div>
+      {option === 'custom' && (
+        <div className={styles.datePick}>
+          <label htmlFor="letter-date">{t.customDate}</label>
+          <input
+            id="letter-date"
+            type="date"
+            className={styles.mailInput}
+            min={limits.min}
+            max={limits.max}
+            value={custom}
+            aria-invalid={customInvalid}
+            onChange={(event) => setCustom(event.target.value)}
+          />
+          {customInvalid && (
+            <p className={styles.mailError} role="alert">
+              {t.customInvalid}
+            </p>
+          )}
+        </div>
+      )}
       {mailUrl && <LetterMailField value={mail} onChange={setMail} />}
       <div className={styles.actions}>
         <button
@@ -85,7 +121,7 @@ export default function LetterWrite() {
         <button
           type="button"
           className="primaryButton"
-          disabled={!text.trim() || !mailReady(mail)}
+          disabled={!text.trim() || !dateReady || !mailReady(mail)}
           onClick={seal}
         >
           {sendMail ? t.mail.sealAndSend : t.seal}

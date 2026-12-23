@@ -1,7 +1,7 @@
 // @ts-check
 /** "Gelecekteki bana" mektubu: kayıt (`kv` → `letter`, olmazsa localStorage) ve açık görünüm. */
 import { create } from 'zustand'
-import { isDue, sealLetter } from '../engine/letter.js'
+import { isDue, isValidOpenDate, sealLetter } from '../engine/letter.js'
 import { getBoardDb } from './boardStore.js'
 
 const FALLBACK_KEY = 'vision-letter'
@@ -76,9 +76,10 @@ export const useLetterStore = create((set, get) => ({
 
   close: () => set({ view: null, mailStatus: null }),
 
-  async seal(text, option) {
+  async seal(text, option, custom = '') {
     if (!text) return false
-    const letter = sealLetter(text, option)
+    if (option === 'custom' && !isValidOpenDate(custom)) return false
+    const letter = sealLetter(text, option, new Date(), custom)
     if (!(await write(letter))) return false
     set({ letter, view: 'sealed' })
     return true

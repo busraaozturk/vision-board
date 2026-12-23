@@ -3,8 +3,15 @@
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
-/** Mail servisinin adresi; tanımlı değilse e-posta seçeneği hiç gösterilmez. */
-export const mailEndpoint = () => import.meta.env?.VITE_LETTER_MAIL_URL || ''
+const DEFAULT_ENDPOINT = '/api/letter-mail'
+
+/**
+ * Mail servisinin adresi. Canlıda yalnızca `VITE_LETTER_MAIL_URL` tanımlıysa vardır (yoksa e-posta
+ * seçeneği gizlenir). Geliştirme ortamında seçenek tasarımı görmek için hep görünür; servis
+ * bağlı değilse gönderim başarısız olur ve arayüz bunu söyler.
+ */
+export const mailEndpoint = () =>
+  import.meta.env?.VITE_LETTER_MAIL_URL || (import.meta.env?.DEV ? DEFAULT_ENDPOINT : '')
 
 /** @param {string} value */
 export const isValidEmail = (value) => value.length <= 254 && EMAIL.test(value.trim())

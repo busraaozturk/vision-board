@@ -1,6 +1,6 @@
 # Geleceğe mektup: e-posta ve takvim hatırlatması
 
-Durum: **arayüz hazır, sunucu parçası henüz yok.** E-posta seçeneği yalnızca `VITE_LETTER_MAIL_URL` tanımlıysa görünür; tanımlı değilse mektup penceresi eskisi gibi çalışır. Takvim düğmeleri ("Takvime ekle", "Google Takvim") sunucu gerektirmez ve her zaman çalışır.
+Durum: **arayüz hazır, sunucu parçası henüz yok.** E-posta seçeneği canlıda yalnızca `VITE_LETTER_MAIL_URL` tanımlıysa görünür (geliştirme ortamında tasarım için hep görünür); tanımlı değilse mektup penceresi eskisi gibi çalışır. Takvim düğmeleri ("Takvime ekle", "Google Takvim") sunucu gerektirmez ve her zaman çalışır.
 
 ## Akış
 1. Kullanıcı mektubu yazar, açılış gününü seçer, isterse "Mektubu e-postama da gönder"i işaretler (adres + açık rıza şart).

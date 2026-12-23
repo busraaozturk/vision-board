@@ -84,3 +84,22 @@ test('mail gitmezse mektup yine de mühürlenir ve hata söylenir', async ({ pag
     /calendar\.google\.com/,
   )
 })
+
+test('tarihi kendin seçebilirsin; geçersiz gün mühürletmez', async ({ page }) => {
+  await openWriter(page)
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('radio', { name: /Tarihi ben seçeyim/ }).click()
+  const seal = dialog.getByRole('button', { name: 'Mühürle', exact: true })
+  await expect(seal).toBeDisabled()
+
+  await dialog.getByLabel('Açılış tarihi').fill('2020-01-01')
+  await expect(dialog.getByRole('alert')).toContainText('10 yıl')
+  await expect(seal).toBeDisabled()
+
+  const year = new Date().getFullYear() + 2
+  await dialog.getByLabel('Açılış tarihi').fill(`${year}-03-15`)
+  await expect(seal).toBeEnabled()
+  await seal.click()
+  await expect(dialog.getByText('Açılış tarihi: 15 Mart ' + year)).toBeVisible()
+  await expect(dialog.getByText(`15 Mart ${year} günü sabah 09:00’da alarm çalar.`)).toBeVisible()
+})
