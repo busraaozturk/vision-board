@@ -27,6 +27,8 @@ export default defineConfig({
     {
       command: `npm run dev -- --port ${PORT} --strictPort`,
       url: BASE_URL,
+      // Mektubun mail seçeneği yalnızca servis adresi tanımlıysa görünür; testlerde adres sahtedir.
+      env: { VITE_LETTER_MAIL_URL: '/api/letter-mail' },
       reuseExistingServer: !process.env.CI,
       timeout: 30_000,
     },

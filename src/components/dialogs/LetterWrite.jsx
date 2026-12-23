@@ -1,22 +1,44 @@
 // @ts-check
 import { useState } from 'react'
 import { strings } from '../../data/strings.js'
+import { buildIcs } from '../../engine/calendar.js'
 import { openDates } from '../../engine/letter.js'
+import { mailEndpoint, mailReady, maskEmail, sendLetterMail } from '../../engine/letterMail.js'
 import { playSound } from '../../engine/sounds.js'
 import { formatDate } from '../../engine/stamp.js'
 import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 import styles from './Letter.module.css'
+import LetterMailField from './LetterMailField.jsx'
 
 export default function LetterWrite() {
   const t = strings.letter
   const [text, setText] = useState('')
   const [option, setOption] = useState(/** @type {'year' | 'end'} */ ('end'))
+  const [mail, setMail] = useState({ on: false, email: '', consent: false })
   const dates = openDates()
+  const mailUrl = mailEndpoint()
+  const sendMail = Boolean(mailUrl) && mail.on
 
   async function seal() {
-    if (await useLetterStore.getState().seal(text.trim(), option)) playSound('stamp')
-    else useUiStore.getState().showNotice(t.saveFailed)
+    const store = useLetterStore.getState()
+    if (!(await store.seal(text.trim(), option))) {
+      useUiStore.getState().showNotice(t.saveFailed)
+      return
+    }
+    playSound('stamp')
+    if (!sendMail) return
+    // Mektup önce cihaza kaydedilir; mail gitmezse de kaybolmaz.
+    const { openAt } = useLetterStore.getState().letter
+    const ics = buildIcs({ title: t.calendar.title, details: t.calendar.detailsMail }, { openAt })
+    const sent = await sendLetterMail(mailUrl, {
+      email: mail.email,
+      text: text.trim(),
+      openAt,
+      ics,
+    })
+    if (sent) await useLetterStore.getState().markMailed(maskEmail(mail.email))
+    else useLetterStore.setState({ mailStatus: 'failed' })
   }
 
   return (
@@ -51,6 +73,7 @@ export default function LetterWrite() {
           ))
         }
       </div>
+      {mailUrl && <LetterMailField value={mail} onChange={setMail} />}
       <div className={styles.actions}>
         <button
           type="button"
@@ -59,11 +82,16 @@ export default function LetterWrite() {
         >
           {t.cancel}
         </button>
-        <button type="button" className="primaryButton" disabled={!text.trim()} onClick={seal}>
-          {t.seal}
+        <button
+          type="button"
+          className="primaryButton"
+          disabled={!text.trim() || !mailReady(mail)}
+          onClick={seal}
+        >
+          {sendMail ? t.mail.sealAndSend : t.seal}
         </button>
       </div>
-      <p className={styles.note}>{t.note}</p>
+      {!sendMail && <p className={styles.note}>{t.note}</p>}
     </>
   )
 }

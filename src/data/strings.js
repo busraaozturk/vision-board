@@ -366,6 +366,32 @@ export const strings = {
     openTitle: 'Geçmişteki senden',
     close: 'Kapat',
     saveFailed: 'Mektup kaydedilemedi',
+    mail: {
+      check: 'Mektubu e-postama da gönder',
+      hint: 'Mektup şimdi gelen kutuna düşer; açılış gününde takvimin sana “maili oku” diye hatırlatır.',
+      email: 'E-posta adresin',
+      emailPlaceholder: 'ornek@eposta.com',
+      emailInvalid: 'Geçerli bir e-posta adresi yaz.',
+      consent:
+        'Mektubumun e-posta adresime gönderilmesini ve gönderim sırasında e-posta hizmetinden geçmesini kabul ediyorum.',
+      privacy: 'Mektup ve adresin bizde saklanmaz. Mailde “açılış gününe kadar açma” uyarısı olur.',
+      sealAndSend: 'Mühürle ve gönder',
+      sent: (masked) => `Mektubun ${masked} adresine gönderildi.`,
+      failed:
+        'Mail gönderilemedi. Mektubun mühürlendi ve cihazında saklanıyor; takvim hatırlatmasını aşağıdan ekleyebilirsin.',
+    },
+    calendar: {
+      heading: 'Hatırlatıcı',
+      add: 'Takvime ekle',
+      google: 'Google Takvim',
+      hint: (date) => `${date} günü sabah 09:00’da alarm çalar.`,
+      title: 'Geleceğe mektubun var',
+      detailsMail:
+        'Geçmişteki senden bir mektup seni bekliyor. Gelen kutunda “Geleceğe mektubun” konulu maili oku.',
+      detailsApp:
+        'Geçmişteki senden bir mektup seni bekliyor. vision. uygulamasını aç; mektubun kendiliğinden açılır.',
+      fileName: 'vision-gelecege-mektup.ics',
+    },
   },
   zoom: {
     zoomOut: 'Uzaklaştır',

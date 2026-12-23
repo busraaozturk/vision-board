@@ -41,9 +41,12 @@ async function write(letter) {
 }
 
 export const useLetterStore = create((set, get) => ({
-  letter: /** @type {{text: string, created: number, openAt: string, opened: number} | null} */ (
-    null
-  ),
+  letter:
+    /** @type {{text: string, created: number, openAt: string, opened: number, mail?: string} | null} */ (
+      null
+    ),
+  /** Son mühürlemede mail durumu (yalnızca bu oturumda, kayıt edilmez). */
+  mailStatus: /** @type {'sent' | 'failed' | null} */ (null),
   view: /** @type {'write' | 'sealed' | 'read' | null} */ (null),
 
   async load() {
@@ -71,7 +74,7 @@ export const useLetterStore = create((set, get) => ({
     set({ view: 'read' })
   },
 
-  close: () => set({ view: null }),
+  close: () => set({ view: null, mailStatus: null }),
 
   async seal(text, option) {
     if (!text) return false
@@ -81,8 +84,15 @@ export const useLetterStore = create((set, get) => ({
     return true
   },
 
+  /** Mail gitti: adresin yalnızca maskesi mektup kaydına yazılır. */
+  async markMailed(masked) {
+    const letter = { ...get().letter, mail: masked }
+    set({ letter, mailStatus: 'sent' })
+    await write(letter)
+  },
+
   async remove() {
     await write(null)
-    set({ letter: null, view: null })
+    set({ letter: null, view: null, mailStatus: null })
   },
 }))
