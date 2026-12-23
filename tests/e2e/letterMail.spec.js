@@ -19,9 +19,9 @@ test('e-posta seçeneği adres ve rıza olmadan mühürletmez', async ({ page })
   const seal = dialog.getByRole('button', { name: 'Mühürle ve gönder' })
   await expect(seal).toBeDisabled()
 
-  await dialog.getByLabel('E-posta adresin').fill('ayse@eposta')
+  await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta')
   await expect(dialog.getByRole('alert')).toHaveText('Geçerli bir e-posta adresi yaz.')
-  await dialog.getByLabel('E-posta adresin').fill('ayse@eposta.com')
+  await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta.com')
   await expect(seal).toBeDisabled()
   await dialog.getByLabel(/kabul ediyorum/).check()
   await expect(seal).toBeEnabled()
@@ -38,15 +38,15 @@ test('mühürleyince mail gider, adresin yalnızca maskesi kaydedilir ve takvim 
   await openWriter(page)
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Mektubu e-postama da gönder').check()
-  await dialog.getByLabel('E-posta adresin').fill('ayse@eposta.com')
+  await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta.com')
   await dialog.getByLabel(/kabul ediyorum/).check()
   await dialog.getByRole('button', { name: 'Mühürle ve gönder' }).click()
 
   await expect(dialog.getByText('Mektubun a***@eposta.com adresine gönderildi.')).toBeVisible()
   expect(body.email).toBe('ayse@eposta.com')
-  expect(body.text).toBe('Sevgili ben, başardın.')
-  expect(body.ics).toContain('BEGIN:VALARM')
-  expect(body.ics).toContain(`DTSTART;VALUE=DATE:${body.openAt.replaceAll('-', '')}`)
+  expect(body.message).toBe('Sevgili ben, başardın.')
+  expect(body._gotcha).toBe('')
+  expect(body.openAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
 
   const saved = await page.evaluate(
     () =>
@@ -73,7 +73,7 @@ test('mail gitmezse mektup yine de mühürlenir ve hata söylenir', async ({ pag
   await openWriter(page)
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Mektubu e-postama da gönder').check()
-  await dialog.getByLabel('E-posta adresin').fill('ayse@eposta.com')
+  await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta.com')
   await dialog.getByLabel(/kabul ediyorum/).check()
   await dialog.getByRole('button', { name: 'Mühürle ve gönder' }).click()
 

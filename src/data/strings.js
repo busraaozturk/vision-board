@@ -263,7 +263,7 @@ export const strings = {
     privacy: 'Gizlilik',
   },
   storageNotice: {
-    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır (mektubu e-postayla göndermeyi seçersen o kopya hariç). Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
     title: 'Verilerin bu tarayıcıda saklanır',
     more: 'Gizlilik ayrıntıları',
     ok: 'Anladım',
@@ -275,7 +275,11 @@ export const strings = {
     sections: [
       [
         'Verilerin cihazında kalır',
-        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. Hiçbiri bir sunucuya gönderilmez; indirdiğin görsel de cihazında oluşturulur.',
+        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. İndirdiğin görsel de cihazında oluşturulur. Tek istisna, mektupta kendin işaretlediğin e-posta seçeneğidir (aşağıya bak).',
+      ],
+      [
+        'Mektubu e-postayla göndermek',
+        'Mektubu e-postana göndermeyi seçersen mektubun metni, e-posta adresin ve açılış tarihin Formspree hizmetine iletilir. Bir kopyası orada ve vision. yöneticisinin gelen kutusunda kalabilir, yönetici bunu okuyabilir. Bu seçeneği işaretlemezsen hiçbir şey cihazından çıkmaz. Mektubunun bir kopyasının silinmesini istersen yöneticiyle iletişime geç.',
       ],
       [
         'Hesap, çerez ve takip yok',
@@ -287,7 +291,7 @@ export const strings = {
       ],
       [
         'KVKK notu',
-        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan, saklanan ya da paylaşılan bir kişisel veri yoktur.',
+        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur. Yalnızca mektubu e-postayla göndermeyi seçersen, adresin ve mektubun onayınla Formspree üzerinden bize ve sana iletilir.',
       ],
       [
         'Silme ve kaybolma riski',
@@ -372,13 +376,14 @@ export const strings = {
     saveFailed: 'Mektup kaydedilemedi',
     mail: {
       check: 'Mektubu e-postama da gönder',
-      hint: 'Mektup şimdi gelen kutuna düşer; açılış gününde takvimin sana “maili oku” diye hatırlatır.',
+      hint: 'Mektubun şimdi e-posta adresine gönderilir; açılış gününde takvimin sana “maili oku” diye hatırlatır.',
       email: 'E-posta adresin',
       emailPlaceholder: 'ornek@eposta.com',
       emailInvalid: 'Geçerli bir e-posta adresi yaz.',
       consent:
-        'Mektubumun e-posta adresime gönderilmesini ve gönderim sırasında e-posta hizmetinden geçmesini kabul ediyorum.',
-      privacy: 'Mektup ve adresin bizde saklanmaz. Mailde “açılış gününe kadar açma” uyarısı olur.',
+        'Mektubumun ve e-posta adresimin Formspree hizmeti üzerinden gönderilmesini, bir kopyasının orada ve vision. yöneticisinin gelen kutusunda kalabileceğini kabul ediyorum.',
+      privacy:
+        'Bu seçenek kapalıyken mektubun yalnızca bu tarayıcıda kalır. Açıksa mektup cihazından çıkar; istemiyorsan işaretleme.',
       sealAndSend: 'Mühürle ve gönder',
       sent: (masked) => `Mektubun ${masked} adresine gönderildi.`,
       failed:

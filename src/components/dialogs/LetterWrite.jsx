@@ -1,7 +1,6 @@
 // @ts-check
 import { useState } from 'react'
 import { strings } from '../../data/strings.js'
-import { buildIcs } from '../../engine/calendar.js'
 import { dateLimits, isValidOpenDate, openDates } from '../../engine/letter.js'
 import { mailEndpoint, mailReady, maskEmail, sendLetterMail } from '../../engine/letterMail.js'
 import { playSound } from '../../engine/sounds.js'
@@ -34,12 +33,10 @@ export default function LetterWrite() {
     if (!sendMail) return
     // Mektup önce cihaza kaydedilir; mail gitmezse de kaybolmaz.
     const { openAt } = useLetterStore.getState().letter
-    const ics = buildIcs({ title: t.calendar.title, details: t.calendar.detailsMail }, { openAt })
     const sent = await sendLetterMail(mailUrl, {
       email: mail.email,
       text: text.trim(),
       openAt,
-      ics,
     })
     if (sent) await useLetterStore.getState().markMailed(maskEmail(mail.email))
     else useLetterStore.setState({ mailStatus: 'failed' })

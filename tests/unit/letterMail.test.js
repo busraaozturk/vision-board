@@ -1,6 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { buildIcs, googleCalendarUrl } from '../../src/engine/calendar.js'
-import { isValidEmail, mailReady, maskEmail, sendLetterMail } from '../../src/engine/letterMail.js'
+import {
+  isValidEmail,
+  mailEndpoint,
+  mailReady,
+  maskEmail,
+  sendLetterMail,
+} from '../../src/engine/letterMail.js'
 
 const text = { title: 'Geleceğe mektubun var', details: 'Bir, iki; üç\nsatır' }
 
@@ -54,15 +60,26 @@ describe('e-posta', () => {
   })
 
   it('sunucu başarılı yanıt verirse true, hata ya da ağ kopmasında false döner', async () => {
-    const payload = { email: ' a@b.co ', text: 'mektup', openAt: '2027-12-31', ics: 'x' }
+    const payload = { email: ' a@b.co ', text: 'mektup', openAt: '2027-12-31' }
     const ok = vi.fn().mockResolvedValue({ ok: true })
     expect(await sendLetterMail('/api', payload, ok)).toBe(true)
-    expect(JSON.parse(ok.mock.calls[0][1].body).email).toBe('a@b.co')
+    const sent = JSON.parse(ok.mock.calls[0][1].body)
+    expect(sent).toMatchObject({
+      email: 'a@b.co',
+      message: 'mektup',
+      openAt: '2027-12-31',
+      _gotcha: '',
+    })
+    expect(ok.mock.calls[0][1].headers.Accept).toBe('application/json')
     expect(await sendLetterMail('/api', payload, vi.fn().mockResolvedValue({ ok: false }))).toBe(
       false,
     )
     expect(await sendLetterMail('/api', payload, vi.fn().mockRejectedValue(new Error('x')))).toBe(
       false,
     )
+  })
+
+  it('adres tanımlı değilse Formspree formu kullanılır', () => {
+    expect(mailEndpoint()).toBe('https://formspree.io/f/mbgypqvl')
   })
 })
