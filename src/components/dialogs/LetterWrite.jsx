@@ -2,13 +2,11 @@
 import { useState } from 'react'
 import { strings } from '../../data/strings.js'
 import { dateLimits, isValidOpenDate, openDates } from '../../engine/letter.js'
-import { mailReady } from '../../engine/letterMail.js'
 import { playSound } from '../../engine/sounds.js'
 import { formatDate, fromYmd, toYmd } from '../../engine/stamp.js'
 import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 import styles from './Letter.module.css'
-import LetterMailField from './LetterMailField.jsx'
 
 export default function LetterWrite() {
   const t = strings.letter
@@ -16,9 +14,7 @@ export default function LetterWrite() {
   const [option, setOption] = useState(/** @type {'year' | 'end' | 'custom'} */ ('end'))
   const [custom, setCustom] = useState('')
   const [time, setTime] = useState('')
-  const [mail, setMail] = useState({ on: false, email: '', consent: false })
   const dates = openDates()
-  const sendMail = mail.on
   const limits = dateLimits()
   const customValid = isValidOpenDate(custom, new Date(), time)
   const customInvalid = option === 'custom' && (custom !== '' || time !== '') && !customValid
@@ -26,22 +22,17 @@ export default function LetterWrite() {
 
   /** Formdaki `openAt` alanının değeri: hazır gün ya da seçilen tarih. */
   const openAtValue = option === 'custom' ? custom : toYmd(dates[option])
-  const canSubmit = Boolean(text.trim()) && dateReady && mailReady(mail)
+  const canSubmit = Boolean(text.trim()) && dateReady
 
   /** @param {import('react').FormEvent<HTMLFormElement>} event */
   async function submit(event) {
     event.preventDefault()
     if (!canSubmit) return
-    const form = new FormData(event.currentTarget)
-    const store = useLetterStore.getState()
-    if (!(await store.seal(text.trim(), option, custom, time))) {
+    if (!(await useLetterStore.getState().seal(text.trim(), option, custom, time))) {
       useUiStore.getState().showNotice(t.saveFailed)
       return
     }
     playSound('stamp')
-    if (!sendMail) return
-    // Mektup önce cihaza mühürlendi; şimdi kullanıcının mail uygulaması açılır.
-    await store.openMail(String(form.get('email')))
   }
 
   return (
@@ -124,7 +115,6 @@ export default function LetterWrite() {
           )}
         </div>
       )}
-      <LetterMailField value={mail} onChange={setMail} />
       <div className={styles.actions}>
         <button
           type="button"
@@ -134,10 +124,10 @@ export default function LetterWrite() {
           {t.cancel}
         </button>
         <button type="submit" className="primaryButton" disabled={!canSubmit}>
-          {sendMail ? t.mail.sealAndSend : t.seal}
+          {t.seal}
         </button>
       </div>
-      {!sendMail && <p className={styles.note}>{t.note}</p>}
+      <p className={styles.note}>{t.note}</p>
     </form>
   )
 }

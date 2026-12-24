@@ -6,10 +6,10 @@ import { formatDate, fromYmd } from '../../engine/stamp.js'
 import { saveFile } from './downloadImage.js'
 import styles from './Letter.module.css'
 
-/** @param {{ openAt: string, openTime?: string, mailed: boolean }} props */
-export default function LetterCalendar({ openAt, openTime = '', mailed }) {
+/** @param {{ openAt: string, openTime?: string }} props */
+export default function LetterCalendar({ openAt, openTime = '' }) {
   const t = strings.letter.calendar
-  const text = { title: t.title, details: mailed ? t.detailsMail : t.detailsApp }
+  const text = { title: t.title, details: t.details }
 
   return (
     <div className={styles.calendar}>

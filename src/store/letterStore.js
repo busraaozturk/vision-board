@@ -1,9 +1,6 @@
 // @ts-check
 /** "Gelecekteki bana" mektubu: kayıt (`kv` → `letter`, olmazsa localStorage) ve açık görünüm. */
 import { create } from 'zustand'
-import { strings } from '../data/strings.js'
-import { composeMail, copyToClipboard, mailBody, openMailto } from '../engine/letterMail.js'
-import { formatDate, fromYmd } from '../engine/stamp.js'
 import { isDue, isValidOpenDate, sealLetter } from '../engine/letter.js'
 import { getBoardDb } from './boardStore.js'
 
@@ -48,10 +45,6 @@ export const useLetterStore = create((set, get) => ({
     /** @type {{text: string, created: number, openAt: string, openTime?: string, opened: number} | null} */ (
       null
     ),
-  /** Son mühürlemede mail durumu (yalnızca bu oturumda, kayıt edilmez): mail uygulaması açıldı mı. */
-  mailStatus: /** @type {'opened' | 'failed' | null} */ (null),
-  /** Mail seçilen adres; cihaza yazılmaz, pencere kapanınca silinir ("Tekrar aç" için). */
-  mailTo: '',
   view: /** @type {'write' | 'sealed' | 'read' | null} */ (null),
 
   async load() {
@@ -79,7 +72,7 @@ export const useLetterStore = create((set, get) => ({
     set({ view: 'read' })
   },
 
-  close: () => set({ view: null, mailStatus: null, mailTo: '' }),
+  close: () => set({ view: null }),
 
   async seal(text, option, custom = '', time = '') {
     if (!text) return false
@@ -90,35 +83,8 @@ export const useLetterStore = create((set, get) => ({
     return true
   },
 
-  /** Mektubun mail gövdesi: metin, açılış tarihi (ve saati) ve "açılış gününe kadar açma" notu. */
-  mailText() {
-    const { letter } = get()
-    if (!letter) return ''
-    const t = strings.letter.mail
-    const openLine = strings.letter.openDate(formatDate(fromYmd(letter.openAt)), letter.openTime)
-    return mailBody(letter.text, openLine, t.bodyNote)
-  },
-
-  /**
-   * Kullanıcının mail uygulamasını `mailto:` ile açar. Mektup bundan önce mühürlenmiş olmalıdır.
-   * Gövde çok uzunsa mektup panoya kopyalanır; kopyalama olmazsa durum `failed` olur.
-   */
-  async openMail(email) {
-    const t = strings.letter.mail
-    const { href, copy } = composeMail({
-      email,
-      subject: t.subject,
-      body: get().mailText(),
-      shortBody: t.shortBody,
-    })
-    set({ mailTo: email.trim() })
-    if (copy !== null && !(await copyToClipboard(copy))) return set({ mailStatus: 'failed' })
-    openMailto(href)
-    set({ mailStatus: 'opened' })
-  },
-
   async remove() {
     await write(null)
-    set({ letter: null, view: null, mailStatus: null, mailTo: '' })
+    set({ letter: null, view: null })
   },
 }))

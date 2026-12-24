@@ -314,7 +314,7 @@ export const strings = {
     sections: [
       [
         'Verilerin cihazında kalır',
-        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır; hiçbiri bir sunucuya gönderilmez. İndirdiğin görsel de cihazında oluşturulur. Mektubu e-postana göndermeyi seçersen mektup, kendi mail uygulaman ve mail hizmetin üzerinden gider; vision. ona hiç ulaşmaz.',
+        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır; hiçbiri bir sunucuya gönderilmez. İndirdiğin görsel de cihazında oluşturulur.',
       ],
       [
         'Hesap, çerez ve takip yok',
@@ -418,28 +418,6 @@ export const strings = {
     openTitle: 'Geçmişteki senden',
     close: 'Kapat',
     saveFailed: 'Mektup kaydedilemedi',
-    mail: {
-      check: 'Mektubu e-postama da gönder',
-      hint: 'Mail uygulaman mektubunla açılır; gönder tuşuna sen basarsın. Açılış gününde takvimin sana “maili oku” diye hatırlatır.',
-      email: 'E-posta adresin',
-      emailPlaceholder: 'ornek@eposta.com',
-      emailInvalid: 'Geçerli bir e-posta adresi yaz.',
-      consent:
-        'Mektubumun ve e-posta adresimin kendi mail uygulamama ve mail hizmetime aktarılacağını anlıyorum.',
-      privacy:
-        'Bu seçenek kapalıyken mektubun yalnızca bu tarayıcıda kalır. Açıksa mektubun mail hizmetinde de bir kopyası olur; istemiyorsan işaretleme.',
-      sealAndSend: 'Mühürle ve gönder',
-      subject: 'Geleceğe mektubun',
-      bodyNote: 'Bu mektubu açılış gününe kadar açma.',
-      shortBody: 'Mektubun panoya kopyalandı, buraya yapıştır.',
-      opened: 'Mail uygulaman açıldı; göndermeyi unutma.',
-      reopen: 'Tekrar aç',
-      copy: 'Mektubu panoya kopyala',
-      copied: 'Mektup panoya kopyalandı.',
-      copyFailed: 'Kopyalanamadı. Mektup yalnızca bu cihazda mühürlü duruyor.',
-      failed:
-        'Mektup panoya kopyalanamadı, mail açılmadı. Mektubun mühürlendi ve cihazında saklanıyor; “Mektubu panoya kopyala” ile yeniden deneyebilirsin.',
-    },
     calendar: {
       heading: 'Hatırlatıcı',
       add: 'Takvime ekle',
@@ -449,9 +427,7 @@ export const strings = {
           ? `${date} günü saat ${time}’te alarm çalar.`
           : `${date} günü sabah 09:00’da alarm çalar.`,
       title: 'Geleceğe mektubun var',
-      detailsMail:
-        'Geçmişteki senden bir mektup seni bekliyor. Kendine gönderdiğin “Geleceğe mektubun” konulu maili oku.',
-      detailsApp:
+      details:
         'Geçmişteki senden bir mektup seni bekliyor. vision. uygulamasını aç; mektubun kendiliğinden açılır.',
       fileName: 'vision-gelecege-mektup.ics',
     },
