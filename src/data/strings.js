@@ -215,6 +215,7 @@ export const strings = {
       ['Geri al', ['Ctrl', 'Z']],
       ['İleri al', ['Ctrl', 'Shift', 'Z']],
       ['Çoğalt', ['Ctrl', 'D']],
+      ['Kopyalanan görseli yapıştır', ['Ctrl', 'V']],
       ['Sil', ['Delete']],
       ['Metni düzenle', ['Enter']],
       ['Yakınlaştır / uzaklaştır', ['Ctrl', '+', '−']],

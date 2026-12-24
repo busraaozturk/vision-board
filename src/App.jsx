@@ -11,6 +11,7 @@ import LetterDialog from './components/dialogs/LetterDialog.jsx'
 import StorageNotice from './components/dialogs/StorageNotice.jsx'
 import PrivacyDialog from './components/dialogs/PrivacyDialog.jsx'
 import TemplateDialog from './components/dialogs/TemplateDialog.jsx'
+import { usePasteImage } from './components/board/usePasteImage.js'
 import { useShortcuts } from './components/layout/useShortcuts.js'
 import { createPaperTexture } from './engine/paperTexture.js'
 import { createGrainTexture } from './engine/stamp.js'
@@ -24,6 +25,7 @@ const LETTER_CHECK_MS = 15_000
 export default function App() {
   const init = useBoardStore((state) => state.init)
   useShortcuts()
+  usePasteImage()
   const previewing = useUiStore((state) => state.previewing)
   const dialog = useUiStore((state) => state.dialog)
   const title = useBoardStore((state) => state.board.title)
