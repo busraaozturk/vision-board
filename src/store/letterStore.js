@@ -42,7 +42,7 @@ async function write(letter) {
 
 export const useLetterStore = create((set, get) => ({
   letter:
-    /** @type {{text: string, created: number, openAt: string, opened: number, mail?: string} | null} */ (
+    /** @type {{text: string, created: number, openAt: string, openTime?: string, opened: number, mail?: string} | null} */ (
       null
     ),
   /** Son mühürlemede mail durumu (yalnızca bu oturumda, kayıt edilmez). */
@@ -76,10 +76,10 @@ export const useLetterStore = create((set, get) => ({
 
   close: () => set({ view: null, mailStatus: null }),
 
-  async seal(text, option, custom = '') {
+  async seal(text, option, custom = '', time = '') {
     if (!text) return false
-    if (option === 'custom' && !isValidOpenDate(custom)) return false
-    const letter = sealLetter(text, option, new Date(), custom)
+    if (option === 'custom' && !isValidOpenDate(custom, new Date(), time)) return false
+    const letter = sealLetter(text, option, new Date(), custom, time)
     if (!(await write(letter))) return false
     set({ letter, view: 'sealed' })
     return true

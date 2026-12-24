@@ -143,3 +143,35 @@ test('Enter ile gönderilen form yalnızca geçerliyken mühürler', async ({ pa
   await expect(dialog.getByRole('heading', { name: 'Mektubun mühürlendi' })).toBeVisible()
   expect(requests).toBe(1)
 })
+
+test('bugünü ve saati seç: mektup o saatte kendiliğinden açılır ve alarm o saate kurulur', async ({
+  page,
+}) => {
+  await page.clock.install({ time: new Date(2027, 5, 10, 14, 0, 0) })
+  await openWriter(page)
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('radio', { name: /Tarihi ben seçeyim/ }).click()
+  await dialog.getByLabel('Açılış tarihi').fill('2027-06-10')
+  const seal = dialog.getByRole('button', { name: 'Mühürle', exact: true })
+  await expect(seal).toBeDisabled()
+
+  await dialog.getByLabel('Saat (isteğe bağlı)').fill('13:00')
+  await expect(dialog.getByRole('alert')).toContainText('geçmemiş')
+  await expect(seal).toBeDisabled()
+
+  await dialog.getByLabel('Saat (isteğe bağlı)').fill('14:30')
+  await expect(seal).toBeEnabled()
+  await seal.click()
+  await expect(dialog.getByText('Bugün 14:30’te açılacak')).toBeVisible()
+  await expect(dialog.getByText('10 Haziran 2027 günü saat 14:30’te alarm çalar.')).toBeVisible()
+
+  const download = page.waitForEvent('download')
+  await dialog.getByRole('button', { name: 'Takvime ekle' }).click()
+  const ics = await readFile(await (await download).path(), 'utf8')
+  expect(ics).toContain('DTSTART:20270610T143000')
+  expect(ics).toContain('TRIGGER:PT0S')
+
+  await dialog.getByRole('button', { name: 'Tamam' }).click()
+  await page.clock.fastForward('31:00')
+  await expect(page.getByRole('heading', { name: 'Geçmişteki senden' })).toBeVisible()
+})

@@ -38,6 +38,16 @@ describe('takvim dosyası', () => {
     long.split('\r\n').forEach((line) => expect(line.length).toBeLessThanOrEqual(75))
   })
 
+  it('saatli etkinlik yerel saatle başlar, 30 dakika sürer ve başlangıçta çalar', () => {
+    const timed = buildIcs(text, { openAt: '2027-12-31', openTime: '23:45', uid: 'z' })
+    expect(timed).toContain('DTSTART:20271231T234500')
+    expect(timed).toContain('DTEND:20280101T001500')
+    expect(timed).toContain('TRIGGER:PT0S')
+    expect(timed).not.toContain('VALUE=DATE')
+    const url = new URL(googleCalendarUrl(text, '2027-12-31', '23:45'))
+    expect(url.searchParams.get('dates')).toBe('20271231T234500/20280101T001500')
+  })
+
   it('Google Takvim adresi tarihi ve başlığı taşır', () => {
     const url = new URL(googleCalendarUrl(text, '2027-12-31'))
     expect(url.searchParams.get('dates')).toBe('20271231/20280101')

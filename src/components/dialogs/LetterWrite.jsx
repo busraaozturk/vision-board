@@ -15,13 +15,15 @@ export default function LetterWrite() {
   const [text, setText] = useState('')
   const [option, setOption] = useState(/** @type {'year' | 'end' | 'custom'} */ ('end'))
   const [custom, setCustom] = useState('')
+  const [time, setTime] = useState('')
   const [mail, setMail] = useState({ on: false, email: '', consent: false })
   const dates = openDates()
   const mailUrl = mailEndpoint()
   const sendMail = Boolean(mailUrl) && mail.on
   const limits = dateLimits()
-  const customInvalid = option === 'custom' && custom !== '' && !isValidOpenDate(custom)
-  const dateReady = option !== 'custom' || isValidOpenDate(custom)
+  const customValid = isValidOpenDate(custom, new Date(), time)
+  const customInvalid = option === 'custom' && (custom !== '' || time !== '') && !customValid
+  const dateReady = option !== 'custom' || customValid
 
   /** Formdaki `openAt` alanının değeri: hazır gün ya da seçilen tarih. */
   const openAtValue = option === 'custom' ? custom : toYmd(dates[option])
@@ -33,7 +35,7 @@ export default function LetterWrite() {
     if (!canSubmit) return
     const form = new FormData(event.currentTarget)
     const store = useLetterStore.getState()
-    if (!(await store.seal(text.trim(), option, custom))) {
+    if (!(await store.seal(text.trim(), option, custom, time))) {
       useUiStore.getState().showNotice(t.saveFailed)
       return
     }
@@ -45,6 +47,7 @@ export default function LetterWrite() {
       email,
       text: String(form.get('message')).trim(),
       openAt: String(form.get('openAt')),
+      openTime: String(form.get('openTime') ?? ''),
       gotcha: String(form.get('_gotcha') ?? ''),
     })
     if (sent) await useLetterStore.getState().markMailed(maskEmail(email))
@@ -94,7 +97,9 @@ export default function LetterWrite() {
         >
           {t.custom}
           <small>
-            {custom && isValidOpenDate(custom) ? formatDate(fromYmd(custom)) : t.customHint}
+            {customValid
+              ? `${formatDate(fromYmd(custom))}${time ? `, ${time}` : ''}`
+              : t.customHint}
           </small>
         </button>
       </div>
@@ -112,6 +117,16 @@ export default function LetterWrite() {
             aria-invalid={customInvalid}
             onChange={(event) => setCustom(event.target.value)}
           />
+          <label htmlFor="letter-time">{t.customTime}</label>
+          <input
+            id="letter-time"
+            name="openTime"
+            type="time"
+            className={styles.mailInput}
+            value={time}
+            onChange={(event) => setTime(event.target.value)}
+          />
+          <small className={styles.timeHint}>{t.customTimeHint}</small>
           {customInvalid && (
             <p className={styles.mailError} role="alert">
               {t.customInvalid}

@@ -6,22 +6,24 @@ import { formatDate, fromYmd } from '../../engine/stamp.js'
 import { saveFile } from './downloadImage.js'
 import styles from './Letter.module.css'
 
-/** @param {{ openAt: string, mailed: boolean }} props */
-export default function LetterCalendar({ openAt, mailed }) {
+/** @param {{ openAt: string, openTime?: string, mailed: boolean }} props */
+export default function LetterCalendar({ openAt, openTime = '', mailed }) {
   const t = strings.letter.calendar
   const text = { title: t.title, details: mailed ? t.detailsMail : t.detailsApp }
 
   return (
     <div className={styles.calendar}>
       <h3>{t.heading}</h3>
-      <p>{t.hint(formatDate(fromYmd(openAt)))}</p>
+      <p>{t.hint(formatDate(fromYmd(openAt)), openTime)}</p>
       <div className={styles.calendarButtons}>
         <button
           type="button"
           className="outlineButton"
           onClick={() =>
             saveFile(
-              new Blob([buildIcs(text, { openAt })], { type: 'text/calendar;charset=utf-8' }),
+              new Blob([buildIcs(text, { openAt, openTime })], {
+                type: 'text/calendar;charset=utf-8',
+              }),
               t.fileName,
             )
           }
@@ -30,7 +32,7 @@ export default function LetterCalendar({ openAt, mailed }) {
         </button>
         <a
           className="outlineButton"
-          href={googleCalendarUrl(text, openAt)}
+          href={googleCalendarUrl(text, openAt, openTime)}
           target="_blank"
           rel="noopener noreferrer"
         >

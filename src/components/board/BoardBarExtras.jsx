@@ -47,8 +47,13 @@ export function LetterButton() {
     state = styles.due
   } else if (letter) {
     const days = daysLeft(letter)
-    label = days === 1 ? t.tomorrow : t.inDays(days)
-    title = t.openDate(formatDate(fromYmd(letter.openAt)))
+    label =
+      days === 0 && letter.openTime
+        ? t.todayAt(letter.openTime)
+        : days === 1
+          ? t.tomorrow
+          : t.inDays(days)
+    title = t.openDate(formatDate(fromYmd(letter.openAt)), letter.openTime)
     state = styles.sealed
   }
   return (

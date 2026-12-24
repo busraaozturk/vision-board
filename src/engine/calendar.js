@@ -30,14 +30,25 @@ function compactDate(ymd, plusDays = 0) {
   return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}`
 }
 
+const EVENT_MINUTES = 30
+
+/** 'YYYY-MM-DD' + 'HH:MM' → 'YYYYMMDDTHHMM00' (yerel saat); `plusMinutes` ileri alır. */
+function compactDateTime(ymd, time, plusMinutes = 0) {
+  const [year, month, day] = ymd.split('-').map(Number)
+  const [hour, minute] = time.split(':').map(Number)
+  const date = new Date(Date.UTC(year, month - 1, day, hour, minute + plusMinutes))
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}T${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}00`
+}
+
 /**
  * @param {{ title: string, details: string }} text
- * @param {{ openAt: string, uid?: string, now?: Date }} options
+ * @param {{ openAt: string, openTime?: string, uid?: string, now?: Date }} options
  * @returns {string}
  */
 export function buildIcs(
   { title, details },
-  { openAt, uid = crypto.randomUUID(), now = new Date() },
+  { openAt, openTime = '', uid = crypto.randomUUID(), now = new Date() },
 ) {
   const stamp = `${now.toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`
   const lines = [
@@ -49,15 +60,22 @@ export function buildIcs(
     'BEGIN:VEVENT',
     `UID:${uid}@vision`,
     `DTSTAMP:${stamp}`,
-    `DTSTART;VALUE=DATE:${compactDate(openAt)}`,
-    `DTEND;VALUE=DATE:${compactDate(openAt, 1)}`,
+    ...(openTime
+      ? [
+          `DTSTART:${compactDateTime(openAt, openTime)}`,
+          `DTEND:${compactDateTime(openAt, openTime, EVENT_MINUTES)}`,
+        ]
+      : [
+          `DTSTART;VALUE=DATE:${compactDate(openAt)}`,
+          `DTEND;VALUE=DATE:${compactDate(openAt, 1)}`,
+        ]),
     `SUMMARY:${escapeText(title)}`,
     `DESCRIPTION:${escapeText(details)}`,
     'TRANSP:TRANSPARENT',
     'BEGIN:VALARM',
     'ACTION:DISPLAY',
     `DESCRIPTION:${escapeText(title)}`,
-    `TRIGGER:${ALARM_AFTER}`,
+    `TRIGGER:${openTime ? 'PT0S' : ALARM_AFTER}`,
     'END:VALARM',
     'END:VEVENT',
     'END:VCALENDAR',
@@ -67,14 +85,16 @@ export function buildIcs(
 
 /**
  * Google Takvim'de hazır doldurulmuş etkinlik adresi (tüm gün).
- * @param {{ title: string, details: string }} text @param {string} openAt
+ * @param {{ title: string, details: string }} text @param {string} openAt @param {string} [openTime]
  */
-export function googleCalendarUrl({ title, details }, openAt) {
+export function googleCalendarUrl({ title, details }, openAt, openTime = '') {
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: title,
     details,
-    dates: `${compactDate(openAt)}/${compactDate(openAt, 1)}`,
+    dates: openTime
+      ? `${compactDateTime(openAt, openTime)}/${compactDateTime(openAt, openTime, EVENT_MINUTES)}`
+      : `${compactDate(openAt)}/${compactDate(openAt, 1)}`,
   })
   return `https://calendar.google.com/calendar/render?${params}`
 }

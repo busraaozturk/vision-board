@@ -349,7 +349,8 @@ export const strings = {
     tomorrow: 'Yarın açılacak',
     inDays: (n) => `${n} gün sonra açılacak`,
     daysLeft: (n) => `${n} gün kaldı`,
-    openDate: (date) => `Açılış tarihi: ${date}`,
+    openDate: (date, time) => `Açılış tarihi: ${date}${time ? `, ${time}` : ''}`,
+    todayAt: (time) => `Bugün ${time}’te açılacak`,
     writtenOn: (date) => `Yazıldığı gün: ${date}`,
     title: 'Gelecekteki bana',
     intro:
@@ -360,9 +361,11 @@ export const strings = {
     year: 'Bir yıl sonra',
     end: 'Yıl sonunda',
     custom: 'Tarihi ben seçeyim',
-    customHint: 'Yarından başlayarak 10 yıla kadar',
+    customHint: 'Bugünden başlayarak 10 yıla kadar',
     customDate: 'Açılış tarihi',
-    customInvalid: 'Yarından 10 yıl sonrasına kadar bir gün seç.',
+    customInvalid: 'Bugünden 10 yıl sonrasına kadar, geçmemiş bir gün ve saat seç.',
+    customTime: 'Saat (isteğe bağlı)',
+    customTimeHint: 'Boş bırakırsan mektup o gün açılır; alarm sabah 09:00’da çalar.',
     cancel: 'Vazgeç',
     seal: 'Mühürle',
     note: 'Mühürledikten sonra açılış gününe kadar okunamaz. Mektup yalnızca bu tarayıcıda saklanır.',
@@ -393,7 +396,10 @@ export const strings = {
       heading: 'Hatırlatıcı',
       add: 'Takvime ekle',
       google: 'Google Takvim',
-      hint: (date) => `${date} günü sabah 09:00’da alarm çalar.`,
+      hint: (date, time) =>
+        time
+          ? `${date} günü saat ${time}’te alarm çalar.`
+          : `${date} günü sabah 09:00’da alarm çalar.`,
       title: 'Geleceğe mektubun var',
       detailsMail:
         'Geçmişteki senden bir mektup seni bekliyor. Gelen kutunda “Geleceğe mektubun” konulu maili oku.',

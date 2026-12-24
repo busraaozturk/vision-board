@@ -19,6 +19,8 @@ import { useBoardStore } from './store/boardStore.js'
 import { useLetterStore } from './store/letterStore.js'
 import { useUiStore } from './store/uiStore.js'
 
+const LETTER_CHECK_MS = 15_000
+
 export default function App() {
   const init = useBoardStore((state) => state.init)
   useShortcuts()
@@ -51,6 +53,12 @@ export default function App() {
     const onVisibility = () => !document.hidden && useLetterStore.getState().check()
     document.addEventListener('visibilitychange', onVisibility)
     return () => document.removeEventListener('visibilitychange', onVisibility)
+  }, [])
+
+  useEffect(() => {
+    // Saatli mektup, sayfa açıkken vakti gelince kendiliğinden açılsın.
+    const timer = setInterval(() => useLetterStore.getState().check(), LETTER_CHECK_MS)
+    return () => clearInterval(timer)
   }, [])
 
   useEffect(() => {

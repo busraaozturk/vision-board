@@ -1,7 +1,7 @@
 // @ts-check
 import { strings } from '../../data/strings.js'
 import { playSound } from '../../engine/sounds.js'
-import { daysLeft, isDue } from '../../engine/letter.js'
+import { isDue } from '../../engine/letter.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
@@ -28,7 +28,7 @@ export default function MoreMenu() {
   const letter = useLetterStore((state) => state.letter)
   const letterLabel = !letter
     ? strings.letter.write
-    : isDue(letter) || !daysLeft(letter)
+    : isDue(letter)
       ? strings.letter.read
       : strings.letter.sealedMenu
 
