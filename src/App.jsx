@@ -11,6 +11,7 @@ import LetterDialog from './components/dialogs/LetterDialog.jsx'
 import StorageNotice from './components/dialogs/StorageNotice.jsx'
 import PrivacyDialog from './components/dialogs/PrivacyDialog.jsx'
 import TemplateDialog from './components/dialogs/TemplateDialog.jsx'
+import PasteMenu from './components/board/PasteMenu.jsx'
 import { usePasteImage } from './components/board/usePasteImage.js'
 import { useShortcuts } from './components/layout/useShortcuts.js'
 import { createPaperTexture } from './engine/paperTexture.js'
@@ -96,6 +97,7 @@ export default function App() {
       {dialog === 'templates' && <TemplateDialog />}
       {dialog === 'clear' && <ClearDialog />}
       {dialog === 'privacy' && <PrivacyDialog />}
+      <PasteMenu />
       <LetterDialog />
       {dialog === null && <StorageNotice />}
     </div>

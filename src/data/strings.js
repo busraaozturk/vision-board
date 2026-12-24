@@ -375,6 +375,12 @@ export const strings = {
       months: 'Her ay için bir kare ve bir not. Yıl boyunca doldurulan bir takvim.',
     },
   },
+  pasteMenu: {
+    label: 'Yapıştır',
+    menuLabel: 'Pano menüsü',
+    empty: 'Panoda yapıştırılacak görsel yok.',
+    denied: 'Tarayıcı panoyu okumana izin vermedi. Ctrl+V dene.',
+  },
   letter: {
     write: 'Geleceğe mektup yaz',
     writeHint: 'Gelecekteki sana bir mektup yaz',

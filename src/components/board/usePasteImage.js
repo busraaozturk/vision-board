@@ -26,10 +26,32 @@ function handlePaste(/** @type {ClipboardEvent} */ event) {
   const images = imagesFrom(event.clipboardData)
   if (!images.length) return
   event.preventDefault()
+  addPastedImages(images)
+}
+
+/** Görselleri panoya ekler; boş bir fotoğraf yeri seçiliyse ilk görsel onu doldurur (sürükle-bırak ve düğmeyle aynı). */
+export function addPastedImages(/** @type {File[]} */ images) {
   const store = useBoardStore.getState()
   const selected = store.board.items.find((item) => item.id === store.selectedId)
-  // Boş bir fotoğraf yeri seçiliyse ilk görsel onu doldurur (sürükle-bırak ve düğmeyle aynı).
   store.addPhotos(images, null, selected?.t === 'ph' ? selected.id : null)
+}
+
+/** Panodaki görselleri okur (sağ tık → Yapıştır). İzin verilmezse ya da görsel yoksa `null`/boş döner. */
+export async function readClipboardImages() {
+  try {
+    const entries = await navigator.clipboard.read()
+    /** @type {File[]} */
+    const files = []
+    for (const entry of entries) {
+      const type = entry.types.find((name) => name.startsWith('image/'))
+      if (!type) continue
+      const blob = await entry.getType(type)
+      files.push(new File([blob], 'yapistirilan', { type }))
+    }
+    return files
+  } catch {
+    return null
+  }
 }
 
 export function usePasteImage() {
