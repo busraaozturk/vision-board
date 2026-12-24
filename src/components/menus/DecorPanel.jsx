@@ -1,5 +1,5 @@
 // @ts-check
-/** "Süsle" paneli: 4 kategori, 24 süs. Masaüstünde alt çubuğun üstünde, mobilde alt panel. */
+/** "Süsle" paneli: 5 kategori. Masaüstünde alt çubuğun üstünde, mobilde alt panel. */
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { DECOR, DECOR_CATEGORIES, decorSource } from '../../data/decor/index.js'
@@ -10,7 +10,13 @@ import styles from './DecorPanel.module.css'
 import { useIsSheet } from './useIsSheet.js'
 
 /** @type {Record<string, 'tape' | 'pin' | 'peel' | 'rustle'>} */
-const CATEGORY_SOUNDS = { tape: 'tape', acc: 'pin', sticker: 'peel', doodle: 'rustle' }
+const CATEGORY_SOUNDS = {
+  tape: 'tape',
+  acc: 'pin',
+  sticker: 'peel',
+  doodle: 'rustle',
+  emoji: 'peel',
+}
 
 /** @param {{ onClose: () => void }} props */
 export default function DecorPanel({ onClose }) {
@@ -48,7 +54,10 @@ export default function DecorPanel({ onClose }) {
             type="button"
             className={key === category ? styles.on : ''}
             aria-pressed={key === category}
-            onClick={() => setCategory(key)}
+            onClick={(event) => {
+              setCategory(key)
+              event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' })
+            }}
           >
             {t.categories[key]}
           </button>

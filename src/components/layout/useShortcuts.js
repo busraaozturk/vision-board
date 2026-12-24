@@ -4,7 +4,6 @@ import { useEffect } from 'react'
 import { flushSync } from 'react-dom'
 import { ZOOM_STEP } from '../../engine/zoom.js'
 import { useBoardStore } from '../../store/boardStore.js'
-import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 import { fitZoom, zoomBy } from '../board/zoomController.js'
 
@@ -15,7 +14,7 @@ function handleKey(/** @type {KeyboardEvent} */ event) {
   const editable = Boolean(active?.isContentEditable)
   const store = useBoardStore.getState()
   // Açık pencere kendi Esc davranışını yönetir; arkadaki pano kısayollardan etkilenmez.
-  if (useUiStore.getState().dialog || useLetterStore.getState().view) return
+  if (useUiStore.getState().dialog) return
   if (event.key === 'Escape') {
     useUiStore.setState({ previewing: false })
     if (editable) active?.blur()

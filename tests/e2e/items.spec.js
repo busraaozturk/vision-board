@@ -112,11 +112,17 @@ test('metin menüsü: stil, yazı tipi, boyut, hizalama; ölçekleme yazıyı b�
   expect(await size()).toBeGreaterThan(before * 1.2)
 })
 
-test('24 süsün hepsi çizilir', async ({ page }) => {
+test('50 süsün hepsi çizilir', async ({ page }) => {
   await page.getByRole('button', { name: 'Süsle' }).click()
   const panel = page.getByRole('dialog', { name: 'Süsle' })
   let total = 0
-  for (const category of ['Bantlar', 'Pano aksesuarları', 'El çizimleri', 'Stickerlar']) {
+  for (const category of [
+    'Bantlar',
+    'Pano aksesuarları',
+    'El çizimleri',
+    'Stickerlar',
+    'Emojiler',
+  ]) {
     await panel.getByRole('button', { name: category }).click()
     const images = panel.locator('img')
     total += await images.count()
@@ -124,7 +130,7 @@ test('24 süsün hepsi çizilir', async ({ page }) => {
       .poll(() => images.evaluateAll((list) => list.every((img) => img.naturalWidth > 0)))
       .toBe(true)
   }
-  expect(total).toBe(24)
+  expect(total).toBe(50)
   await page.keyboard.press('Escape')
   await expect(panel).toBeHidden()
 })

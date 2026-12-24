@@ -7,21 +7,22 @@ import Stage from './components/board/Stage.jsx'
 import Footer from './components/layout/Footer.jsx'
 import TopBar from './components/layout/TopBar.jsx'
 import ClearDialog from './components/dialogs/ClearDialog.jsx'
-import LetterDialog from './components/dialogs/LetterDialog.jsx'
 import StorageNotice from './components/dialogs/StorageNotice.jsx'
 import PrivacyDialog from './components/dialogs/PrivacyDialog.jsx'
 import TemplateDialog from './components/dialogs/TemplateDialog.jsx'
+import PasteMenu from './components/board/PasteMenu.jsx'
+import { usePasteImage } from './components/board/usePasteImage.js'
 import { useShortcuts } from './components/layout/useShortcuts.js'
 import { createPaperTexture } from './engine/paperTexture.js'
 import { createGrainTexture } from './engine/stamp.js'
 import { strings } from './data/strings.js'
 import { useBoardStore } from './store/boardStore.js'
-import { useLetterStore } from './store/letterStore.js'
 import { useUiStore } from './store/uiStore.js'
 
 export default function App() {
   const init = useBoardStore((state) => state.init)
   useShortcuts()
+  usePasteImage()
   const previewing = useUiStore((state) => state.previewing)
   const dialog = useUiStore((state) => state.dialog)
   const title = useBoardStore((state) => state.board.title)
@@ -44,14 +45,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    init().then(() => useLetterStore.getState().load())
+    init()
   }, [init])
-
-  useEffect(() => {
-    const onVisibility = () => !document.hidden && useLetterStore.getState().check()
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
 
   useEffect(() => {
     const flush = () => useBoardStore.getState().flushSave()
@@ -86,7 +81,7 @@ export default function App() {
       {dialog === 'templates' && <TemplateDialog />}
       {dialog === 'clear' && <ClearDialog />}
       {dialog === 'privacy' && <PrivacyDialog />}
-      <LetterDialog />
+      <PasteMenu />
       {dialog === null && <StorageNotice />}
     </div>
   )

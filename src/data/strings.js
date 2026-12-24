@@ -20,7 +20,6 @@ export const strings = {
   boardBar: {
     background: 'Zemin',
     size: 'Pano boyutu',
-    writeLetter: 'Geleceğe mektup yaz',
     backgroundGroups: { colors: 'Renkler', textures: 'Dokular' },
     /** @type {Record<string, string>} */
     backgroundNames: {
@@ -103,6 +102,17 @@ export const strings = {
   item: {
     rotate: 'Döndür',
     resize: 'Boyutlandır',
+    /** @type {Record<string, string>} */
+    resizeFrom: {
+      nw: 'Sol üst köşeden boyutlandır',
+      n: 'Üst kenardan boyutlandır',
+      ne: 'Sağ üst köşeden boyutlandır',
+      e: 'Sağ kenardan boyutlandır',
+      se: 'Sağ alt köşeden boyutlandır',
+      s: 'Alt kenardan boyutlandır',
+      sw: 'Sol alt köşeden boyutlandır',
+      w: 'Sol kenardan boyutlandır',
+    },
   },
   photoMenu: {
     label: 'Fotoğraf',
@@ -175,6 +185,7 @@ export const strings = {
       acc: 'Pano aksesuarları',
       doodle: 'El çizimleri',
       sticker: 'Stickerlar',
+      emoji: 'Emojiler',
     },
     /** @type {Record<string, string>} */
     names: {
@@ -202,6 +213,32 @@ export const strings = {
       leaf: 'Yaprak',
       rainbow: 'Gökkuşağı',
       badge: 'Yıldız',
+      'e-heart': 'Kalp',
+      'e-star': 'Yıldız',
+      'e-sparkles': 'Parıltı',
+      'e-glow': 'Parlayan yıldız',
+      'e-party': 'Konfeti',
+      'e-balloon': 'Balon',
+      'e-gift': 'Hediye',
+      'e-blossom': 'Kiraz çiçeği',
+      'e-tulip': 'Lale',
+      'e-rainbow': 'Gökkuşağı',
+      'e-sun': 'Güneş',
+      'e-moon': 'Ay',
+      'e-cloud': 'Bulut',
+      'e-fire': 'Ateş',
+      'e-muscle': 'Güç',
+      'e-pray': 'Dua',
+      'e-smile': 'Gülen yüz',
+      'e-lovely': 'Hayran yüz',
+      'e-partyface': 'Parti yüzü',
+      'e-trophy': 'Kupa',
+      'e-bulb': 'Ampul',
+      'e-plane': 'Uçak',
+      'e-home': 'Ev',
+      'e-money': 'Para',
+      'e-book': 'Kitap',
+      'e-coffee': 'Kahve',
     },
   },
   slot: {
@@ -215,6 +252,7 @@ export const strings = {
       ['Geri al', ['Ctrl', 'Z']],
       ['İleri al', ['Ctrl', 'Shift', 'Z']],
       ['Çoğalt', ['Ctrl', 'D']],
+      ['Kopyalanan görseli yapıştır', ['Ctrl', 'V']],
       ['Sil', ['Delete']],
       ['Metni düzenle', ['Enter']],
       ['Yakınlaştır / uzaklaştır', ['Ctrl', '+', '−']],
@@ -263,7 +301,7 @@ export const strings = {
     privacy: 'Gizlilik',
   },
   storageNotice: {
-    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır (mektubu e-postayla göndermeyi seçersen o kopya hariç). Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    text: 'Panon yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
     title: 'Verilerin bu tarayıcıda saklanır',
     more: 'Gizlilik ayrıntıları',
     ok: 'Anladım',
@@ -275,11 +313,7 @@ export const strings = {
     sections: [
       [
         'Verilerin cihazında kalır',
-        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. İndirdiğin görsel de cihazında oluşturulur. Tek istisna, mektupta kendin işaretlediğin e-posta seçeneğidir (aşağıya bak).',
-      ],
-      [
-        'Mektubu e-postayla göndermek',
-        'Mektubu e-postana göndermeyi seçersen mektubun metni, e-posta adresin ve açılış tarihin Formspree hizmetine iletilir. Bir kopyası orada ve vision. yöneticisinin gelen kutusunda kalabilir, yönetici bunu okuyabilir. Bu seçeneği işaretlemezsen hiçbir şey cihazından çıkmaz. Mektubunun bir kopyasının silinmesini istersen yöneticiyle iletişime geç.',
+        'Fotoğrafların, yazıların, panon yalnızca bu tarayıcıda saklanır; hiçbiri bir sunucuya gönderilmez. İndirdiğin görsel de cihazında oluşturulur.',
       ],
       [
         'Hesap, çerez ve takip yok',
@@ -291,11 +325,11 @@ export const strings = {
       ],
       [
         'KVKK notu',
-        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur. Yalnızca mektubu e-postayla göndermeyi seçersen, adresin ve mektubun onayınla Formspree üzerinden bize ve sana iletilir.',
+        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur.',
       ],
       [
         'Silme ve kaybolma riski',
-        'Tarayıcı verilerini temizlersen pano ve mektup kalıcı olarak silinir. Safari, uzun süre açılmayan sitelerin verilerini kendiliğinden silebilir; uygulamayı ana ekrana ekle ve panonu ara ara görsel olarak indir.',
+        'Tarayıcı verilerini temizlersen pano kalıcı olarak silinir. Safari, uzun süre açılmayan sitelerin verilerini kendiliğinden silebilir; uygulamayı ana ekrana ekle ve panonu ara ara görsel olarak indir.',
       ],
     ],
   },
@@ -340,67 +374,11 @@ export const strings = {
       months: 'Her ay için bir kare ve bir not. Yıl boyunca doldurulan bir takvim.',
     },
   },
-  letter: {
-    write: 'Geleceğe mektup yaz',
-    writeHint: 'Gelecekteki sana bir mektup yaz',
-    read: 'Mektubunu oku',
-    ready: 'Mektubun açılmaya hazır',
-    sealedMenu: 'Mühürlü mektup',
-    tomorrow: 'Yarın açılacak',
-    inDays: (n) => `${n} gün sonra açılacak`,
-    daysLeft: (n) => `${n} gün kaldı`,
-    openDate: (date) => `Açılış tarihi: ${date}`,
-    writtenOn: (date) => `Yazıldığı gün: ${date}`,
-    title: 'Gelecekteki bana',
-    intro:
-      'Panonu tamamladın. Bir yıl sonraki sana ne söylemek istersin? Mektubun mühürlenecek ve seçtiğin güne kadar açılmayacak.',
-    placeholder: 'Sevgili ben,',
-    field: 'Mektubun',
-    optionsLabel: 'Açılış günü',
-    year: 'Bir yıl sonra',
-    end: 'Yıl sonunda',
-    custom: 'Tarihi ben seçeyim',
-    customHint: 'Yarından başlayarak 10 yıla kadar',
-    customDate: 'Açılış tarihi',
-    customInvalid: 'Yarından 10 yıl sonrasına kadar bir gün seç.',
-    cancel: 'Vazgeç',
-    seal: 'Mühürle',
-    note: 'Mühürledikten sonra açılış gününe kadar okunamaz. Mektup yalnızca bu tarayıcıda saklanır.',
-    sealedTitle: 'Mektubun mühürlendi',
-    delete: 'Mektubu sil',
-    ok: 'Tamam',
-    deleteConfirm: 'Silinen mektup geri gelmez. Emin misin?',
-    deleteYes: 'Evet, sil',
-    openTitle: 'Geçmişteki senden',
-    close: 'Kapat',
-    saveFailed: 'Mektup kaydedilemedi',
-    mail: {
-      check: 'Mektubu e-postama da gönder',
-      hint: 'Mektubun şimdi e-posta adresine gönderilir; açılış gününde takvimin sana “maili oku” diye hatırlatır.',
-      email: 'E-posta adresin',
-      emailPlaceholder: 'ornek@eposta.com',
-      emailInvalid: 'Geçerli bir e-posta adresi yaz.',
-      consent:
-        'Mektubumun ve e-posta adresimin Formspree hizmeti üzerinden gönderilmesini, bir kopyasının orada ve vision. yöneticisinin gelen kutusunda kalabileceğini kabul ediyorum.',
-      privacy:
-        'Bu seçenek kapalıyken mektubun yalnızca bu tarayıcıda kalır. Açıksa mektup cihazından çıkar; istemiyorsan işaretleme.',
-      sealAndSend: 'Mühürle ve gönder',
-      sent: (masked) => `Mektubun ${masked} adresine gönderildi.`,
-      failed:
-        'Mail gönderilemedi. Mektubun mühürlendi ve cihazında saklanıyor; takvim hatırlatmasını aşağıdan ekleyebilirsin.',
-    },
-    calendar: {
-      heading: 'Hatırlatıcı',
-      add: 'Takvime ekle',
-      google: 'Google Takvim',
-      hint: (date) => `${date} günü sabah 09:00’da alarm çalar.`,
-      title: 'Geleceğe mektubun var',
-      detailsMail:
-        'Geçmişteki senden bir mektup seni bekliyor. Gelen kutunda “Geleceğe mektubun” konulu maili oku.',
-      detailsApp:
-        'Geçmişteki senden bir mektup seni bekliyor. vision. uygulamasını aç; mektubun kendiliğinden açılır.',
-      fileName: 'vision-gelecege-mektup.ics',
-    },
+  pasteMenu: {
+    label: 'Yapıştır',
+    menuLabel: 'Pano menüsü',
+    empty: 'Panoda yapıştırılacak görsel yok.',
+    denied: 'Tarayıcı panoyu okumana izin vermedi. Ctrl+V dene.',
   },
   zoom: {
     zoomOut: 'Uzaklaştır',

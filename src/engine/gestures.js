@@ -6,8 +6,8 @@ const ZERO_SNAP_DEG = 2.5
 const ROTATE_STEP_DEG = 15
 const MIN_POS = -15
 const MAX_POS = 95
-const MIN_W = 5
-const MAX_W = 95
+export const MIN_W = 5
+export const MAX_W = 95
 
 /** @param {number} value @param {number} min @param {number} max */
 export const clamp = (value, min, max) => Math.max(min, Math.min(max, value))

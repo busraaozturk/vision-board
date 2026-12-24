@@ -1,14 +1,15 @@
 // @ts-check
-/** 24 süsün kataloğu. Adlar `strings.decor.names` içindedir. */
+/** 50 süsün kataloğu (24 çizim + 26 emoji). Adlar `strings.decor.names` içindedir. */
 import accessories from './accessories.js'
 import doodles from './doodles.js'
+import emoji from './emoji.js'
 import stickers from './stickers.js'
 import tape from './tape.js'
 
 /** @type {Record<string, any>} */
-export const DECOR = { ...tape, ...accessories, ...doodles, ...stickers }
+export const DECOR = { ...tape, ...accessories, ...doodles, ...stickers, ...emoji }
 
-export const DECOR_CATEGORIES = ['tape', 'acc', 'doodle', 'sticker']
+export const DECOR_CATEGORIES = ['tape', 'acc', 'doodle', 'sticker', 'emoji']
 
 /**
  * Süsün görsel adresi. SVG'ler `<img>` içinde data URL olarak çizilir: HTML eklenmez ve

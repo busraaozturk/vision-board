@@ -17,7 +17,7 @@ src/engine/                        → React'ten bağımsız saf motor: gestures
 src/components/layout/             → Araç çubuğu, yakınlaştırma kutusu, masaüstü/mobil yerleşim
 src/components/board/              → Panonun kendisi ve üzerindeki ögeler (fotoğraf, metin, süs, fotoğraf yeri)
 src/components/menus/              → Bağlamsal menüler: Fotoğraf, Metin, Süs
-src/components/dialogs/            → Şablon, mektup, dışa aktarma, ayarlar pencereleri
+src/components/dialogs/            → Şablon, dışa aktarma, ayarlar pencereleri
 src/data/                          → Arayüz metinleri (strings.js), süs kataloğu, şablonlar
 src/styles/                        → Tasarım sistemi değişkenleri (tokens.css)
 tests/unit/                        → Vitest + React Testing Library birim testleri
