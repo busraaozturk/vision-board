@@ -54,7 +54,10 @@ export default function DecorPanel({ onClose }) {
             type="button"
             className={key === category ? styles.on : ''}
             aria-pressed={key === category}
-            onClick={() => setCategory(key)}
+            onClick={(event) => {
+              setCategory(key)
+              event.currentTarget.scrollIntoView({ block: 'nearest', inline: 'center' })
+            }}
           >
             {t.categories[key]}
           </button>

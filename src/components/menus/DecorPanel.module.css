@@ -16,7 +16,45 @@
   display: flex;
   gap: 4px;
   margin-bottom: 8px;
+  padding-bottom: 6px;
   overflow-x: auto;
+  /* Kaydırılabildiğini gösteren kenar gölgeleri: yalnızca taşan tarafta görünür. */
+  background:
+    linear-gradient(to right, var(--color-white) 30%, transparent) left center / 28px 100% no-repeat
+      local,
+    linear-gradient(to left, var(--color-white) 30%, transparent) right center / 28px 100% no-repeat
+      local,
+    radial-gradient(farthest-side at 0 50%, var(--color-scroll-hint), transparent) left center /
+      10px 70% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--color-scroll-hint), transparent) right center /
+      10px 70% no-repeat scroll;
+}
+
+/* Kaydırma çubukları her zaman görünür (macOS'ta kendiliğinden saklanmasın). */
+.tabs::-webkit-scrollbar,
+.grid::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.tabs::-webkit-scrollbar-track,
+.grid::-webkit-scrollbar-track {
+  background: var(--color-hover);
+  border-radius: 3px;
+}
+
+.tabs::-webkit-scrollbar-thumb,
+.grid::-webkit-scrollbar-thumb {
+  background: var(--color-scroll-thumb);
+  border-radius: 3px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .tabs,
+  .grid {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scroll-thumb) var(--color-hover);
+  }
 }
 
 .tabs button {
@@ -41,6 +79,15 @@
   gap: 6px;
   max-height: min(60dvh, 420px);
   overflow-y: auto;
+  padding-right: 4px;
+  /* Altta/üstte devamı olduğunu gösteren gölge. */
+  background:
+    linear-gradient(var(--color-white) 30%, transparent) center top / 100% 24px no-repeat local,
+    linear-gradient(transparent, var(--color-white) 70%) center bottom / 100% 24px no-repeat local,
+    radial-gradient(farthest-side at 50% 0, var(--color-scroll-hint), transparent) center top / 100%
+      10px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, var(--color-scroll-hint), transparent) center
+      bottom / 100% 10px no-repeat scroll;
 }
 
 .grid button {
