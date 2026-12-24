@@ -1,7 +1,8 @@
 // @ts-check
 import { useCallback } from 'react'
 import { playSound } from '../../engine/sounds.js'
-import { DRAG_THRESHOLD_PX, clampPosition, rotationFor, scaleFor } from '../../engine/gestures.js'
+import { DRAG_THRESHOLD_PX, clampPosition, rotationFor } from '../../engine/gestures.js'
+import { resizeFromHandle } from '../../engine/resize.js'
 import { SNAP_DISTANCE_PX, snapRect, snapTargets } from '../../engine/snap.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import { setActiveGesture } from './activeGesture.js'
@@ -62,11 +63,12 @@ export function useItemGesture(item, onTap) {
       const rect = element.getBoundingClientRect()
       const center = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
       const start = { x: event.clientX, y: event.clientY }
-      const distance = Math.max(8, Math.hypot(start.x - center.x, start.y - center.y))
       const angle = Math.atan2(start.y - center.y, start.x - center.x)
-      const heightRatio = element.offsetHeight / element.offsetWidth
       const height = (element.offsetHeight / board.offsetHeight) * 100
 
+      // 'scale' = sağ alt köşe (eski tutamak), 'scale-n' vb. diğer yedi tutamak.
+      const resizeDir =
+        handle === 'scale' ? 'se' : handle?.startsWith('scale-') ? handle.slice(6) : null
       let targets = null
       let patch = null
       let last = null
@@ -78,17 +80,24 @@ export function useItemGesture(item, onTap) {
           const now = Math.atan2(last.clientY - center.y, last.clientX - center.x)
           patch = { r: rotationFor(item.r || 0, angle, now, last.shiftKey) }
           element.style.transform = `rotate(${patch.r}deg)`
-        } else if (handle === 'scale') {
-          const ratio = Math.hypot(last.clientX - center.x, last.clientY - center.y) / distance
-          patch = scaleFor(item, ratio, boardRect.width / boardRect.height, heightRatio)
+        } else if (resizeDir) {
+          const args = {
+            item,
+            heightPct: height,
+            dir: resizeDir,
+            delta: { x: last.clientX - start.x, y: last.clientY - start.y },
+            board: boardRect,
+          }
+          patch = resizeFromHandle(args)
           element.style.width = `${patch.w}%`
+          element.style.setProperty('--item-w', String(patch.w))
+          if (text) text.style.fontSize = `${patch.fs}cqw`
+          // Gerçek yükseklik (çerçeve boşluğu, satır kaydırma) ölçülüp karşı nokta tam sabitlenir.
+          const measured = (element.offsetHeight / board.offsetHeight) * 100
+          patch = resizeFromHandle({ ...args, nextHeightPct: measured })
           element.style.left = `${patch.x}%`
           element.style.top = `${patch.y}%`
-          element.style.setProperty('--item-w', String(patch.w))
-          if (text) {
-            patch.fs = +((item.fs * patch.w) / item.w).toFixed(2)
-            text.style.fontSize = `${patch.fs}cqw`
-          }
+          if (!text) delete patch.fs
         } else {
           let x = item.x + ((last.clientX - start.x) / boardRect.width) * 100
           let y = item.y + ((last.clientY - start.y) / boardRect.height) * 100

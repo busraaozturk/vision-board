@@ -95,10 +95,105 @@
 }
 
 .scale {
+  background: var(--color-accent);
+  z-index: 2;
+}
+
+/* Köşeler ögenin köşesine, kenarlar orta noktasına oturur; kenarlar köşelerin altında kalır. */
+.dir-nw,
+.dir-ne,
+.dir-se,
+.dir-sw {
+  z-index: 3;
+}
+
+.dir-nw {
+  top: calc(var(--handle-size) / -2);
+  left: calc(var(--handle-size) / -2);
+  cursor: nwse-resize;
+}
+
+.dir-ne {
+  top: calc(var(--handle-size) / -2);
+  right: calc(var(--handle-size) / -2);
+  cursor: nesw-resize;
+}
+
+.dir-se {
   bottom: calc(var(--handle-size) / -2);
   right: calc(var(--handle-size) / -2);
-  background: var(--color-accent);
   cursor: nwse-resize;
+}
+
+.dir-sw {
+  bottom: calc(var(--handle-size) / -2);
+  left: calc(var(--handle-size) / -2);
+  cursor: nesw-resize;
+}
+
+.dir-n,
+.dir-s {
+  left: 50%;
+  margin-left: calc(var(--handle-size) / -2);
+  cursor: ns-resize;
+}
+
+.dir-n {
+  top: calc(var(--handle-size) / -2);
+}
+
+.dir-s {
+  bottom: calc(var(--handle-size) / -2);
+}
+
+.dir-e,
+.dir-w {
+  top: 50%;
+  margin-top: calc(var(--handle-size) / -2);
+  cursor: ew-resize;
+}
+
+.dir-e {
+  right: calc(var(--handle-size) / -2);
+}
+
+.dir-w {
+  left: calc(var(--handle-size) / -2);
+}
+
+/* Fare: kenar tutamakları küçük, ince bir hap; ögenin içeriğini örtmez. */
+@media (pointer: fine) {
+  .dir-n,
+  .dir-s {
+    width: 22px;
+    height: 12px;
+    margin-left: -11px;
+    border-radius: 6px;
+  }
+
+  .dir-n {
+    top: -6px;
+  }
+
+  .dir-s {
+    bottom: -6px;
+  }
+
+  .dir-e,
+  .dir-w {
+    width: 12px;
+    height: 22px;
+    margin-top: -11px;
+    border-radius: 6px;
+  }
+
+  .dir-e {
+    right: -6px;
+  }
+
+  .dir-w {
+    left: -6px;
+  }
 }
 
 .rotate {
@@ -108,6 +203,7 @@
   background: var(--color-white);
   border-color: var(--color-accent);
   cursor: grab;
+  z-index: 4;
 }
 
 /* Tutamacın sapı ve dönme oku. Sap olayları tutamaca ait sayılır. */
@@ -143,6 +239,19 @@
     );
     border: 0;
     box-shadow: none;
+  }
+
+  /* Kenar tutamakları daha küçük görünür; küçük ögelerin içeriğini örtmesin. */
+  .dir-n,
+  .dir-s,
+  .dir-e,
+  .dir-w {
+    background: radial-gradient(
+      circle closest-side,
+      var(--color-accent) 0 30%,
+      var(--color-white) 32% 40%,
+      transparent 43%
+    );
   }
 
   .rotate {

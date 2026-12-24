@@ -34,7 +34,7 @@ localStorage: `vision-sound`, `vision-lsg` tercihleri.
 - **Metin:** 4 stil, 5 font, boyut ±, kalın, hizalama, yazı rengi, not rengi; çift tıkla / seçiliyken dokun / Enter ile düzenle; boş kalırsa silinir
 - **Süsler (24):** Bantlar (kâğıt, kraft, şeffaf [WebP]; washi düz/çizgili/puantiyeli [SVG]), Pano aksesuarları (raptiye, ataş, mandal, kıskaç, mıknatıs, etiket), El çizimleri (ok, yıldız, kalp, daire, alt çizgi, parıltı), Stickerlar (güneş, çiçek, ay, yaprak, gökkuşağı, yıldız); renk + opaklık
 - **Fotoğraf yeri:** dokununca galeri; seçilen fotoğraf aynı yere/açıya/stile, çerçeveye sığacak şekilde oturur; sürükle-bırakla da doldurulur; dışa aktarılmaz
-- Ortak: taşı, döndür (tutamaç), orantılı ölçekle (köşe), katman (en öne/öne/arkaya/en arkaya), kilitle, çoğalt, sil
+- Ortak: taşı, döndür (tutamaç), orantılı boyutlandır (4 köşe + 4 kenar tutamağı; karşı köşe/kenar ortası sabit), katman (en öne/öne/arkaya/en arkaya), kilitle, çoğalt, sil
 - Hizalama çizgileri: pano merkezi/kenarları ve diğer ögeler (Alt ile kapat)
 
 ## Düzenleme

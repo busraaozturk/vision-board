@@ -2,6 +2,7 @@
 import { memo, useMemo } from 'react'
 import { flushSync } from 'react-dom'
 import { DECOR } from '../../data/decor/index.js'
+import { RESIZE_DIRS } from '../../engine/resize.js'
 import { strings } from '../../data/strings.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import styles from './BoardItem.module.css'
@@ -15,6 +16,9 @@ import { openPhotoPicker } from './photoPicker.js'
 import { useItemGesture } from './useItemGesture.js'
 
 const PHOTO_STYLES = ['classic', 'polaroid', 'tape']
+/** Boyutlandırma tutamakları; 'se' eski tek tutamaktır (data-handle="scale"). */
+const RESIZE_HANDLES = RESIZE_DIRS
+
 const TEXT_KINDS = ['plain', 'hand', 'postit', 'torn']
 
 /** @param {any} item Öge türüne göre kabuk sınıfları. */
@@ -74,12 +78,17 @@ function BoardItem({ item: stored }) {
         className={`${styles.handle} ${styles.rotate}`}
         data-handle="rotate"
         title={strings.item.rotate}
+        aria-label={strings.item.rotate}
       />
-      <span
-        className={`${styles.handle} ${styles.scale}`}
-        data-handle="scale"
-        title={strings.item.resize}
-      />
+      {RESIZE_HANDLES.map((dir) => (
+        <span
+          key={dir}
+          className={`${styles.handle} ${styles.scale} ${styles[`dir-${dir}`]}`}
+          data-handle={dir === 'se' ? 'scale' : `scale-${dir}`}
+          title={strings.item.resizeFrom[dir]}
+          aria-label={strings.item.resizeFrom[dir]}
+        />
+      ))}
     </div>
   )
 }

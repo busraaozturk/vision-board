@@ -103,6 +103,17 @@ export const strings = {
   item: {
     rotate: 'Döndür',
     resize: 'Boyutlandır',
+    /** @type {Record<string, string>} */
+    resizeFrom: {
+      nw: 'Sol üst köşeden boyutlandır',
+      n: 'Üst kenardan boyutlandır',
+      ne: 'Sağ üst köşeden boyutlandır',
+      e: 'Sağ kenardan boyutlandır',
+      se: 'Sağ alt köşeden boyutlandır',
+      s: 'Alt kenardan boyutlandır',
+      sw: 'Sol alt köşeden boyutlandır',
+      w: 'Sol kenardan boyutlandır',
+    },
   },
   photoMenu: {
     label: 'Fotoğraf',
