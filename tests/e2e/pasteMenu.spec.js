@@ -68,7 +68,12 @@ test('pano dışında (çevrede, üst çubukta) tarayıcının kendi menüsü ka
 
 test('yazı alanında tarayıcının kendi sağ tık menüsü kalır', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Geleceğe mektup yaz' }).click()
-  await page.getByRole('textbox', { name: 'Mektubun' }).click({ button: 'right' })
+  await page.evaluate(() => {
+    const field = document.createElement('textarea')
+    field.id = 'deneme-alani'
+    field.style.cssText = 'position:fixed;left:10px;top:10px;width:200px;height:80px;z-index:99'
+    document.body.append(field)
+  })
+  await page.locator('#deneme-alani').click({ button: 'right' })
   await expect(page.getByRole('menu', { name: 'Pano menüsü' })).toBeHidden()
 })

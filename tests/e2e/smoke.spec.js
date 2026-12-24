@@ -63,16 +63,14 @@ test('390px mobil genişlikte pano ve alt çubuk görünür', async ({ page }) =
   await expect(page.getByRole('button', { name: 'Fotoğraf' })).toBeVisible()
 })
 
-test('pano üstü çubuk pano kenarlarına hizalanır', async ({ page }) => {
+test('pano üstü çubuk panonun sol kenarına hizalanır', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/')
 
   await expect(async () => {
     const board = await page.getByTestId('board').boundingBox()
     const first = await page.getByRole('button', { name: 'Zemin' }).boundingBox()
-    const last = await page.getByRole('button', { name: 'Geleceğe mektup yaz' }).boundingBox()
     expect(Math.abs(first.x - board.x)).toBeLessThan(2)
-    expect(Math.abs(last.x + last.width - (board.x + board.width))).toBeLessThan(2)
   }).toPass()
 })
 

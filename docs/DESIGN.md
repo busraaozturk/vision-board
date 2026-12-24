@@ -40,7 +40,7 @@ Tümü Türkçe karakterleri destekler (latin-ext). Fontsource ile yerelde sunul
 
 ## Yerleşim
 - Üst menü: sol — logo | pano adı (kalem simgesi) | kayıt durumu (✓ Kaydedildi); sağ — geri al, ileri al, Ön izle (çerçeveli), İndir (dolu)
-- Pano üstü: Zemin ve boyut açılır menüleri (pano sol kenarına hizalı); sağda sayaç ve "Geleceğe mektup yaz"
+- Pano üstü: Zemin ve boyut açılır menüleri (pano sol kenarına hizalı); sağda sayaç
 - Pano: ortada, sığabileceği en büyük boyutta
 - Alt orta: yüzen araç çubuğu (Fotoğraf, Metin, Süsle, Düzenle, ⋯) + "Fotoğrafları panoya sürükleyebilirsin."
 - Sol alt: Kısayollar · Sağ alt: − %100 + ve sığdır

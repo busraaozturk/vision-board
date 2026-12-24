@@ -93,16 +93,9 @@ test('pano oluşturulur, süslenir, indirilir ve yenilemede aynen kalır', async
     await expect.poll(positions).toEqual(before)
   })
 
-  await test.step('zemin değişir ve geleceğe mektup mühürlenir', async () => {
+  await test.step('zemin değişir', async () => {
     await button('Zemin').click()
     await button('Pudra').click()
-
-    await button('Geleceğe mektup yaz').click()
-    const dialog = page.getByRole('dialog')
-    await dialog.getByRole('textbox', { name: 'Mektubun' }).fill('Sevgili ben, başardın mı?')
-    await dialog.getByRole('button', { name: 'Mühürle' }).click()
-    await expect(dialog.getByText('Mektubun mühürlendi')).toBeVisible()
-    await dialog.getByRole('button', { name: 'Tamam' }).click()
   })
 
   await test.step('ön izlemede yalnızca pano kalır', async () => {
@@ -140,7 +133,6 @@ test('pano oluşturulur, süslenir, indirilir ve yenilemede aynen kalır', async
     expect(await page.getByTestId('board').getAttribute('style')).toBe(background)
     await expect(photos.locator('img')).toBeVisible()
     await expect(photos.locator('[data-stamp]')).toBeVisible()
-    await expect(page.getByRole('button', { name: /gün sonra açılacak/ })).toBeVisible()
   })
 
   expect(errors).toEqual([])

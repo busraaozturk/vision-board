@@ -7,7 +7,6 @@ import Stage from './components/board/Stage.jsx'
 import Footer from './components/layout/Footer.jsx'
 import TopBar from './components/layout/TopBar.jsx'
 import ClearDialog from './components/dialogs/ClearDialog.jsx'
-import LetterDialog from './components/dialogs/LetterDialog.jsx'
 import StorageNotice from './components/dialogs/StorageNotice.jsx'
 import PrivacyDialog from './components/dialogs/PrivacyDialog.jsx'
 import TemplateDialog from './components/dialogs/TemplateDialog.jsx'
@@ -18,10 +17,7 @@ import { createPaperTexture } from './engine/paperTexture.js'
 import { createGrainTexture } from './engine/stamp.js'
 import { strings } from './data/strings.js'
 import { useBoardStore } from './store/boardStore.js'
-import { useLetterStore } from './store/letterStore.js'
 import { useUiStore } from './store/uiStore.js'
-
-const LETTER_CHECK_MS = 15_000
 
 export default function App() {
   const init = useBoardStore((state) => state.init)
@@ -49,20 +45,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    init().then(() => useLetterStore.getState().load())
+    init()
   }, [init])
-
-  useEffect(() => {
-    const onVisibility = () => !document.hidden && useLetterStore.getState().check()
-    document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [])
-
-  useEffect(() => {
-    // Saatli mektup, sayfa açıkken vakti gelince kendiliğinden açılsın.
-    const timer = setInterval(() => useLetterStore.getState().check(), LETTER_CHECK_MS)
-    return () => clearInterval(timer)
-  }, [])
 
   useEffect(() => {
     const flush = () => useBoardStore.getState().flushSave()
@@ -98,7 +82,6 @@ export default function App() {
       {dialog === 'clear' && <ClearDialog />}
       {dialog === 'privacy' && <PrivacyDialog />}
       <PasteMenu />
-      <LetterDialog />
       {dialog === null && <StorageNotice />}
     </div>
   )

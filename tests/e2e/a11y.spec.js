@@ -28,14 +28,12 @@ const smallTargets = (page) =>
 
 const openMore = async (page, name) => {
   await page.getByRole('button', { name: 'Diğer işlemler' }).click()
-  // Mektup düğmesi pano çubuğunda da var; menüdeki sonda gelir.
-  if (name) await page.getByRole('button', { name }).last().click()
+  if (name) await page.getByRole('button', { name }).click()
 }
 
 const SCREENS = {
   'ana ekran': async () => {},
   'şablon penceresi': (page) => openMore(page, 'Şablondan başla'),
-  'mektup penceresi': (page) => openMore(page, 'Geleceğe mektup yaz'),
   'temizleme onayı': (page) => openMore(page, 'Panoyu temizle'),
   'diğer menüsü': (page) => openMore(page),
   'gizlilik penceresi': (page) => openMore(page, 'Gizlilik'),

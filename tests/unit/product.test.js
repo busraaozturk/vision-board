@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { TEMPLATE_KEYS, TEMPLATES } from '../../src/data/templates/index.js'
 import { arrange } from '../../src/engine/arrange.js'
-import { daysLeft, isDue, openDates, sealLetter } from '../../src/engine/letter.js'
-import { countDone, stampDate, toYmd } from '../../src/engine/stamp.js'
+import { countDone, stampDate } from '../../src/engine/stamp.js'
 
 const img = (id, x, y, extra = {}) => ({ id, t: 'img', x, y, w: 20, r: 3, z: 1, ...extra })
 const run = (items, mode, extra = {}) =>
@@ -65,21 +64,6 @@ describe('damga ve sayaç', () => {
   it('yalnızca fotoğraf ve metinleri sayar', () => {
     const items = [{ t: 'img', done: 'x' }, { t: 'txt' }, { t: 'ph' }, { t: 'deco' }]
     expect(countDone(items)).toEqual({ done: 1, total: 2 })
-  })
-})
-
-describe('mektup tarihleri', () => {
-  it('kasımdan itibaren yıl sonu gelecek yıldır', () => {
-    expect(toYmd(openDates(new Date(2026, 9, 31)).end)).toBe('2026-12-31')
-    expect(toYmd(openDates(new Date(2026, 10, 1)).end)).toBe('2027-12-31')
-  })
-
-  it('kalan günü ve açılma zamanını hesaplar', () => {
-    const letter = sealLetter('selam', 'year', new Date(2026, 0, 1, 23, 0))
-    expect(letter.openAt).toBe('2027-01-01')
-    expect(daysLeft(letter, new Date(2026, 11, 31, 23, 59))).toBe(1)
-    expect(isDue(letter, new Date(2026, 11, 31))).toBe(false)
-    expect(isDue(letter, new Date(2027, 0, 1))).toBe(true)
   })
 })
 

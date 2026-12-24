@@ -2,7 +2,6 @@
 /** Panoya Ctrl/Cmd+V ile yapıştırılan görseli fotoğraf olarak ekler (ör. tarayıcıda "Görseli kopyala"). */
 import { useEffect } from 'react'
 import { useBoardStore } from '../../store/boardStore.js'
-import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 
 /** Yazı yazılan yerlerde yapıştırma o alana aittir. */
@@ -22,7 +21,7 @@ export function imagesFrom(data) {
 function handlePaste(/** @type {ClipboardEvent} */ event) {
   const target = /** @type {HTMLElement | null} */ (event.target)
   if (target?.closest?.(TYPING)) return
-  if (useUiStore.getState().dialog || useLetterStore.getState().view) return
+  if (useUiStore.getState().dialog) return
   const images = imagesFrom(event.clipboardData)
   if (!images.length) return
   event.preventDefault()

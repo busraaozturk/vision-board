@@ -111,37 +111,6 @@ test('pano adı düzenlenir, pano temizlenir ve geri gelir', async ({ page }) =>
   await expect(items(page).first()).toBeVisible()
 })
 
-test('mektup mühürlenir, yeniden açılınca kalır ve silinir', async ({ page }) => {
-  await page.getByRole('button', { name: 'Geleceğe mektup yaz' }).click()
-  const dialog = page.getByRole('dialog')
-  await expect(dialog.getByRole('button', { name: 'Mühürle' })).toBeDisabled()
-  await dialog.getByRole('textbox', { name: 'Mektubun' }).fill('Sevgili ben, <b>merhaba</b>')
-  await dialog.getByRole('button', { name: 'Mühürle' }).click()
-  await expect(dialog.getByText('Mektubun mühürlendi')).toBeVisible()
-  await page.reload()
-  await page.getByRole('button', { name: /sonra açılacak|Yarın açılacak/ }).click()
-  await dialog.getByRole('button', { name: 'Mektubu sil' }).click()
-  await dialog.getByRole('button', { name: 'Evet, sil' }).click()
-  await expect(page.getByRole('button', { name: 'Geleceğe mektup yaz' })).toBeVisible()
-})
-
-test('günü gelen mektup kendiliğinden açılır, metin düz yazı olarak görünür', async ({ page }) => {
-  await page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const request = indexedDB.open('vision-board')
-        request.onsuccess = () => {
-          const tx = request.result.transaction('kv', 'readwrite')
-          const letter = { text: '<b>merhaba</b>', created: 0, openAt: '2020-01-01', opened: 0 }
-          tx.objectStore('kv').put(letter, 'letter')
-          tx.oncomplete = () => resolve(null)
-        }
-      }),
-  )
-  await page.reload()
-  await expect(page.getByRole('dialog').getByText('<b>merhaba</b>')).toBeVisible()
-})
-
 test('gizlilik metni menüden açılır ve Esc ile kapanır', async ({ page }) => {
   await more(page, 'Gizlilik')
   const dialog = page.getByRole('dialog', { name: 'Gizlilik' })

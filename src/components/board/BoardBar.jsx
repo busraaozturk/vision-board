@@ -6,7 +6,7 @@ import { strings } from '../../data/strings.js'
 import { useBoardStore } from '../../store/boardStore.js'
 import { useOutsideClose } from '../common/useOutsideClose.js'
 import styles from './BoardBar.module.css'
-import { DoneCounter, GuideToggle, LetterButton } from './BoardBarExtras.jsx'
+import { DoneCounter, GuideToggle } from './BoardBarExtras.jsx'
 
 export default function BoardBar() {
   const t = strings.boardBar
@@ -124,7 +124,6 @@ export default function BoardBar() {
       </div>
       <GuideToggle />
       <DoneCounter />
-      <LetterButton />
     </div>
   )
 }

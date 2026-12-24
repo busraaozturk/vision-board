@@ -20,7 +20,6 @@ export const strings = {
   boardBar: {
     background: 'Zemin',
     size: 'Pano boyutu',
-    writeLetter: 'Geleceğe mektup yaz',
     backgroundGroups: { colors: 'Renkler', textures: 'Dokular' },
     /** @type {Record<string, string>} */
     backgroundNames: {
@@ -302,7 +301,7 @@ export const strings = {
     privacy: 'Gizlilik',
   },
   storageNotice: {
-    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    text: 'Panon yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
     title: 'Verilerin bu tarayıcıda saklanır',
     more: 'Gizlilik ayrıntıları',
     ok: 'Anladım',
@@ -314,7 +313,7 @@ export const strings = {
     sections: [
       [
         'Verilerin cihazında kalır',
-        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır; hiçbiri bir sunucuya gönderilmez. İndirdiğin görsel de cihazında oluşturulur.',
+        'Fotoğrafların, yazıların, panon yalnızca bu tarayıcıda saklanır; hiçbiri bir sunucuya gönderilmez. İndirdiğin görsel de cihazında oluşturulur.',
       ],
       [
         'Hesap, çerez ve takip yok',
@@ -326,11 +325,11 @@ export const strings = {
       ],
       [
         'KVKK notu',
-        'Pano içeriğin ve mektubun bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur.',
+        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur.',
       ],
       [
         'Silme ve kaybolma riski',
-        'Tarayıcı verilerini temizlersen pano ve mektup kalıcı olarak silinir. Safari, uzun süre açılmayan sitelerin verilerini kendiliğinden silebilir; uygulamayı ana ekrana ekle ve panonu ara ara görsel olarak indir.',
+        'Tarayıcı verilerini temizlersen pano kalıcı olarak silinir. Safari, uzun süre açılmayan sitelerin verilerini kendiliğinden silebilir; uygulamayı ana ekrana ekle ve panonu ara ara görsel olarak indir.',
       ],
     ],
   },
@@ -380,57 +379,6 @@ export const strings = {
     menuLabel: 'Pano menüsü',
     empty: 'Panoda yapıştırılacak görsel yok.',
     denied: 'Tarayıcı panoyu okumana izin vermedi. Ctrl+V dene.',
-  },
-  letter: {
-    write: 'Geleceğe mektup yaz',
-    writeHint: 'Gelecekteki sana bir mektup yaz',
-    read: 'Mektubunu oku',
-    ready: 'Mektubun açılmaya hazır',
-    sealedMenu: 'Mühürlü mektup',
-    tomorrow: 'Yarın açılacak',
-    inDays: (n) => `${n} gün sonra açılacak`,
-    daysLeft: (n) => `${n} gün kaldı`,
-    openDate: (date, time) => `Açılış tarihi: ${date}${time ? `, ${time}` : ''}`,
-    todayAt: (time) => `Bugün ${time}’te açılacak`,
-    writtenOn: (date) => `Yazıldığı gün: ${date}`,
-    title: 'Gelecekteki bana',
-    intro:
-      'Panonu tamamladın. Bir yıl sonraki sana ne söylemek istersin? Mektubun mühürlenecek ve seçtiğin güne kadar açılmayacak.',
-    placeholder: 'Sevgili ben,',
-    field: 'Mektubun',
-    optionsLabel: 'Açılış günü',
-    year: 'Bir yıl sonra',
-    end: 'Yıl sonunda',
-    custom: 'Tarihi ben seçeyim',
-    customHint: 'Bugünden başlayarak 10 yıla kadar',
-    customDate: 'Açılış tarihi',
-    customInvalid: 'Bugünden 10 yıl sonrasına kadar, geçmemiş bir gün ve saat seç.',
-    customTime: 'Saat (isteğe bağlı)',
-    customTimeHint: 'Boş bırakırsan mektup o gün açılır; alarm sabah 09:00’da çalar.',
-    cancel: 'Vazgeç',
-    seal: 'Mühürle',
-    note: 'Mühürledikten sonra açılış gününe kadar okunamaz. Mektup yalnızca bu tarayıcıda saklanır.',
-    sealedTitle: 'Mektubun mühürlendi',
-    delete: 'Mektubu sil',
-    ok: 'Tamam',
-    deleteConfirm: 'Silinen mektup geri gelmez. Emin misin?',
-    deleteYes: 'Evet, sil',
-    openTitle: 'Geçmişteki senden',
-    close: 'Kapat',
-    saveFailed: 'Mektup kaydedilemedi',
-    calendar: {
-      heading: 'Hatırlatıcı',
-      add: 'Takvime ekle',
-      google: 'Google Takvim',
-      hint: (date, time) =>
-        time
-          ? `${date} günü saat ${time}’te alarm çalar.`
-          : `${date} günü sabah 09:00’da alarm çalar.`,
-      title: 'Geleceğe mektubun var',
-      details:
-        'Geçmişteki senden bir mektup seni bekliyor. vision. uygulamasını aç; mektubun kendiliğinden açılır.',
-      fileName: 'vision-gelecege-mektup.ics',
-    },
   },
   zoom: {
     zoomOut: 'Uzaklaştır',

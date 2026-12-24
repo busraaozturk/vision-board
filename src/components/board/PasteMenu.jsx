@@ -2,7 +2,6 @@
 /** Pano (tasarım alanı) üzerinde sağ tık menüsü: "Yapıştır" (panodaki görseli fotoğraf olarak ekler). */
 import { useEffect, useRef, useState } from 'react'
 import { strings } from '../../data/strings.js'
-import { useLetterStore } from '../../store/letterStore.js'
 import { useUiStore } from '../../store/uiStore.js'
 import styles from './PasteMenu.module.css'
 import { addPastedImages, readClipboardImages } from './usePasteImage.js'
@@ -21,7 +20,7 @@ export default function PasteMenu() {
     const onContextMenu = (/** @type {MouseEvent} */ event) => {
       const target = /** @type {HTMLElement | null} */ (event.target)
       if (target?.closest?.(NATIVE)) return
-      if (useUiStore.getState().dialog || useLetterStore.getState().view) return
+      if (useUiStore.getState().dialog) return
       // Yalnızca tasarım alanında (panonun üzerinde); diğer yerlerde tarayıcının menüsü kalır.
       if (!target?.closest?.('[data-testid="board"]')) return
       event.preventDefault()

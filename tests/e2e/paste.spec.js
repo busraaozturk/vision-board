@@ -56,8 +56,11 @@ test('seçili boş fotoğraf yeri yapıştırılan görselle dolar', async ({ pa
 
 test('yazı alanına yapıştırma fotoğraf eklemez', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Geleceğe mektup yaz' }).click()
-  await paste(page, 'textarea')
-  await page.keyboard.press('Escape')
+  await page.evaluate(() => {
+    const field = document.createElement('textarea')
+    field.id = 'deneme-alani'
+    document.body.append(field)
+  })
+  await paste(page, '#deneme-alani')
   await expect(photos(page)).toHaveCount(0)
 })

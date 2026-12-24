@@ -20,7 +20,7 @@ Ortak öge alanları: `id, t, x, y, w, r (derece), z, lock?, done? ('YYYY-MM-DD'
 - `t:'deco'` → `k (süs anahtarı), col, op (0.2–1)`
 - `t:'ph'` → fotoğraf yeri: `st, ar (yükseklik/genişlik)`
 
-IndexedDB: veritabanı `vision-board`, depolar `kv` (`state`, `letter`) ve `img` (fotoğraf blob'ları).
+IndexedDB: veritabanı `vision-board`, depolar `kv` (`state`; eski sürümlerden kalan `letter` kaydı artık okunmaz) ve `img` (fotoğraf blob'ları).
 localStorage: `vision-sound`, `vision-lsg` tercihleri.
 
 ## Pano
