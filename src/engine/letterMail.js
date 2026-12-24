@@ -31,11 +31,11 @@ const SUBJECT = 'Geleceğe mektubun'
  * Formspree'ye JSON gönderir (`email` alanı yanıt adresi ve otomatik yanıt alıcısıdır; `_gotcha`
  * botlar için boş bırakılan tuzak alandır).
  * @param {string} url
- * @param {{ email: string, text: string, openAt: string }} payload
+ * @param {{ email: string, text: string, openAt: string, gotcha?: string }} payload
  * @param {typeof fetch} [request]
  * @returns {Promise<boolean>}
  */
-export async function sendLetterMail(url, { email, text, openAt }, request = fetch) {
+export async function sendLetterMail(url, { email, text, openAt, gotcha = '' }, request = fetch) {
   try {
     const response = await request(url, {
       method: 'POST',
@@ -45,7 +45,7 @@ export async function sendLetterMail(url, { email, text, openAt }, request = fet
         message: text,
         openAt,
         _subject: SUBJECT,
-        _gotcha: '',
+        _gotcha: gotcha,
       }),
     })
     return response.ok

@@ -60,7 +60,7 @@ describe('e-posta', () => {
   })
 
   it('sunucu başarılı yanıt verirse true, hata ya da ağ kopmasında false döner', async () => {
-    const payload = { email: ' a@b.co ', text: 'mektup', openAt: '2027-12-31' }
+    const payload = { email: ' a@b.co ', text: 'mektup', openAt: '2027-12-31', gotcha: 'bot' }
     const ok = vi.fn().mockResolvedValue({ ok: true })
     expect(await sendLetterMail('/api', payload, ok)).toBe(true)
     const sent = JSON.parse(ok.mock.calls[0][1].body)
@@ -68,7 +68,7 @@ describe('e-posta', () => {
       email: 'a@b.co',
       message: 'mektup',
       openAt: '2027-12-31',
-      _gotcha: '',
+      _gotcha: 'bot',
     })
     expect(ok.mock.calls[0][1].headers.Accept).toBe('application/json')
     expect(await sendLetterMail('/api', payload, vi.fn().mockResolvedValue({ ok: false }))).toBe(

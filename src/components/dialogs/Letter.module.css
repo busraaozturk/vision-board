@@ -384,3 +384,18 @@
   font-size: 13px;
   font-weight: 600;
 }
+
+/* Formun kendisi görünümü değiştirmez: pencerenin satır aralığını aynen korur. */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+/* Bot tuzağı: ekranda yok, yardımcı teknolojiye de gösterilmez. */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

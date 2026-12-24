@@ -16,6 +16,7 @@ export default function LetterMailField({ value, onChange }) {
       <label className={styles.check}>
         <input
           type="checkbox"
+          name="sendByEmail"
           checked={value.on}
           onChange={(event) => onChange({ ...value, on: event.target.checked })}
         />
@@ -31,6 +32,8 @@ export default function LetterMailField({ value, onChange }) {
           </label>
           <input
             id={`${id}-email`}
+            name="email"
+            required
             type="email"
             inputMode="email"
             autoComplete="email"
@@ -50,6 +53,8 @@ export default function LetterMailField({ value, onChange }) {
           <label className={styles.check}>
             <input
               type="checkbox"
+              name="consent"
+              required
               checked={value.consent}
               onChange={(event) => onChange({ ...value, consent: event.target.checked })}
             />

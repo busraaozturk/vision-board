@@ -8,6 +8,9 @@ Durum: **Formspree ile bağlı** (`https://formspree.io/f/mbgypqvl`, `src/engine
 3. Mektup kaydına adresin yalnızca maskesi yazılır (`a***@eposta.com`).
 4. Mühürlenmiş ekranda "Takvime ekle" (.ics, tüm gün, 09:00 alarmlı) ve "Google Takvim" bağlantısı vardır; bunlar sunucusuz çalışır ve mail seçeneğinden bağımsızdır. Alarm: "Geleceğe mektubun var … gelen kutunda 'Geleceğe mektubun' konulu maili oku".
 
+## Form yapısı
+Yazma ekranı bir `<form>`dur (`onSubmit`, `noValidate`). Adlı alanlar: `message`, `openAt` (gizli; hazır gün ya da seçilen tarih), `customDate`, `sendByEmail`, `email`, `consent`, `_gotcha` (bot tuzağı). Gönderim `FormData` okunarak `fetch` ile yapılır.
+
 ## Gönderilen alanlar (JSON)
 `email`, `message` (mektup), `openAt` (YYYY-MM-DD), `_subject` ("Geleceğe mektubun"), `_gotcha` (boş bot tuzağı).
 

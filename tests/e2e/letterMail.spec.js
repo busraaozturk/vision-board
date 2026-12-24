@@ -103,3 +103,43 @@ test('tarihi kendin seçebilirsin; geçersiz gün mühürletmez', async ({ page 
   await expect(dialog.getByText('Açılış tarihi: 15 Mart ' + year)).toBeVisible()
   await expect(dialog.getByText(`15 Mart ${year} günü sabah 09:00’da alarm çalar.`)).toBeVisible()
 })
+
+test('yazma ekranı gerçek bir formdur: mektup, e-posta ve tarih alanları adlıdır', async ({
+  page,
+}) => {
+  await openWriter(page)
+  const form = page.getByRole('dialog').locator('form')
+  await expect(form).toHaveCount(1)
+  await expect(form.locator('textarea[name="message"]')).toHaveValue('Sevgili ben, başardın.')
+  await expect(form.locator('input[name="openAt"]')).toHaveValue(/^\d{4}-12-31$/)
+
+  await form.getByRole('radio', { name: /Tarihi ben seçeyim/ }).click()
+  await form.locator('input[name="customDate"]').fill('2030-06-01')
+  await expect(form.locator('input[name="openAt"]')).toHaveValue('2030-06-01')
+
+  await form.getByLabel('Mektubu e-postama da gönder').check()
+  await expect(form.locator('input[name="email"]')).toHaveAttribute('type', 'email')
+  await expect(form.locator('input[name="consent"]')).toHaveAttribute('type', 'checkbox')
+  await expect(form.locator('input[name="_gotcha"]')).toHaveValue('')
+})
+
+test('Enter ile gönderilen form yalnızca geçerliyken mühürler', async ({ page }) => {
+  let requests = 0
+  await page.route(MAIL_URL, async (route) => {
+    requests += 1
+    await route.fulfill({ status: 200, body: '{}' })
+  })
+  await openWriter(page)
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Mektubu e-postama da gönder').check()
+  const email = dialog.getByRole('textbox', { name: 'E-posta adresin' })
+  await email.fill('ayse@eposta.com')
+  await email.press('Enter')
+  await expect(dialog.getByRole('heading', { name: 'Gelecekteki bana' })).toBeVisible()
+  expect(requests).toBe(0)
+
+  await dialog.getByLabel(/kabul ediyorum/).check()
+  await email.press('Enter')
+  await expect(dialog.getByRole('heading', { name: 'Mektubun mühürlendi' })).toBeVisible()
+  expect(requests).toBe(1)
+})
