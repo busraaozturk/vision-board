@@ -1,5 +1,5 @@
 // @ts-check
-/** Panoda sağ tık menüsü: "Yapıştır" (panodaki görseli fotoğraf olarak ekler). */
+/** Pano (tasarım alanı) üzerinde sağ tık menüsü: "Yapıştır" (panodaki görseli fotoğraf olarak ekler). */
 import { useEffect, useRef, useState } from 'react'
 import { strings } from '../../data/strings.js'
 import { useLetterStore } from '../../store/letterStore.js'
@@ -22,7 +22,8 @@ export default function PasteMenu() {
       const target = /** @type {HTMLElement | null} */ (event.target)
       if (target?.closest?.(NATIVE)) return
       if (useUiStore.getState().dialog || useLetterStore.getState().view) return
-      if (!target?.closest?.('main')) return
+      // Yalnızca tasarım alanında (panonun üzerinde); diğer yerlerde tarayıcının menüsü kalır.
+      if (!target?.closest?.('[data-testid="board"]')) return
       event.preventDefault()
       const x = Math.min(event.clientX, window.innerWidth - MENU_WIDTH - 8)
       setMenu({ x: Math.max(8, x), y: event.clientY, note: '' })
