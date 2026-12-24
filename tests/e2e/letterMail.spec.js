@@ -2,7 +2,30 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test } from '@playwright/test'
 
-const MAIL_URL = '**/api/letter-mail'
+/** mailto açılışını ve panoya yazılanı yakalar (gerçek mail uygulaması açılmaz). */
+async function captureMail(page, { clipboard = 'ok' } = {}) {
+  await page.addInitScript((mode) => {
+    const original = HTMLAnchorElement.prototype.click
+    HTMLAnchorElement.prototype.click = function () {
+      if (this.href.startsWith('mailto:')) {
+        window.__mailtos = [...(window.__mailtos || []), this.href]
+        return
+      }
+      return original.call(this)
+    }
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: {
+        writeText: async (text) => {
+          if (mode === 'fail') throw new Error('denied')
+          window.__clip = text
+        },
+      },
+    })
+  }, clipboard)
+}
+
+const mailtos = (page) => page.evaluate(() => window.__mailtos || [])
 
 async function openWriter(page) {
   await page.goto('/')
@@ -23,30 +46,36 @@ test('e-posta seçeneği adres ve rıza olmadan mühürletmez', async ({ page })
   await expect(dialog.getByRole('alert')).toHaveText('Geçerli bir e-posta adresi yaz.')
   await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta.com')
   await expect(seal).toBeDisabled()
-  await dialog.getByLabel(/kabul ediyorum/).check()
+  await dialog.getByLabel(/anlıyorum/).check()
   await expect(seal).toBeEnabled()
 })
 
-test('mühürleyince mail gider, adresin yalnızca maskesi kaydedilir ve takvim dosyası inebilir', async ({
-  page,
-}) => {
-  let body
-  await page.route(MAIL_URL, async (route) => {
-    body = route.request().postDataJSON()
-    await route.fulfill({ status: 200, body: '{}' })
-  })
-  await openWriter(page)
-  const dialog = page.getByRole('dialog')
+async function fillMail(dialog) {
   await dialog.getByLabel('Mektubu e-postama da gönder').check()
   await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta.com')
-  await dialog.getByLabel(/kabul ediyorum/).check()
+  await dialog.getByLabel(/anlıyorum/).check()
+}
+
+test('mühürleyince mail uygulaması mailto ile açılır, adres kaydedilmez ve takvim dosyası inebilir', async ({
+  page,
+}) => {
+  await captureMail(page)
+  await openWriter(page)
+  const dialog = page.getByRole('dialog')
+  await fillMail(dialog)
   await dialog.getByRole('button', { name: 'Mühürle ve gönder' }).click()
 
-  await expect(dialog.getByText('Mektubun a***@eposta.com adresine gönderildi.')).toBeVisible()
-  expect(body.email).toBe('ayse@eposta.com')
-  expect(body.message).toBe('Sevgili ben, başardın.')
-  expect(body._gotcha).toBe('')
-  expect(body.openAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  await expect(dialog.getByText('Mail uygulaman açıldı; göndermeyi unutma.')).toBeVisible()
+  const [href] = await mailtos(page)
+  const url = new URL(href)
+  expect(url.protocol).toBe('mailto:')
+  expect(decodeURIComponent(url.pathname)).toBe('ayse@eposta.com')
+  expect(url.searchParams.get('subject')).toBe('Geleceğe mektubun')
+  const body = url.searchParams.get('body')
+  expect(body).toContain('Sevgili ben, başardın.')
+  expect(body).toMatch(/Açılış tarihi: \d+ \p{L}+ \d{4}/u)
+  expect(body).toContain('açılış gününe kadar açma')
+  expect(href).toContain('%0D%0A')
 
   const saved = await page.evaluate(
     () =>
@@ -59,7 +88,10 @@ test('mühürleyince mail gider, adresin yalnızca maskesi kaydedilir ve takvim 
       }),
   )
   expect(saved).not.toContain('ayse@eposta.com')
-  expect(saved).toContain('a***@eposta.com')
+  expect(saved).toContain('Sevgili ben')
+
+  await dialog.getByRole('button', { name: 'Tekrar aç' }).click()
+  expect(await mailtos(page)).toHaveLength(2)
 
   const download = page.waitForEvent('download')
   await dialog.getByRole('button', { name: 'Takvime ekle' }).click()
@@ -68,17 +100,42 @@ test('mühürleyince mail gider, adresin yalnızca maskesi kaydedilir ve takvim 
   expect(await readFile(await file.path(), 'utf8')).toContain('maili oku')
 })
 
-test('mail gitmezse mektup yine de mühürlenir ve hata söylenir', async ({ page }) => {
-  await page.route(MAIL_URL, (route) => route.fulfill({ status: 500, body: '{}' }))
+test('uzun mektup panoya kopyalanır, mail kısa gövdeyle açılır', async ({ page }) => {
+  await captureMail(page)
   await openWriter(page)
   const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('Mektubu e-postama da gönder').check()
-  await dialog.getByRole('textbox', { name: 'E-posta adresin' }).fill('ayse@eposta.com')
-  await dialog.getByLabel(/kabul ediyorum/).check()
+  const long = 'Uzun mektup. '.repeat(250)
+  await dialog.getByRole('textbox', { name: 'Mektubun' }).fill(long)
+  await fillMail(dialog)
   await dialog.getByRole('button', { name: 'Mühürle ve gönder' }).click()
 
-  await expect(dialog.getByRole('alert')).toContainText('Mail gönderilemedi')
+  await expect(dialog.getByText('Mail uygulaman açıldı; göndermeyi unutma.')).toBeVisible()
+  const [href] = await mailtos(page)
+  expect(href.length).toBeLessThan(1800)
+  expect(new URL(href).searchParams.get('body')).toBe(
+    'Mektubun panoya kopyalandı, buraya yapıştır.',
+  )
+  const clip = await page.evaluate(() => window.__clip)
+  expect(clip).toContain('Uzun mektup.')
+  expect(clip).toContain('Açılış tarihi')
+
+  await dialog.getByRole('button', { name: 'Mektubu panoya kopyala' }).click()
+  await expect(dialog.getByText('Mektup panoya kopyalandı.')).toBeVisible()
+})
+
+test('uzun mektup kopyalanamazsa mail açılmaz, hata söylenir ve mektup yine mühürlüdür', async ({
+  page,
+}) => {
+  await captureMail(page, { clipboard: 'fail' })
+  await openWriter(page)
+  const dialog = page.getByRole('dialog')
+  await dialog.getByRole('textbox', { name: 'Mektubun' }).fill('Uzun mektup. '.repeat(250))
+  await fillMail(dialog)
+  await dialog.getByRole('button', { name: 'Mühürle ve gönder' }).click()
+
+  await expect(dialog.getByRole('alert')).toContainText('panoya kopyalanamadı')
   await expect(dialog.getByRole('heading', { name: 'Mektubun mühürlendi' })).toBeVisible()
+  expect(await mailtos(page)).toHaveLength(0)
   await expect(dialog.getByRole('link', { name: 'Google Takvim' })).toHaveAttribute(
     'href',
     /calendar\.google\.com/,
@@ -120,15 +177,10 @@ test('yazma ekranı gerçek bir formdur: mektup, e-posta ve tarih alanları adl�
   await form.getByLabel('Mektubu e-postama da gönder').check()
   await expect(form.locator('input[name="email"]')).toHaveAttribute('type', 'email')
   await expect(form.locator('input[name="consent"]')).toHaveAttribute('type', 'checkbox')
-  await expect(form.locator('input[name="_gotcha"]')).toHaveValue('')
 })
 
 test('Enter ile gönderilen form yalnızca geçerliyken mühürler', async ({ page }) => {
-  let requests = 0
-  await page.route(MAIL_URL, async (route) => {
-    requests += 1
-    await route.fulfill({ status: 200, body: '{}' })
-  })
+  await captureMail(page)
   await openWriter(page)
   const dialog = page.getByRole('dialog')
   await dialog.getByLabel('Mektubu e-postama da gönder').check()
@@ -136,12 +188,12 @@ test('Enter ile gönderilen form yalnızca geçerliyken mühürler', async ({ pa
   await email.fill('ayse@eposta.com')
   await email.press('Enter')
   await expect(dialog.getByRole('heading', { name: 'Gelecekteki bana' })).toBeVisible()
-  expect(requests).toBe(0)
+  expect(await mailtos(page)).toHaveLength(0)
 
-  await dialog.getByLabel(/kabul ediyorum/).check()
+  await dialog.getByLabel(/anlıyorum/).check()
   await email.press('Enter')
   await expect(dialog.getByRole('heading', { name: 'Mektubun mühürlendi' })).toBeVisible()
-  expect(requests).toBe(1)
+  expect(await mailtos(page)).toHaveLength(1)
 })
 
 test('bugünü ve saati seç: mektup o saatte kendiliğinden açılır ve alarm o saate kurulur', async ({

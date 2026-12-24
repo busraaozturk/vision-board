@@ -175,6 +175,7 @@ export const strings = {
       acc: 'Pano aksesuarları',
       doodle: 'El çizimleri',
       sticker: 'Stickerlar',
+      emoji: 'Emojiler',
     },
     /** @type {Record<string, string>} */
     names: {
@@ -202,6 +203,32 @@ export const strings = {
       leaf: 'Yaprak',
       rainbow: 'Gökkuşağı',
       badge: 'Yıldız',
+      'e-heart': 'Kalp',
+      'e-star': 'Yıldız',
+      'e-sparkles': 'Parıltı',
+      'e-glow': 'Parlayan yıldız',
+      'e-party': 'Konfeti',
+      'e-balloon': 'Balon',
+      'e-gift': 'Hediye',
+      'e-blossom': 'Kiraz çiçeği',
+      'e-tulip': 'Lale',
+      'e-rainbow': 'Gökkuşağı',
+      'e-sun': 'Güneş',
+      'e-moon': 'Ay',
+      'e-cloud': 'Bulut',
+      'e-fire': 'Ateş',
+      'e-muscle': 'Güç',
+      'e-pray': 'Dua',
+      'e-smile': 'Gülen yüz',
+      'e-lovely': 'Hayran yüz',
+      'e-partyface': 'Parti yüzü',
+      'e-trophy': 'Kupa',
+      'e-bulb': 'Ampul',
+      'e-plane': 'Uçak',
+      'e-home': 'Ev',
+      'e-money': 'Para',
+      'e-book': 'Kitap',
+      'e-coffee': 'Kahve',
     },
   },
   slot: {
@@ -264,7 +291,7 @@ export const strings = {
     privacy: 'Gizlilik',
   },
   storageNotice: {
-    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır (mektubu e-postayla göndermeyi seçersen o kopya hariç). Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
+    text: 'Panon ve mektubun yalnızca bu cihazdaki tarayıcıda saklanır. Tarayıcıyı kapatınca kaybolmaz; ama tarayıcı verilerini temizlersen ya da başka bir cihaz veya tarayıcı kullanırsan görünmez. Önemli panolarını görsel olarak indirmeni öneririz.',
     title: 'Verilerin bu tarayıcıda saklanır',
     more: 'Gizlilik ayrıntıları',
     ok: 'Anladım',
@@ -276,11 +303,7 @@ export const strings = {
     sections: [
       [
         'Verilerin cihazında kalır',
-        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır. İndirdiğin görsel de cihazında oluşturulur. Tek istisna, mektupta kendin işaretlediğin e-posta seçeneğidir (aşağıya bak).',
-      ],
-      [
-        'Mektubu e-postayla göndermek',
-        'Mektubu e-postana göndermeyi seçersen mektubun metni, e-posta adresin ve açılış tarihin Formspree hizmetine iletilir. Bir kopyası orada ve vision. yöneticisinin gelen kutusunda kalabilir, yönetici bunu okuyabilir. Bu seçeneği işaretlemezsen hiçbir şey cihazından çıkmaz. Mektubunun bir kopyasının silinmesini istersen yöneticiyle iletişime geç.',
+        'Fotoğrafların, yazıların, panon ve “Gelecekteki bana” mektubun yalnızca bu tarayıcıda saklanır; hiçbiri bir sunucuya gönderilmez. İndirdiğin görsel de cihazında oluşturulur. Mektubu e-postana göndermeyi seçersen mektup, kendi mail uygulaman ve mail hizmetin üzerinden gider; vision. ona hiç ulaşmaz.',
       ],
       [
         'Hesap, çerez ve takip yok',
@@ -292,7 +315,7 @@ export const strings = {
       ],
       [
         'KVKK notu',
-        'Pano içeriğin bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur. Yalnızca mektubu e-postayla göndermeyi seçersen, adresin ve mektubun onayınla Formspree üzerinden bize ve sana iletilir.',
+        'Pano içeriğin ve mektubun bize ulaşmadığı için tarafımızca toplanan bir kişisel veri yoktur.',
       ],
       [
         'Silme ve kaybolma riski',
@@ -380,18 +403,25 @@ export const strings = {
     saveFailed: 'Mektup kaydedilemedi',
     mail: {
       check: 'Mektubu e-postama da gönder',
-      hint: 'Mektubun şimdi e-posta adresine gönderilir; açılış gününde takvimin sana “maili oku” diye hatırlatır.',
+      hint: 'Mail uygulaman mektubunla açılır; gönder tuşuna sen basarsın. Açılış gününde takvimin sana “maili oku” diye hatırlatır.',
       email: 'E-posta adresin',
       emailPlaceholder: 'ornek@eposta.com',
       emailInvalid: 'Geçerli bir e-posta adresi yaz.',
       consent:
-        'Mektubumun ve e-posta adresimin Formspree hizmeti üzerinden gönderilmesini, bir kopyasının orada ve vision. yöneticisinin gelen kutusunda kalabileceğini kabul ediyorum.',
+        'Mektubumun ve e-posta adresimin kendi mail uygulamama ve mail hizmetime aktarılacağını anlıyorum.',
       privacy:
-        'Bu seçenek kapalıyken mektubun yalnızca bu tarayıcıda kalır. Açıksa mektup cihazından çıkar; istemiyorsan işaretleme.',
+        'Bu seçenek kapalıyken mektubun yalnızca bu tarayıcıda kalır. Açıksa mektubun mail hizmetinde de bir kopyası olur; istemiyorsan işaretleme.',
       sealAndSend: 'Mühürle ve gönder',
-      sent: (masked) => `Mektubun ${masked} adresine gönderildi.`,
+      subject: 'Geleceğe mektubun',
+      bodyNote: 'Bu mektubu açılış gününe kadar açma.',
+      shortBody: 'Mektubun panoya kopyalandı, buraya yapıştır.',
+      opened: 'Mail uygulaman açıldı; göndermeyi unutma.',
+      reopen: 'Tekrar aç',
+      copy: 'Mektubu panoya kopyala',
+      copied: 'Mektup panoya kopyalandı.',
+      copyFailed: 'Kopyalanamadı. Mektup yalnızca bu cihazda mühürlü duruyor.',
       failed:
-        'Mail gönderilemedi. Mektubun mühürlendi ve cihazında saklanıyor; takvim hatırlatmasını aşağıdan ekleyebilirsin.',
+        'Mektup panoya kopyalanamadı, mail açılmadı. Mektubun mühürlendi ve cihazında saklanıyor; “Mektubu panoya kopyala” ile yeniden deneyebilirsin.',
     },
     calendar: {
       heading: 'Hatırlatıcı',
@@ -403,7 +433,7 @@ export const strings = {
           : `${date} günü sabah 09:00’da alarm çalar.`,
       title: 'Geleceğe mektubun var',
       detailsMail:
-        'Geçmişteki senden bir mektup seni bekliyor. Gelen kutunda “Geleceğe mektubun” konulu maili oku.',
+        'Geçmişteki senden bir mektup seni bekliyor. Kendine gönderdiğin “Geleceğe mektubun” konulu maili oku.',
       detailsApp:
         'Geçmişteki senden bir mektup seni bekliyor. vision. uygulamasını aç; mektubun kendiliğinden açılır.',
       fileName: 'vision-gelecege-mektup.ics',

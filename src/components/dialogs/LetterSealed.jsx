@@ -1,5 +1,6 @@
 // @ts-check
 import { useState } from 'react'
+import { copyToClipboard } from '../../engine/letterMail.js'
 import { strings } from '../../data/strings.js'
 import { daysLeft } from '../../engine/letter.js'
 import { formatDate, fromYmd } from '../../engine/stamp.js'
@@ -17,9 +18,16 @@ export default function LetterSealed() {
   const t = strings.letter
   const letter = useLetterStore((state) => state.letter)
   const mailStatus = useLetterStore((state) => state.mailStatus)
+  const mailTo = useLetterStore((state) => state.mailTo)
   const [confirming, setConfirming] = useState(false)
+  const [copied, setCopied] = useState(/** @type {boolean | null} */ (null))
   if (!letter) return null
   const days = daysLeft(letter)
+  const m = t.mail
+
+  async function copyLetter() {
+    setCopied(await copyToClipboard(useLetterStore.getState().mailText()))
+  }
 
   return (
     <>
@@ -33,16 +41,39 @@ export default function LetterSealed() {
         {t.openDate(formatDate(fromYmd(letter.openAt)), letter.openTime)}
       </p>
       <p className={styles.countdown}>{countdown(t, letter, days)}</p>
-      {letter.mail && <p className={styles.mailStatus}>{t.mail.sent(letter.mail)}</p>}
+      {mailStatus === 'opened' && (
+        <p className={styles.mailStatus} role="status">
+          {m.opened}
+        </p>
+      )}
       {mailStatus === 'failed' && (
         <p className={`${styles.mailStatus} ${styles.mailError}`} role="alert">
-          {t.mail.failed}
+          {m.failed}
+        </p>
+      )}
+      {mailTo && (
+        <div className={styles.calendarButtons}>
+          <button
+            type="button"
+            className="outlineButton"
+            onClick={() => useLetterStore.getState().openMail(mailTo)}
+          >
+            {m.reopen}
+          </button>
+          <button type="button" className="outlineButton" onClick={copyLetter}>
+            {m.copy}
+          </button>
+        </div>
+      )}
+      {copied !== null && (
+        <p className={styles.mailStatus} role="status">
+          {copied ? m.copied : m.copyFailed}
         </p>
       )}
       <LetterCalendar
         openAt={letter.openAt}
         openTime={letter.openTime}
-        mailed={Boolean(letter.mail)}
+        mailed={mailStatus === 'opened'}
       />
       <div className={styles.actions}>
         <button type="button" className={styles.delete} onClick={() => setConfirming(true)}>

@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { strings } from '../../data/strings.js'
 import { dateLimits, isValidOpenDate, openDates } from '../../engine/letter.js'
-import { mailEndpoint, mailReady, maskEmail, sendLetterMail } from '../../engine/letterMail.js'
+import { mailReady } from '../../engine/letterMail.js'
 import { playSound } from '../../engine/sounds.js'
 import { formatDate, fromYmd, toYmd } from '../../engine/stamp.js'
 import { useLetterStore } from '../../store/letterStore.js'
@@ -18,8 +18,7 @@ export default function LetterWrite() {
   const [time, setTime] = useState('')
   const [mail, setMail] = useState({ on: false, email: '', consent: false })
   const dates = openDates()
-  const mailUrl = mailEndpoint()
-  const sendMail = Boolean(mailUrl) && mail.on
+  const sendMail = mail.on
   const limits = dateLimits()
   const customValid = isValidOpenDate(custom, new Date(), time)
   const customInvalid = option === 'custom' && (custom !== '' || time !== '') && !customValid
@@ -41,17 +40,8 @@ export default function LetterWrite() {
     }
     playSound('stamp')
     if (!sendMail) return
-    // Mektup önce cihaza kaydedilir; mail gitmezse de kaybolmaz.
-    const email = String(form.get('email'))
-    const sent = await sendLetterMail(mailUrl, {
-      email,
-      text: String(form.get('message')).trim(),
-      openAt: String(form.get('openAt')),
-      openTime: String(form.get('openTime') ?? ''),
-      gotcha: String(form.get('_gotcha') ?? ''),
-    })
-    if (sent) await useLetterStore.getState().markMailed(maskEmail(email))
-    else useLetterStore.setState({ mailStatus: 'failed' })
+    // Mektup önce cihaza mühürlendi; şimdi kullanıcının mail uygulaması açılır.
+    await store.openMail(String(form.get('email')))
   }
 
   return (
@@ -134,17 +124,7 @@ export default function LetterWrite() {
           )}
         </div>
       )}
-      {mailUrl && <LetterMailField value={mail} onChange={setMail} />}
-      {/* Botlar için tuzak alan: insanlar görmez, boş kalmalıdır (Formspree `_gotcha`). */}
-      <input
-        type="text"
-        name="_gotcha"
-        className={styles.trap}
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        defaultValue=""
-      />
+      <LetterMailField value={mail} onChange={setMail} />
       <div className={styles.actions}>
         <button
           type="button"

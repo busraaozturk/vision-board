@@ -355,9 +355,17 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  border-color: var(--color-line);
+  padding: 0 14px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
   color: var(--color-text);
+  font-weight: 500;
   text-decoration: none;
+}
+
+.calendarButtons a:global(.outlineButton):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Telefonda mail alanları açılınca pencere ekrana sığsın diye mektup alanı kısalır. */
@@ -389,15 +397,6 @@
 .form {
   display: grid;
   gap: 14px;
-}
-
-/* Bot tuzağı: ekranda yok, yardımcı teknolojiye de gösterilmez. */
-.trap {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
 }
 
 .timeHint {

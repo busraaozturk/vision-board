@@ -1,26 +1,23 @@
-# Geleceğe mektup: e-posta ve takvim hatırlatması
+# Geleceğe mektup: mailto ile e-posta ve takvim hatırlatması
 
-Durum: **Formspree ile bağlı** (`https://formspree.io/f/mbgypqvl`, `src/engine/letterMail.js`). Sunucu, alan adı ya da veritabanı yok; yeni kütüphane eklenmedi (düz `fetch`). Başka bir servis kullanmak için `VITE_LETTER_MAIL_URL` ortam değişkeni adresi geçersiz kılar.
+Durum: **mailto ile çalışır** (`src/engine/letterMail.js`). Sunucu, servis, alan adı ya da kütüphane yok; hiçbir veri sunucuya gitmez. (Formspree bırakıldı: ücretsiz pakette yazana otomatik yanıt yok, mektuplar yönetici hesabına düşüyordu.)
 
 ## Akış
-1. Kullanıcı mektubu yazar, açılış gününü seçer (hazır iki gün ya da kendi seçtiği: bugünden 10 yıla kadar, isteğe bağlı saatle; saatsiz seçimde en erken yarın), isterse "Mektubu e-postama da gönder"i işaretler (adres + açık rıza şart).
-2. Mektup **önce cihaza** kaydedilir (mühürlenir). Sonra Formspree'ye `POST` edilir. Mail gitmezse mektup kaybolmaz; kullanıcıya söylenir.
-3. Mektup kaydına adresin yalnızca maskesi yazılır (`a***@eposta.com`).
-4. Mühürlenmiş ekranda "Takvime ekle" (.ics, tüm gün, 09:00 alarmlı) ve "Google Takvim" bağlantısı vardır; bunlar sunucusuz çalışır ve mail seçeneğinden bağımsızdır. Alarm: "Geleceğe mektubun var … gelen kutunda 'Geleceğe mektubun' konulu maili oku".
+1. Kullanıcı mektubu yazar, açılış gününü seçer, "Mektubu e-postama da gönder"i işaretler; kendi adresini yazar ve onay kutusunu işaretler.
+2. "Mühürle ve gönder": mektup **önce cihaza mühürlenir** (`seal`), sonra `openMail` kullanıcının mail uygulamasını açar.
+3. Gönder tuşuna kullanıcı basar. Mailin gerçekten gönderilip gönderilmediği **bilinemez**; arayüz yalnızca "Mail uygulaman açıldı; göndermeyi unutma." der.
 
-## Form yapısı
-Yazma ekranı bir `<form>`dur (`onSubmit`, `noValidate`). Adlı alanlar: `message`, `openAt` (gizli; hazır gün ya da seçilen tarih), `customDate`, `sendByEmail`, `email`, `consent`, `_gotcha` (bot tuzağı). Gönderim `FormData` okunarak `fetch` ile yapılır.
+## Bağlantı biçimi
+`mailto:<adres>?subject=<konu>&body=<gövde>`; konu "Geleceğe mektubun", konu ve gövde `encodeURIComponent` ile kodlanır, satır sonu CRLF (`%0D%0A`). Gövde: mektup metni, boş satır, "Açılış tarihi: 15 Mart 2028[, 14:30]", "Bu mektubu açılış gününe kadar açma." Bağlantı gizli bir `<a>` tıklamasıyla açılır (`openMailto`).
 
-## Gönderilen alanlar (JSON)
-`email`, `message` (mektup), `openAt` (YYYY-MM-DD), `openTime` (HH:MM ya da boş), `_subject` ("Geleceğe mektubun"), `_gotcha` (boş bot tuzağı).
+## Uzun mektup
+Tam bağlantı 1800 karakteri (`MAILTO_LIMIT`) aşarsa gövde "Mektubun panoya kopyalandı, buraya yapıştır." olur ve tam metin `navigator.clipboard.writeText` ile panoya kopyalanır. Kopyalama olmazsa mail açılmaz, durum `failed` olur ve hata gösterilir. Sınır, bazı mail uygulamalarının ve tarayıcıların uzun `mailto` bağlantılarını kesmesi yüzündendir.
 
-## Önemli sınırlar (Formspree'nin doğası)
-- **Formspree formu gönderimleri *form sahibine* (yönetici hesabı) iletir.** Yazanın kendi adresine mail gitmesi için Formspree panelinde **Autoresponse** (otomatik yanıt) açık olmalı; bu özelliğin hangi pakette olduğu doğrulanmadı. Açık değilse kullanıcıya mail gitmez, yalnızca sana düşer.
-- Mektuplar Formspree'de ve yönetici gelen kutusunda **saklanır ve okunabilir**. Gizlilik penceresi ve rıza metni bunu açıkça söyler; "bizde saklanmaz" denmez.
-- Formspree ileri tarihli gönderim yapmaz: mail **hemen** gider, hatırlatmayı kullanıcının takvimi yapar.
-- `.ics` eki Formspree ile gönderilmez (dosya eki ücretli/çok parçalı gönderim ister); bunun yerine takvim düğmeleri uygulamadadır. Otomatik yanıt metninde açılış tarihi ve "maili oku" notu Formspree panelinde yazılmalıdır.
-- Gönderim sayısı ve bot koruması Formspree paketinin sınırlarına bağlıdır; panelden reCAPTCHA/Honeypot ayarları kontrol edilmeli.
+## Durum ve gizlilik
+- `letterStore.mailStatus` (`opened` | `failed`) ve `mailTo` (adres) yalnızca bellekte tutulur, **kayda yazılmaz**; pencere kapanınca silinir. Böylece cihazda adresin maskesi bile saklanmaz (`letter.mail` kaldırıldı).
+- Mühürlenmiş ekranda "Tekrar aç" (aynı mailto'yu yeniden açar) ve "Mektubu panoya kopyala" (mail uygulaması olmayan cihazlar için) düğmeleri vardır.
+- "Takvime ekle" (.ics) ve "Google Takvim" bağlantıları mail seçeneğinden bağımsızdır. Mail açıldıysa alarm metni "kendine gönderdiğin maili oku" der.
 
-## Yayına almadan önce
-- Formspree panelinde: Autoresponse'u aç, metnini yaz ("Geleceğe mektubun var… açılış gününde bu maili oku"), kendi adresine gerçek bir deneme yap (Gmail ve Apple Mail).
-- KVKK aydınlatma metni (yönetici, mektupları görebildiği için).
+## Sınırlar
+- Mail uygulaması tanımlı olmayan cihazlarda `mailto` hiçbir şey yapmayabilir; bu yüzden panoya kopyalama düğmesi vardır.
+- Mail hemen gönderilir (kullanıcı basarsa); ileri tarihli gönderim yoktur, hatırlatmayı kullanıcının takvimi yapar.
